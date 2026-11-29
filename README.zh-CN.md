@@ -1,0 +1,209 @@
+# dynabook-g83hr-macos-acpi-fix
+
+**Dynabook G83/HR 的 ACPI GPE 0x6F 中断风暴：macOS/OpenCore 适配与硬件研究。**
+
+> ## 状态：实验性 — 尚未部署
+>
+> - 仓库中的候选 SSDT **从未在真机上运行**。
+> - **不要安装。** 目前没有经过启动验证的恢复介质。
+> - 研究机唯一可部署的配置仍是 **方案 C**（OpenCore 补丁集），见
+>   [`docs/installation/C-BASELINE.md`](docs/installation/C-BASELINE.md)。
+> - G83/HR 上的精准屏蔽**因果验证尚未完成**。
+> - 这是研究仓库，不是安装器，也不是受支持的修复。
+
+---
+
+## 1. 背景
+
+一台运行 macOS（Tahoe 26.x）+ OpenCore 的 Dynabook G83/HR 出现
+`kernel_task` 接近 100%、空闲约 15 W / 64 °C，根因是 ACPI GPE 风暴：
+SCI ≈ 324–363/s，`GpeLastDispatched = 0x6F`。重启不消失，睡眠也不停止。
+早期的内屏/显示修复（Sharp SHP1562 / WhateverXe）是另一个问题，不属于本仓库主题。
+
+## 2. 支持/研究的硬件
+
+| 项 | 值 |
+|---|---|
+| 机型 | dynabook G83/HR（`A6G9HREAD521`，SKU `PCR10N`） |
+| 主板 | `A010D/0001`，Version A0 |
+| CPU / GPU | Intel Core i7-1165G7 / Iris Xe 96EU |
+| 固件 | BIOS **Version 8.60**（2023-07-19） |
+| 系统 | macOS 26.7.3，OpenCore 1.0.8 |
+| 参考兄弟机 | dynabook G83/HS，BIOS 8.90，Linux |
+
+其他 G83/HR 可能不同。欢迎提交脱敏报告
+（[硬件模板](.github/ISSUE_TEMPLATE/hardware_report.yml)）。
+
+## 3. 故障表现
+
+- `kernel_task` 约 96–100%，风扇高，空闲约 15 W / 64 °C。
+- `/sys/firmware/acpi/interrupts/gpe6F` 约 350–363/s 增长（Linux）。
+- ACPI 统计：5 s 内 SCI +1,618，`GpeLastDispatched = 111`（0x6F）。
+- 睡眠不停止，重启复现。
+
+## 4. 故障机制
+
+```text
+GPP_E_4（GPIO324，level，SCI，RX=1）
+  -> GPI_GPE_STS.bit4 = 1（粘滞）
+  -> GPI_GPE_EN.bit4 = 1
+  -> GPIO 2-tier OR
+  -> PCH GPE0 0x6F（STS 0x186D bit7 / EN 0x187D bit7）
+  -> SCI -> _L6F -> AL6F（不处理 E4）
+  -> ACPICA 清 PCH STS、重新使能
+  -> GPIO OR 仍为 1 -> 重复（约 360/s）
+```
+
+约 360/s 是 **OS/ACPICA 派发环速率**，不是物理信号频率。Linux 实测
+360.8/s；G83/HS 兄弟机报告约 129–131/s，也是派发速率差异。
+
+## 5. E4 / E16 寄存器状态
+
+| | E4（GPP_E_4） | E16（GPP_E_16） |
+|---|---|---|
+| GPIO / pin | 324 / 230 | 336 / 242 |
+| 原生复用名 | `SATA_DEVSLP_0` | `ISH_GP_7` |
+| `PADCFG0` | `0x00080102` | `0x02080100` |
+| `PADCFG1` | `0x00000030` | `0x0000003C` |
+| 触发 | level | **edge** |
+| 路由 | SCI | SCI |
+| `GPI_GPE_STS` | bit4=1 | bit16=**0** |
+| `GPI_GPE_EN` | bit4=1 | bit16=**1** |
+| `HOSTSW_OWN` | bit4=0 | bit16=0 |
+| `PADCFGLOCK` | bit4=0 | bit16=0 |
+
+原生名是 Intel 复用功能名，**不是**已证明的板级网络名。E4 的板级信号仍未知（L3）。
+
+## 6. G83/HR 与 G83/HS
+
+同样的 Tiger Lake-LP 拓扑、同样的 E4/E16 寄存器值；但固件不同（8.60 vs 8.90）、
+DSDT OEM revision 不同（`0x20230620` vs `0x20240103`）、OS 不同（macOS vs Linux）、
+事件速率不同。相似不等于行为相同。完整对照见
+[`docs/compatibility/HR-VS-HS.md`](docs/compatibility/HR-VS-HS.md)。
+
+## 7. 上游与署名
+
+本工作改编自 **soimy/dynabook-g83hs-acpi-fix**
+（MIT，© 2026 Shen Yiming），commit
+`60c2af9909e46d0d44caf79f14fbec770bb59c2f`：
+
+- https://github.com/soimy/dynabook-g83hs-acpi-fix
+
+上游在 G83/HS（BIOS 8.90，Linux）上证明：清除 GPP_E_4 的 `GPI_GPE_EN`
+bit4 可停止 0x6F 风暴。本项目复用寄存器布局、身份掩码和“只清 bit4、读回验证”
+的方法；macOS/OpenCore 实现、guard、测试和研究档案为独立完成。
+见 [`UPSTREAM.md`](UPSTREAM.md) 与 [`NOTICE.md`](NOTICE.md)。
+
+## 8. 移植原则
+
+- 优先复用上游已验证路线，不重新发明机制。
+- 用 OpenCore/Darwin 等价物替换 Linux 专属组件（configfs、systemd、
+  `/dev/kmsg`、DMI guard）。
+- **不要**照抄上游 `GGPE(...) == 0x6F` guard：本机可部署 C 含 #20，
+  `GGPE(0x000E0004)` 返回 **0x69**。改用硬件身份 guard。
+- Layer 1 保持最小：不定义 `_L6F`、不写 PCH `GPE0_EN`、不 mask E16。
+
+## 9. 当前实现（Layer 1）
+
+`src/acpi/SSDT-G83HR-E4INI.dsl` → `build/SSDT-G83HR-E4INI.aml`（674 字节）：
+
+- `E4MK._INI` 仅在 `_OSI("Darwin")` 下执行；
+- `E4G0(0x000E0004)` 依次 guard `LPCB`、`PADBAR`、`PADCFG0`、`PADCFGLOCK`、`GEN`；
+- 唯一写入：32-bit RMW `GPI_GPE_EN &= ~0x10`，保留 bit16（E16）；
+- 读回验证整个 dword 等于 `original & 0xFFFFFFEF`（bit4 清零，bit16 与其它位不变）；
+- `E4RS` 返回结果码（`0x00` 成功，`0x02–0x0E` 失败）；
+- 不定义 `_L6F`/`_PRW`/`_WAK`/`_PTS`，不写 PCH `GPE0_EN`，不 mask E16；
+- **没有任何路径写 bit4=1**；回滚是“删 SSDT + 重启”。
+
+细节见 [`docs/architecture/LAYER1.md`](docs/architecture/LAYER1.md)。
+
+## 10. 已通过的离线测试
+
+| 测试 | 结果 |
+|---|---|
+| `iasl` 20260930 编译 | 0 error / 0 warning / 4 remark |
+| AML header/length/checksum/OEM ID | 通过 |
+| 禁止符号（`_L6F`/`_PRW`/`_WAK`/`_PTS`/`XPRW`） | 无 |
+| 禁止的 PCH GPE0 常量（`0x187D`、`0x186D` 等） | 无 |
+| guard/RMW 静态检查 | 39/39 |
+| 逻辑模拟（19 例，含 E16 保留、锁、写失败、bit16/其它位异常回滚） | 19/19 |
+
+**这些是离线检查**，不等于 macOS 执行、硬件可写或因果有效。
+见 `build/static-check.json`、`build/logic-sim.json`。
+
+## 11. 尚未验证
+
+- macOS `_INI` 是否可达、相对 GPE 使能的顺序。
+- BIOS 8.60 上 `GPI_GPE_EN` 的写语义（SMM/trap/部分写）。
+- E16 的未来行为。
+- S0ix/S3 resume 是否重写 `GPI_GPE_EN`。
+- 屏蔽是否真的停止风暴（C 已经压住 0x6F，Layer 1 无法证明效力；需要 Layer 2）。
+- GPP_E_4/E16 的板级网络。
+
+## 12. 当前可部署基线 C
+
+OpenCore 补丁 `#16–#19`（`_PRW→XPRW`）、`#20`（`GGPE 0x6F→0x69`）、
+`#21`（`_L6F→XL6F`，无 handler）、`-s0ixecwake`；config SHA256
+`469ccc87664532aadeca7c508afee02862d3468323cddd95d6141149cd7ac893`。
+C 移除了 0x6F 派发，不是修好 pad；其代价未证明为零
+（RP03/04/05/08 唤醒、TB4 热插拔、Wi-Fi/WWAN 唤醒、睡眠功耗未测）。
+
+## 13. 已知问题与安全限制
+
+- **没有可启动、等价于 C 的恢复介质**。见
+  [`docs/recovery/RECOVERY-MEDIA-GAP.md`](docs/recovery/RECOVERY-MEDIA-GAP.md)。
+- 5.499 s 暂停（PCH `EN7=0`）意味着“计数归零”不能证明 mask 生效；因果测试必须记录
+  PCH `EN7` 与 `gpe6F` flags。
+- `PADCFGLOCK.bit4=0` 只说明 GEN 没被该机制锁住，**不证明可写**。
+- E16（`GEN16=1`、`STS16=0`、edge、粘滞）是 armed orphan；`STS=0` 不是安全。
+  不要 mask 它。
+- 候选不是已验证修复；不要把它当作已验证修复分发。
+
+## 14. 研究资料导航
+
+- [`research/`](research/) — Phase 1–6 报告、架构、兼容性、ERRATA、冻结记录（已脱敏）。
+- [`experiments/`](experiments/) — E2/E3、E3b、E3b-2、E3b-3 数据与计划。
+- [`evidence/`](evidence/) — 精选原始 CSV/JSON 与时间线。
+- [`audits/`](audits/) — 独立红队与发布审计。
+- [`agents/`](agents/) — 独立子代理报告。
+- [`errata/`](errata/) — VOID / NOT EXECUTED / 已更正结论。
+- [`PUBLICATION-MANIFEST.md`](PUBLICATION-MANIFEST.md) — 公开/未公开清单与原因。
+
+先读 [`docs/architecture/OVERVIEW.md`](docs/architecture/OVERVIEW.md)，再读
+[`RESUME-HERE.md`](RESUME-HERE.md)。
+
+## 15. 构建
+
+需要 `iasl`（ACPICA 20260930）与 Python 3.9+。
+
+```bash
+./scripts/build.sh
+```
+
+输出：`build/SSDT-G83HR-E4INI.aml`、`build/disasm.dsl`、
+`build/static-check.json`、`build/logic-sim.json`、`build/SHA256SUMS`。
+
+## 16. 未来验证与回滚
+
+本仓库不授权任何实机测试。未来测试需要：
+
+1. 双介质、可启动、哈希可验证、等价于 C 的 USB，并完成演练；
+2. 单独书面授权加载 SSDT；
+3. `E4RS` 的读回路径；
+4. 同 boot 基线、PCH `EN7` 记录、暂停检测；
+5. 回滚方案与停止条件。
+
+见 [`docs/recovery/ROLLBACK.md`](docs/recovery/ROLLBACK.md) 与
+[`docs/architecture/LAYER2-LAYER3.md`](docs/architecture/LAYER2-LAYER3.md)。
+**五项未齐之前，不要安装候选。**
+
+## 17. 贡献
+
+欢迎脱敏硬件报告、独立审查、负面结果和文档修正。先读
+[`CONTRIBUTING.md`](CONTRIBUTING.md) 与 [`SECURITY.md`](SECURITY.md)。
+禁止提交序列号、UUID、密钥、token、完整 EFI/config 或 BIOS 二进制。
+
+## 许可证
+
+代码：MIT（`LICENSE`）。原创文档：CC BY 4.0（`LICENSE-DOCS.md`）。
+第三方资料保留原许可证；见 `NOTICE.md`。
