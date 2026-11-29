@@ -1,0 +1,39 @@
+{
+  "acpi_dir": "<ACPI_DIR>",
+  "files": 14,
+  "conflicts": [],
+  "notes": [
+    {
+      "file": "DSDT.dsl",
+      "name": "_L6F",
+      "kind": "definition"
+    },
+    {
+      "file": "DSDT.dsl",
+      "name": "_PRW",
+      "kind": "definition"
+    },
+    {
+      "file": "DSDT.dsl",
+      "name": "_WAK",
+      "kind": "definition"
+    },
+    {
+      "file": "DSDT.dsl",
+      "name": "_PTS",
+      "kind": "definition"
+    },
+    {
+      "file": "SSDT-2.dsl",
+      "name": "_PRW",
+      "kind": "definition"
+    },
+    {
+      "file": "SSDT-4.dsl",
+      "name": "_PRW",
+      "kind": "definition"
+    }
+  ],
+  "status": "PASS",
+  "note": "OEM _L6F/_PRW definitions are expected and are not conflicts; the candidate itself must not define them (checked separately)."
+}

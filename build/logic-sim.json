@@ -1,0 +1,233 @@
+{
+  "candidate": "SSDT-G83HR-E4INI",
+  "model": "guard + 32-bit RMW (logic only; not AML execution)",
+  "cases": [
+    {
+      "case": "nominal",
+      "arg": "0xe0004",
+      "code": "0x0",
+      "expected_code": "0x0",
+      "gen_before": "0x10010",
+      "gen_after": "0x10000",
+      "expected_gen": "0x10000",
+      "writes": [
+        "0x10000"
+      ],
+      "ok": true
+    },
+    {
+      "case": "wrong_pad",
+      "arg": "0xe0010",
+      "code": "0x2",
+      "expected_code": "0x2",
+      "gen_before": "0x10010",
+      "gen_after": "0x10010",
+      "expected_gen": "0x10010",
+      "writes": [],
+      "ok": true
+    },
+    {
+      "case": "lpcb_zero",
+      "arg": "0xe0004",
+      "code": "0x3",
+      "expected_code": "0x3",
+      "gen_before": "0x10010",
+      "gen_after": "0x10010",
+      "expected_gen": "0x10010",
+      "writes": [],
+      "ok": true
+    },
+    {
+      "case": "lpcb_bad",
+      "arg": "0xe0004",
+      "code": "0x4",
+      "expected_code": "0x4",
+      "gen_before": "0x10010",
+      "gen_after": "0x10010",
+      "expected_gen": "0x10010",
+      "writes": [],
+      "ok": true
+    },
+    {
+      "case": "padbar_bad",
+      "arg": "0xe0004",
+      "code": "0x5",
+      "expected_code": "0x5",
+      "gen_before": "0x10010",
+      "gen_after": "0x10010",
+      "expected_gen": "0x10010",
+      "writes": [],
+      "ok": true
+    },
+    {
+      "case": "e16_identity",
+      "arg": "0xe0004",
+      "code": "0x6",
+      "expected_code": "0x6",
+      "gen_before": "0x10010",
+      "gen_after": "0x10010",
+      "expected_gen": "0x10010",
+      "writes": [],
+      "ok": true
+    },
+    {
+      "case": "locked",
+      "arg": "0xe0004",
+      "code": "0x7",
+      "expected_code": "0x7",
+      "gen_before": "0x10010",
+      "gen_after": "0x10010",
+      "expected_gen": "0x10010",
+      "writes": [],
+      "ok": true
+    },
+    {
+      "case": "host_owned",
+      "arg": "0xe0004",
+      "code": "0xc",
+      "expected_code": "0xc",
+      "gen_before": "0x10010",
+      "gen_after": "0x10010",
+      "expected_gen": "0x10010",
+      "writes": [],
+      "ok": true
+    },
+    {
+      "case": "pch_mismatch",
+      "arg": "0xe0004",
+      "code": "0xd",
+      "expected_code": "0xd",
+      "gen_before": "0x10010",
+      "gen_after": "0x10010",
+      "expected_gen": "0x10010",
+      "writes": [],
+      "ok": true
+    },
+    {
+      "case": "misccfg_direct",
+      "arg": "0xe0004",
+      "code": "0xe",
+      "expected_code": "0xe",
+      "gen_before": "0x10010",
+      "gen_after": "0x10010",
+      "expected_gen": "0x10010",
+      "writes": [],
+      "ok": true
+    },
+    {
+      "case": "already_masked",
+      "arg": "0xe0004",
+      "code": "0x8",
+      "expected_code": "0x8",
+      "gen_before": "0x10000",
+      "gen_after": "0x10000",
+      "expected_gen": "0x10000",
+      "writes": [],
+      "ok": true
+    },
+    {
+      "case": "write_no_take",
+      "arg": "0xe0004",
+      "code": "0x9",
+      "expected_code": "0x9",
+      "gen_before": "0x10010",
+      "gen_after": "0x10010",
+      "expected_gen": "0x10010",
+      "writes": [],
+      "ok": true
+    },
+    {
+      "case": "bit16_glitch_restore",
+      "arg": "0xe0004",
+      "code": "0xa",
+      "expected_code": "0xa",
+      "gen_before": "0x10010",
+      "gen_after": "0x10010",
+      "expected_gen": "0x10010",
+      "writes": [
+        "0x10000",
+        "0x10010"
+      ],
+      "ok": true
+    },
+    {
+      "case": "other_bit_glitch_restore",
+      "arg": "0xe0004",
+      "code": "0xa",
+      "expected_code": "0xa",
+      "gen_before": "0x10010",
+      "gen_after": "0x10010",
+      "expected_gen": "0x10010",
+      "writes": [
+        "0x10000",
+        "0x10010"
+      ],
+      "ok": true
+    },
+    {
+      "case": "readback_zero_restore",
+      "arg": "0xe0004",
+      "code": "0xa",
+      "expected_code": "0xa",
+      "gen_before": "0x10010",
+      "gen_after": "0x10010",
+      "expected_gen": "0x10010",
+      "writes": [
+        "0x10000",
+        "0x10010"
+      ],
+      "ok": true
+    },
+    {
+      "case": "readback_ones_no_take",
+      "arg": "0xe0004",
+      "code": "0x9",
+      "expected_code": "0x9",
+      "gen_before": "0x10010",
+      "gen_after": "0xffffffff",
+      "expected_gen": "0xffffffff",
+      "writes": [
+        "0x10000"
+      ],
+      "ok": true
+    },
+    {
+      "case": "all_ones",
+      "arg": "0xe0004",
+      "code": "0xb",
+      "expected_code": "0xb",
+      "gen_before": "0x10010",
+      "gen_after": "0x10010",
+      "expected_gen": "0x10010",
+      "writes": [],
+      "ok": true
+    },
+    {
+      "case": "gen_zero",
+      "arg": "0xe0004",
+      "code": "0xb",
+      "expected_code": "0xb",
+      "gen_before": "0x0",
+      "gen_after": "0x0",
+      "expected_gen": "0x0",
+      "writes": [],
+      "ok": true
+    },
+    {
+      "case": "preserve_others",
+      "arg": "0xe0004",
+      "code": "0x0",
+      "expected_code": "0x0",
+      "gen_before": "0xffff0010",
+      "gen_after": "0xffff0000",
+      "expected_gen": "0xffff0000",
+      "writes": [
+        "0xffff0000"
+      ],
+      "ok": true
+    }
+  ],
+  "passed": 19,
+  "failed": 0,
+  "status": "PASS"
+}

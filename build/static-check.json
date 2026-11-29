@@ -1,0 +1,202 @@
+{
+  "candidate": "SSDT-G83HR-E4INI",
+  "status": "PASS",
+  "checks": [
+    {
+      "check": "no _L6F",
+      "ok": true,
+      "detail": "no definition/reference"
+    },
+    {
+      "check": "no _PRW",
+      "ok": true,
+      "detail": "no definition/reference"
+    },
+    {
+      "check": "no _WAK",
+      "ok": true,
+      "detail": "no definition/reference"
+    },
+    {
+      "check": "no _PTS",
+      "ok": true,
+      "detail": "no definition/reference"
+    },
+    {
+      "check": "no XPRW",
+      "ok": true,
+      "detail": "no definition/reference"
+    },
+    {
+      "check": "no 0x187D",
+      "ok": true,
+      "detail": "no PCH GPE0 register constant"
+    },
+    {
+      "check": "no 0x186D",
+      "ok": true,
+      "detail": "no PCH GPE0 register constant"
+    },
+    {
+      "check": "no 0x187C",
+      "ok": true,
+      "detail": "no PCH GPE0 register constant"
+    },
+    {
+      "check": "no 0x186C",
+      "ok": true,
+      "detail": "no PCH GPE0 register constant"
+    },
+    {
+      "check": "darwin gate",
+      "ok": true,
+      "detail": "E4G0 is called only under Darwin"
+    },
+    {
+      "check": "only expected externals",
+      "ok": true,
+      "detail": "3 External declaration(s)"
+    },
+    {
+      "check": "E4-only argument",
+      "ok": true,
+      "detail": "only group 14 / pin 4 accepted"
+    },
+    {
+      "check": "bit4 mask",
+      "ok": true,
+      "detail": "clear bit4 only"
+    },
+    {
+      "check": "full-dword readback",
+      "ok": true,
+      "detail": "readback compares the whole dword, not just bit16"
+    },
+    {
+      "check": "PADCFGLOCK guard",
+      "ok": true,
+      "detail": "GEN lock checked"
+    },
+    {
+      "check": "HOSTSW guard",
+      "ok": true,
+      "detail": "ACPI ownership checked"
+    },
+    {
+      "check": "PCH table guard",
+      "ok": true,
+      "detail": "LP table selection"
+    },
+    {
+      "check": "MISCCFG direct guard",
+      "ok": true,
+      "detail": "GPP_E not direct-routed"
+    },
+    {
+      "check": "PADBAR guard",
+      "ok": true,
+      "detail": "community window checked"
+    },
+    {
+      "check": "PADCFG0 guard",
+      "ok": true,
+      "detail": "E4 identity mask checked"
+    },
+    {
+      "check": "LPCB guard",
+      "ok": true,
+      "detail": "PM base checked"
+    },
+    {
+      "check": "no restore-to-1 path",
+      "ok": true,
+      "detail": "no unconditional re-enable"
+    },
+    {
+      "check": "serialized",
+      "ok": true,
+      "detail": "AML serialization"
+    },
+    {
+      "check": "aml header",
+      "ok": true,
+      "detail": "SSDT"
+    },
+    {
+      "check": "aml length",
+      "ok": true,
+      "detail": "674/674"
+    },
+    {
+      "check": "aml checksum",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "check": "oem id",
+      "ok": true,
+      "detail": "b'G83HR'"
+    },
+    {
+      "check": "aml no _L6F",
+      "ok": true,
+      "detail": "4-char name scan"
+    },
+    {
+      "check": "aml no _PRW",
+      "ok": true,
+      "detail": "4-char name scan"
+    },
+    {
+      "check": "aml no _WAK",
+      "ok": true,
+      "detail": "4-char name scan"
+    },
+    {
+      "check": "aml no _PTS",
+      "ok": true,
+      "detail": "4-char name scan"
+    },
+    {
+      "check": "aml no XPRW",
+      "ok": true,
+      "detail": "4-char name scan"
+    },
+    {
+      "check": "disasm no _L6F",
+      "ok": true,
+      "detail": "symbol scan"
+    },
+    {
+      "check": "disasm no _PRW",
+      "ok": true,
+      "detail": "symbol scan"
+    },
+    {
+      "check": "disasm no _WAK",
+      "ok": true,
+      "detail": "symbol scan"
+    },
+    {
+      "check": "disasm no _PTS",
+      "ok": true,
+      "detail": "symbol scan"
+    },
+    {
+      "check": "disasm no XPRW",
+      "ok": true,
+      "detail": "symbol scan"
+    },
+    {
+      "check": "two E4ER writes (mask + restore)",
+      "ok": true,
+      "detail": "2"
+    },
+    {
+      "check": "E4RS present",
+      "ok": true,
+      "detail": "readback name"
+    }
+  ],
+  "note": "Static checks only. No AML execution, no hardware access."
+}
