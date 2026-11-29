@@ -1,7 +1,7 @@
 # E — 验证、部署与恢复计划（Phase 7）
 
 > **Snapshot note (post-audit):** the candidate was extended after this review
-> (full-dword readback; 674 B; 39/39 static; 19/19 logic). The defects listed
+> (full-dword readback; 692 B; 39/39 static; 20/20 logic). The defects listed
 > below were triaged; see `PUBLICATION-MANIFEST.md` for the final state.
 
 **结论：离线可编译、模型可通过，但离线性证据仍不足以支持真机部署；恢复介质、可观测性、授权、E16 与 resume 五项均未闭合。当前判定 NO-GO。**

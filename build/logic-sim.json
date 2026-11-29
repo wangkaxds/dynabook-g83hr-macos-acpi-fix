@@ -16,6 +16,17 @@
       "ok": true
     },
     {
+      "case": "not_darwin",
+      "arg": "0xe0004",
+      "code": "0xf",
+      "expected_code": "0xf",
+      "gen_before": "0x10010",
+      "gen_after": "0x10010",
+      "expected_gen": "0x10010",
+      "writes": [],
+      "ok": true
+    },
+    {
       "case": "wrong_pad",
       "arg": "0xe0010",
       "code": "0x2",
@@ -227,7 +238,7 @@
       "ok": true
     }
   ],
-  "passed": 19,
+  "passed": 20,
   "failed": 0,
   "status": "PASS"
 }

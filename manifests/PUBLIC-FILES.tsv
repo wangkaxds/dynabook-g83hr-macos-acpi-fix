@@ -125,7 +125,7 @@ manifests/README.md	(generated)	rewrite	54e50de1f973ea4bee825855345a1fafdbbcd0c5
 manifests/redact.py	(generated)	rewrite	f1089b2ec5b81bff4aeb5e6b1445c2a60e8285f6ec18aceff5aa6550918e9a2d
 manifests/verify_manifest.py	(generated)	rewrite	e409e55cc14daa54b33767800cfed296c13a496a1c1c371e3d50ef0f86274aa5
 research/INDEX.md	(generated)	rewrite	9410ba7832550b26bf927c5900b06e4772944d476a29f12a2ffb7b3aa938ee90
-research/REDACTION.md	(generated)	rewrite	21cef3b3742f996f10b33e72452d9321210ac972b34bd107eeb8542df79ce380
+research/REDACTION.md	(generated)	rewrite	36458325ba6054cf27b6c36f530e1f3718647d10cee4577fe8a79869425d4679
 research/architecture/02-GPIO-MAPPING.md	snapshot/Hackintosh-Diagnostics/E3B-INVESTIGATION/02-GPIO-MAPPING.md	copy	dc9d06f02e28937009965d74ebc1a8164344797fd1993eb9f6bdee421de973f9
 research/architecture/03-ACPI-CALL-CHAIN.md	snapshot/Hackintosh-Diagnostics/E3B-INVESTIGATION/03-ACPI-CALL-CHAIN.md	copy	2aad174a622c2ef7c2b061e0378698802bef7b59ea8495ac19756a598dbfd8b3
 research/architecture/04-INTERRUPT-MECHANISM.md	snapshot/Hackintosh-Diagnostics/E3B-INVESTIGATION/04-INTERRUPT-MECHANISM.md	copy	c90ade52251ed212fe16f3fc602ccbc63e897a60c3073f575ced37988490e81e

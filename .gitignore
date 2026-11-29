@@ -18,6 +18,8 @@ venv/
 build/tmp/
 build/*.tmp
 *.log
+# keep the published E3b-2 stdout log
+!experiments/e3b2/t3-full-stdout.log
 
 # Archives / large local data
 *.zip
@@ -32,3 +34,16 @@ build/*.tmp
 .vscode/
 .idea/
 *.swp
+
+# Defensive: never commit binaries or identity dumps
+*.pdf
+*.bin
+*.rom
+*.plist
+.env
+*.key
+*.pem
+*.ioreg
+*.dmp
+*.core
+SysReport*

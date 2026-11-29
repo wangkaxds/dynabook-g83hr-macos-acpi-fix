@@ -105,13 +105,13 @@ bit4 可停止 0x6F 风暴。本项目复用寄存器布局、身份掩码和“
 
 ## 9. 当前实现（Layer 1）
 
-`src/acpi/SSDT-G83HR-E4INI.dsl` → `build/SSDT-G83HR-E4INI.aml`（674 字节）：
+`src/acpi/SSDT-G83HR-E4INI.dsl` → `build/SSDT-G83HR-E4INI.aml`（692 字节）：
 
 - `E4MK._INI` 仅在 `_OSI("Darwin")` 下执行；
 - `E4G0(0x000E0004)` 依次 guard `LPCB`、`PADBAR`、`PADCFG0`、`PADCFGLOCK`、`GEN`；
 - 唯一写入：32-bit RMW `GPI_GPE_EN &= ~0x10`，保留 bit16（E16）；
 - 读回验证整个 dword 等于 `original & 0xFFFFFFEF`（bit4 清零，bit16 与其它位不变）；
-- `E4RS` 返回结果码（`0x00` 成功，`0x02–0x0E` 失败）；
+- `E4RS` 返回结果码（`0x00` 成功，`0x02–0x0F` 失败）；
 - 不定义 `_L6F`/`_PRW`/`_WAK`/`_PTS`，不写 PCH `GPE0_EN`，不 mask E16；
 - **没有任何路径写 bit4=1**；回滚是“删 SSDT + 重启”。
 
@@ -126,7 +126,7 @@ bit4 可停止 0x6F 风暴。本项目复用寄存器布局、身份掩码和“
 | 禁止符号（`_L6F`/`_PRW`/`_WAK`/`_PTS`/`XPRW`） | 无 |
 | 禁止的 PCH GPE0 常量（`0x187D`、`0x186D` 等） | 无 |
 | guard/RMW 静态检查 | 39/39 |
-| 逻辑模拟（19 例，含 E16 保留、锁、写失败、bit16/其它位异常回滚） | 19/19 |
+| 逻辑模拟（20 例，含 E16 保留、锁、写失败、bit16/其它位异常回滚） | 20/20 |
 
 **这些是离线检查**，不等于 macOS 执行、硬件可写或因果有效。
 见 `build/static-check.json`、`build/logic-sim.json`。

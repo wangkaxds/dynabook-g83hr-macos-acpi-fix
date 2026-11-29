@@ -21,8 +21,8 @@ for **GPP_E_4**, while:
 
 | File | Role |
 |---|---|
-| `src/acpi/SSDT-G83HR-E4INI.dsl` | ASL source (`60052ab7…`) |
-| `build/SSDT-G83HR-E4INI.aml` | compiled AML, 674 bytes (`699f268d…`) |
+| `src/acpi/SSDT-G83HR-E4INI.dsl` | ASL source (`3be4f87c…`) |
+| `build/SSDT-G83HR-E4INI.aml` | compiled AML, 692 bytes (`5924e29d…`) |
 | `build/disasm.dsl` | iasl disassembly for review |
 | `scripts/build.sh` | compile + disassemble + checks + hashes |
 | `scripts/check_candidate.py` | 39 static checks |
@@ -56,6 +56,7 @@ No `_L6F`, `_PRW`, `_WAK`, `_PTS`, no PCH `GPE0_EN`, no E16 mask.
 | `0x0D` | `\PCHS != \PCHL` |
 | `0x05` | `PADBAR & 0xFFFF != 0x700` |
 | `0x0E` | `MISCCFG` has `0xC` in `GPE0_DW0/1/2` (GPP_E direct) |
+| `0x0F` | `_OSI("Darwin")` false (refuse to touch hardware on another OS) |
 | `0x06` | `(PADCFG0 & 0x06BE3F00) != 0x00080100` (E4 identity; E16 fails) |
 | `0x07` | `PADCFGLOCK.bit4 == 1` |
 | `0x0C` | `HOSTSW_OWN.bit4 != 0` |
@@ -84,9 +85,9 @@ GPI_GPE_EN (LPCB + 0x006A016C, dword)
 | Check | Result |
 |---|---|
 | `iasl` 20260930 | 0 errors, 0 warnings, 6 remarks |
-| AML | 674 bytes, header/length/checksum/OEM ID OK |
+| AML | 692 bytes, header/length/checksum/OEM ID OK |
 | static checks | 39/39 |
-| logic model | 19/19 |
+| logic model | 20/20 |
 | namespace precheck | 0 candidate-name conflicts (private OEM ACPI) |
 | forbidden names/constants | none |
 | `E4ER` writes | exactly 2 (mask + restore) |

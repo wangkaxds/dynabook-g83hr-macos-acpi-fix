@@ -50,7 +50,7 @@
     {
       "check": "darwin gate",
       "ok": true,
-      "detail": "E4G0 is called only under Darwin"
+      "detail": "both _INI and E4G0 are Darwin-gated"
     },
     {
       "check": "only expected externals",
@@ -125,7 +125,7 @@
     {
       "check": "aml length",
       "ok": true,
-      "detail": "674/674"
+      "detail": "692/692"
     },
     {
       "check": "aml checksum",

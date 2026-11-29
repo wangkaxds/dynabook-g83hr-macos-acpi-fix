@@ -43,7 +43,7 @@ def check_dsl() -> list[dict]:
     for const in FORBIDDEN_CONSTANTS:
         add(f"no {const}", const not in code, "no PCH GPE0 register constant")
 
-    add("darwin gate", '_OSI ("Darwin")' in text, "E4G0 is called only under Darwin")
+    add("darwin gate", text.count('_OSI ("Darwin")') >= 2, "both _INI and E4G0 are Darwin-gated")
     add("only expected externals", text.count("External (") == 3
         and "External (\\LPCB" in text and "External (\\PCHS" in text and "External (\\PCHL" in text,
         f"{text.count('External (')} External declaration(s)")

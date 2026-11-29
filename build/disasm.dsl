@@ -9,9 +9,9 @@
  *
  * Original Table Header:
  *     Signature        "SSDT"
- *     Length           0x000002A2 (674)
+ *     Length           0x000002B4 (692)
  *     Revision         0x02
- *     Checksum         0x25
+ *     Checksum         0x51
  *     OEM ID           "G83HR"
  *     OEM Table ID     "E4INI"
  *     OEM Revision     0x00000001 (1)
@@ -29,6 +29,11 @@ DefinitionBlock ("", "SSDT", 2, "G83HR", "E4INI", 0x00000001)
         Name (E4RS, 0xFFFF)
         Method (E4G0, 1, Serialized)
         {
+            If (!_OSI ("Darwin"))
+            {
+                Return (0x0F)
+            }
+
             If ((Arg0 != 0x000E0004))
             {
                 Return (0x02)

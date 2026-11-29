@@ -39,6 +39,7 @@ GPI_GPE_EN @ LPCB + 0x006A016C
 | `0x0C` | `HOSTSW_OWN.bit4 != 0` (pad not ACPI-owned) |
 | `0x0D` | `PCHS != PCHL` (unexpected PCH table selection) |
 | `0x0E` | `MISCCFG` routes GPP_E direct (`0xC` in DW0/1/2); do not mask |
+| `0x0F` | `_OSI("Darwin")` false; refuse to touch hardware on another OS |
 
 Why not the upstream `GGPE(...) == 0x6F` guard: on this machine the deployable C
 baseline includes patch `#20`, which changes the `GGPE` fallback to **0x69**.
@@ -53,13 +54,22 @@ instead, which are independent of the AML route.
 - There is **no path that writes bit4=1**. Rollback is "remove the SSDT and
   reboot" (see `docs/recovery/ROLLBACK.md`).
 
+## Interpreter caveats
+
+- The method uses **method-local named** `OperationRegion`/`Field` objects, the
+  same pattern as the OEM `GPC0`/`SPC0`. A second call may fail on some
+  interpreters if they do not clean method-local nodes; `_INI` calls it once.
+  A failure is fail-closed (no write).
+- `_INI` execution and order on macOS is **L3**, not observed.
+- `E4RS` has no normal user-space reader yet; see `agents/E-TEST-AND-RECOVERY.md`.
+
 ## What it proves / does not prove
 
 | Proves | Does not prove |
 |---|---|
 | The SSDT compiles and is namespace-clean (offline) | That macOS executes `_INI` |
 | The guard/bit logic passes the static + model tests | That `GEN` is writable on this firmware |
-| The RMW preserves bit16 in the model | That the mask stops the storm (C already does) |
+| The RMW preserves every non-target bit (full-dword readback) in the model | That the mask stops the storm (C already does) |
 | The failure paths are fail-closed | S0ix resume behaviour |
 | — | The board net of GPP_E_4 |
 
@@ -70,9 +80,9 @@ instead, which are independent of the AML route.
 ```
 
 - iasl 20260930, 0 errors / 0 warnings / 6 remarks;
-- `build/SSDT-G83HR-E4INI.aml` (674 bytes);
+- `build/SSDT-G83HR-E4INI.aml` (692 bytes);
 - `scripts/check_candidate.py`: 39/39 static checks;
-- `tests/simulate_guard.py`: 19/19 logic cases (including E16 preservation).
+- `tests/simulate_guard.py`: 20/20 logic cases (including E16 preservation).
 
 The AML is **not executed** by the build or tests. No hardware is accessed.
 

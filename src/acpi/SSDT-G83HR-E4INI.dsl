@@ -36,6 +36,7 @@
  *  0x0C HOSTSW_OWN bit4 != 0 (pad no longer ACPI-owned)
  *  0x0D PCHS != PCHL (unexpected PCH table selection)
  *  0x0E MISCCFG routes GPP_E direct (0xC in DW0/1/2); GEN.bit4 is not the 0x6F gate
+ *  0x0F _OSI("Darwin") false (refuse to touch hardware on another OS)
  */
 DefinitionBlock ("", "SSDT", 2, "G83HR", "E4INI", 0x00000001)
 {
@@ -54,6 +55,12 @@ DefinitionBlock ("", "SSDT", 2, "G83HR", "E4INI", 0x00000001)
          */
         Method (E4G0, 1, Serialized)
         {
+            /* Defense in depth: refuse to write if the SSDT is loaded on a non-Darwin OS. */
+            If (LNot (_OSI ("Darwin")))
+            {
+                Return (0x0F)
+            }
+
             /* Only GPP_E_4 (group 14, pin 4) is accepted. */
             If (LNotEqual (Arg0, 0x000E0004))
             {

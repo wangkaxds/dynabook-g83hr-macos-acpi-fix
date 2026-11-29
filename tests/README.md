@@ -22,7 +22,7 @@ Output: `build/static-check.json`.
 
 ## 2. Logic model
 
-`tests/simulate_guard.py` — 19 cases of the guard + RMW decision table:
+`tests/simulate_guard.py` — 20 cases of the guard + RMW decision table:
 
 - nominal: `0x10010 → 0x10000`, bit16 preserved;
 - wrong pad, bad LPCB, bad PADBAR, PCH mismatch, MISCCFG direct, E16 identity,

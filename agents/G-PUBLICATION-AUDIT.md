@@ -1,7 +1,7 @@
 # G — 发布审计（隐私 / 版权 / 可发布性）
 
 > **Snapshot note (post-audit):** this audit was taken at 18:30 while the tree
-> was still changing. The M/L defects below were fixed (674 B, 39/39, 19/19,
+> was still changing. The M/L defects below were fixed (692 B, 39/39, 20/20,
 > 183-row manifest, t3 log unignored, license scope clarified). See
 > `PUBLICATION-MANIFEST.md` for the final state.
 

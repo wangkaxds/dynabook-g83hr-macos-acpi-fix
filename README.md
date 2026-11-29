@@ -112,13 +112,13 @@ independent. See [`UPSTREAM.md`](UPSTREAM.md) and [`NOTICE.md`](NOTICE.md).
 
 ## 9. Current implementation (Layer 1)
 
-`src/acpi/SSDT-G83HR-E4INI.dsl` → `build/SSDT-G83HR-E4INI.aml` (674 bytes):
+`src/acpi/SSDT-G83HR-E4INI.dsl` → `build/SSDT-G83HR-E4INI.aml` (692 bytes):
 
 - `E4MK._INI` runs only under `_OSI("Darwin")`;
 - `E4G0(0x000E0004)` guards `LPCB`, `PADBAR`, `PADCFG0`, `PADCFGLOCK`, `GEN`;
 - one 32-bit RMW: `GPI_GPE_EN &= ~0x10`, preserving bit 16 (E16);
 - readback verifies the full dword equals `original & 0xFFFFFFEF` (bit4 cleared, bit16 and all other bits unchanged);
-- `E4RS` returns a result code (`0x00` success, `0x02–0x0E` failures);
+- `E4RS` returns a result code (`0x00` success, `0x02–0x0F` failures);
 - no `_L6F`, no `_PRW`, no `_WAK`, no `_PTS`, no PCH `GPE0_EN` write, no E16 mask;
 - no path writes bit4=1; rollback is "remove the SSDT and reboot".
 
@@ -133,7 +133,7 @@ Details: [`docs/architecture/LAYER1.md`](docs/architecture/LAYER1.md).
 | Forbidden names (`_L6F`, `_PRW`, `_WAK`, `_PTS`, `XPRW`) | none |
 | Forbidden PCH GPE0 constants (`0x187D`, `0x186D`, …) | none |
 | Guard/RMW static checks | 39/39 |
-| Logic simulation (19 cases, incl. E16 preservation, lock, readback failure, other-bit/readback restore) | 19/19 |
+| Logic simulation (20 cases, incl. E16 preservation, lock, readback failure, other-bit/readback restore) | 20/20 |
 
 **These are offline checks.** They do not prove macOS execution, hardware
 writability, or efficacy. See `build/static-check.json`, `build/logic-sim.json`.

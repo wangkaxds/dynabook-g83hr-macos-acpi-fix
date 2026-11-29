@@ -38,11 +38,14 @@ class Hw:
     other_bit_glitch: bool = False
     readback_zero: bool = False
     readback_ones: bool = False
+    darwin: bool = True
     all_ones_read: bool = False
     writes: list[int] = field(default_factory=list)
 
 
 def e4g0(hw: Hw, arg: int) -> int:
+    if not hw.darwin:
+        return 0x0F
     if arg != 0x000E0004:
         return 0x02
     if hw.lpcb in (0, 0xFFFFFFFF):
@@ -95,6 +98,7 @@ def e4g0(hw: Hw, arg: int) -> int:
 
 CASES = [
     ("nominal", Hw(), 0x000E0004, 0x00, 0x10000),
+    ("not_darwin", Hw(darwin=False), 0x000E0004, 0x0F, 0x10010),
     ("wrong_pad", Hw(), 0x000E0010, 0x02, 0x10010),
     ("lpcb_zero", Hw(lpcb=0), 0x000E0004, 0x03, 0x10010),
     ("lpcb_bad", Hw(lpcb=0xFD000001), 0x000E0004, 0x04, 0x10010),
@@ -116,7 +120,7 @@ CASES = [
 ]
 
 # Cases where a failure must not touch the register.
-NO_WRITE_CODES = {0x02, 0x03, 0x04, 0x05, 0x06, 0x07, 0x08, 0x0B, 0x0C, 0x0D, 0x0E}
+NO_WRITE_CODES = {0x02, 0x03, 0x04, 0x05, 0x06, 0x07, 0x08, 0x0B, 0x0C, 0x0D, 0x0E, 0x0F}
 
 
 def main() -> int:

@@ -33,10 +33,10 @@ is **EXPERIMENTAL — NOT DEPLOYED**.
 
 Expected:
 
-- `build/SSDT-G83HR-E4INI.aml` (674 bytes);
+- `build/SSDT-G83HR-E4INI.aml` (692 bytes);
 - `build/disasm.dsl`;
 - `build/static-check.json` — 39/39;
-- `build/logic-sim.json` — 19/19;
+- `build/logic-sim.json` — 20/20;
 - `build/SHA256SUMS`.
 
 No hardware is accessed. The AML is **not executed**.
