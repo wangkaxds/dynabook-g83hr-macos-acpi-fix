@@ -1,0 +1,45 @@
+name: Bug report
+description: Report a build/test/documentation defect (not a hardware experiment)
+title: "[bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Do not use this form for hardware deployment or register writes.**
+        The candidate is EXPERIMENTAL — NOT DEPLOYED. See SECURITY.md.
+  - type: checkboxes
+    id: safety
+    attributes:
+      label: Safety acknowledgement
+      options:
+        - label: I did not write any hardware register, install an SSDT/kext, or change EFI/config/NVRAM/BIOS/EC.
+          required: true
+        - label: I understand the candidate is not validated and must not be installed.
+          required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: Command, expected result, actual result.
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Reproduction
+      description: Exact commands (build.sh, check_candidate.py, simulate_guard.py) and output.
+    validations:
+      required: true
+  - type: input
+    id: env
+    attributes:
+      label: Environment
+      description: OS, iasl version, commit.
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Redacted logs
+      description: Remove serials, UUIDs, paths, emails, IPs, SSIDs.

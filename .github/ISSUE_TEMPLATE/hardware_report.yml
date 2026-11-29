@@ -1,0 +1,52 @@
+name: Hardware compatibility report
+description: Redacted register/firmware data from a Dynabook G83/HR or G83/HS
+title: "[hw] "
+labels: ["hardware-report"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you. **Redact** serial numbers, UUIDs/MLB/ROM/MAC, USB serials,
+        paths, emails, IPs, SSIDs, and Windows keys. Do not attach a full
+        SysReport/ioreg dump; paste only the relevant lines.
+  - type: input
+    id: model
+    attributes:
+      label: Model / board / BIOS
+      placeholder: "dynabook G83/HR, A010D/0001, Version 8.60"
+    validations:
+      required: true
+  - type: input
+    id: dsdt
+    attributes:
+      label: DSDT SHA256
+      placeholder: "b97a49fa…"
+  - type: textarea
+    id: regs
+    attributes:
+      label: E4/E16 registers
+      description: PADCFG0/1, GPI_GPE_STS, GPI_GPE_EN, HOSTSW_OWN, PAD_OWN, PADCFGLOCK/TX, GGPE result.
+      placeholder: |
+        E4  PADCFG0=0x00080102 PADCFG1=0x00000030
+        E16 PADCFG0=0x02080100 PADCFG1=0x0000003C
+        STS=0x00000014 GEN=0x00010010
+        HOSTSW_OWN=0x00002080 PAD_OWN=0
+        PADCFGLOCK=0x00C2FF6F PADCFGLOCKTX=0x0003F3F4
+    validations:
+      required: true
+  - type: input
+    id: rate
+    attributes:
+      label: gpe6F rate (events/s) and sleep mode
+      placeholder: "~360/s; s2idle"
+  - type: textarea
+    id: notes
+    attributes:
+      label: What is different from the documented unit?
+  - type: checkboxes
+    id: redaction
+    attributes:
+      label: Redaction
+      options:
+        - label: I removed all personal/machine identifiers and did not attach full dumps.
+          required: true

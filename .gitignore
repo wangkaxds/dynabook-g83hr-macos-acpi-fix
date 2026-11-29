@@ -1,0 +1,34 @@
+# macOS / OpenCore
+.DS_Store
+._*
+.Spotlight-V100
+.fseventsd
+
+# Internal working material (never publish)
+_internal/
+.upstream/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Build scratch (compiled AML/JSON under build/ IS committed)
+build/tmp/
+build/*.tmp
+*.log
+
+# Archives / large local data
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+*.7z
+*.dmg
+*.iso
+
+# Editors
+.vscode/
+.idea/
+*.swp

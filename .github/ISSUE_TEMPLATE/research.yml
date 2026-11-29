@@ -1,0 +1,33 @@
+name: Research contribution
+description: New evidence, correction, or reproduction
+title: "[research] "
+labels: ["research"]
+body:
+  - type: textarea
+    id: claim
+    attributes:
+      label: Claim or correction
+      description: One sentence. State the evidence level (L1–L4).
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence
+      description: Raw file/register/line, command output, or source citation. Redact identifiers.
+    validations:
+      required: true
+  - type: textarea
+    id: impact
+    attributes:
+      label: What changes
+      description: Which document/decision does this affect? What would falsify it?
+  - type: checkboxes
+    id: rules
+    attributes:
+      label: Rules
+      options:
+        - label: I did not perform a hardware write or deploy the candidate.
+          required: true
+        - label: I kept VOID/NOT EXECUTED labels and did not hide negative results.
+          required: true
