@@ -184,7 +184,7 @@ C 移除了 0x6F 派发，不是修好 pad；其代价未证明为零
 
 ## 13. 已知问题与安全限制
 
-- **仓库不提供通用恢复介质。** 维护者机器的手机 C 已验证；仓库不提供可启动 C USB。见
+- **仓库不提供通用恢复介质。** 维护者机器的手机 C 是**用户确认的 F12 启动**（非机器验证）；OS 无法把它与内盘 ESP 区分，因为两者使用同一 config `469ccc87…`，且手机文件集并非逐字节相同；未测试睡眠。仓库不提供可启动 C USB。见
   [`docs/recovery/RECOVERY-MEDIA-GAP.md`](docs/recovery/RECOVERY-MEDIA-GAP.md)。
 - 5.499 s 暂停（PCH `EN7=0`）意味着“计数归零”不能证明 mask 生效；因果测试必须记录
   PCH `EN7` 与 `gpe6F` flags。

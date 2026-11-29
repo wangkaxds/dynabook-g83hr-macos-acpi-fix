@@ -31,7 +31,7 @@ L1 (read from this unit's files/registers).
 | `GPI_GPE_EN` | `0x00010010` | bit4=E4, bit16=E16 |
 | `HOSTSW_OWN` | `0x00002080` | local only; HS not published |
 | `PAD_OWN` | `0` | local only; HS not published |
-| `GGPE(0x090E0004)` | `0x6F` | both units |
+| `GGPE(0x090E0004)` | `0x69` on C (`#20`), `0x6F` without `#20` | local C uses `#20`; HS raw reports 0x6F |
 | `ISME` | `1` | both units |
 
 ## What does *not* transfer

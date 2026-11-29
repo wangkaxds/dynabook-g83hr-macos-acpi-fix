@@ -617,4 +617,4 @@ labels); EFI/config.plist; third-party EFI/kexts. See `candidates.txt`.
 | GEN write semantics / S0ix rewrite | inferred (L3), not tested |
 | Board net of E4/E16 | inferred (L3), unknown |
 | BIOS 8.90 effect | unknown (L3) |
-| Phase 8 Layer 1/2a efficacy | observed (L3/L4), single unit, short window |
+| Phase 8 Layer 1 execution / Layer 2a no-storm | L1 execution observed; L2a consistency only; efficacy **not proven** (PCH `EN7` not read) |

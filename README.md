@@ -196,8 +196,11 @@ EFI/config; see
 
 ## 13. Known issues and safety limits
 
-- **No general recovery medium is shipped.** The maintainer's phone C is
-  verified on that unit; the repo does not provide a bootable C USB. See
+- **No general recovery medium is shipped.** The maintainer's phone C was
+  **user-confirmed booted** (F12) on that unit; the OS cannot independently
+  distinguish it from the internal ESP because both use config `469ccc87…`,
+  and the phone file set is not byte-identical. Sleep was not tested. The repo
+  does not provide a bootable C USB. See
   [`docs/recovery/RECOVERY-MEDIA-GAP.md`](docs/recovery/RECOVERY-MEDIA-GAP.md).
 - The 5.499 s pause (PCH `EN7=0`) means "storm count = 0" is not proof of a mask;
   a causal test must log PCH `EN7` and `gpe6F` flags.

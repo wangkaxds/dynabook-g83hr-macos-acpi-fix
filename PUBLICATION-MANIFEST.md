@@ -16,7 +16,7 @@
 - **Visibility:** **PUBLIC** (verified with `gh api`: `isPrivate=false`, `visibility=PUBLIC`)
 - **Default branch:** `main`
 - **Release tag:** `v0.1.0-alpha.2` (annotated; Phase 8)
-- **Research releases:** `research-20261128` (initial Phase 9 snapshot) and `research-20261128.1` (adds the 04:52 negative capture); both include the soimy exchange pack; no version semantics
+- **Research releases:** `research-20261128` (initial Phase 9 snapshot) and `research-20261128.1` (adds the 04:52 negative capture), and `research-20261128.2` (final-review doc corrections); all include the soimy exchange pack; no version semantics
 - **Published:** 2026-11-29 (Phase 7); Phase 8 pre-release 2026-11-28; Phase 9 research release 2026-11-28
 - **Warning:** the candidate is **EXPERIMENTAL — single-unit hardware-validated**.
   No installer, no binary release asset, no general recovery medium. Do not

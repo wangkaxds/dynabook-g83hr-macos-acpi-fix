@@ -50,9 +50,9 @@ alpha.2 limits are unchanged.**
 
 ### Release
 
-- Research releases `research-20261128` and `.1`: full public snapshot and the
-  `soimy-exchange-20261128.zip` pack. `.1` adds the 04:52 negative capture. No
-  new hardware validation.
+- Research releases `research-20261128`, `.1`, and `.2`: full public snapshot and
+  the `soimy-exchange-20261128.zip` pack. `.1` adds the 04:52 negative capture;
+  `.2` applies the final-review doc corrections. No new hardware validation.
 
 ### Not changed
 
