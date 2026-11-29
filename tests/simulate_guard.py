@@ -38,6 +38,7 @@ class Hw:
     other_bit_glitch: bool = False
     readback_zero: bool = False
     readback_ones: bool = False
+    partial_glitch: bool = False
     darwin: bool = True
     all_ones_read: bool = False
     writes: list[int] = field(default_factory=list)
@@ -60,6 +61,8 @@ def e4g0(hw: Hw, arg: int) -> int:
         return 0x10
     if any(((hw.misccfg >> s) & 0xF) == 0xC for s in (8, 12, 16)):
         return 0x0E
+    if hw.misccfg != 0x0E0432FB:
+        return 0x10
     if (hw.padcfg0 & 0x06BE3F00) != 0x00080100:
         return 0x06
     if hw.padlock in (0, 0xFFFFFFFF):
@@ -91,15 +94,17 @@ def e4g0(hw: Hw, arg: int) -> int:
         new = 0
     if hw.readback_ones:
         new = 0xFFFFFFFF
+    if hw.partial_glitch:
+        new = (original | BIT4) & ~BIT16
     hw.gen = new
 
     if hw.gen in (0, 0xFFFFFFFF):
         return 0x0B
-    if (hw.gen & BIT4) != 0:
+    if hw.gen == (original & CLEAR_BIT4):
+        return 0x00
+    if hw.gen == original:
         return 0x09
-    if hw.gen != (original & CLEAR_BIT4):
-        return 0x0A
-    return 0x00
+    return 0x0A
 
 
 CASES = [
@@ -123,6 +128,8 @@ CASES = [
     ("other_bit_glitch_stop", Hw(other_bit_glitch=True), 0x000E0004, 0x0A, 0x10004),
     ("readback_zero_invalid", Hw(readback_zero=True), 0x000E0004, 0x0B, 0x0),
     ("readback_ones_invalid", Hw(readback_ones=True), 0x000E0004, 0x0B, 0xFFFFFFFF),
+    ("partial_bit16_stop", Hw(gen=0x10010, partial_glitch=True), 0x000E0004, 0x0A, 0x10),
+    ("misccfg_other", Hw(misccfg=0x0E0432FD), 0x000E0004, 0x10, 0x10010),
     ("all_ones", Hw(all_ones_read=True), 0x000E0004, 0x0B, 0x10010),
     ("gen_zero", Hw(gen=0), 0x000E0004, 0x0B, 0),
     ("preserve_others", Hw(gen=0xFFFF0010), 0x000E0004, 0x00, 0xFFFF0000),

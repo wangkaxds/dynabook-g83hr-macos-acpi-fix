@@ -233,6 +233,30 @@
       "ok": true
     },
     {
+      "case": "partial_bit16_stop",
+      "arg": "0xe0004",
+      "code": "0xa",
+      "expected_code": "0xa",
+      "gen_before": "0x10010",
+      "gen_after": "0x10",
+      "expected_gen": "0x10",
+      "writes": [
+        "0x10000"
+      ],
+      "ok": true
+    },
+    {
+      "case": "misccfg_other",
+      "arg": "0xe0004",
+      "code": "0x10",
+      "expected_code": "0x10",
+      "gen_before": "0x10010",
+      "gen_after": "0x10010",
+      "expected_gen": "0x10010",
+      "writes": [],
+      "ok": true
+    },
+    {
       "case": "all_ones",
       "arg": "0xe0004",
       "code": "0xb",
@@ -268,7 +292,7 @@
       "ok": true
     }
   ],
-  "passed": 23,
+  "passed": 25,
   "failed": 0,
   "status": "PASS"
 }

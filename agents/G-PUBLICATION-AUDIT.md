@@ -1,5 +1,9 @@
 # G — 发布审计（隐私 / 版权 / 可发布性）
 
+> **Phase 8 update (2026-11-28):** 候选已在维护者机器上执行（Layer 1
+> `E4RS=0x00`；Layer 2a 无 0x6F storm）。下文的“NOT DEPLOYED”是 Phase 7
+> 快照，不是当前测试机状态。见 `evidence/phase8/`。
+
 > **Snapshot note (post-audit):** this audit was taken at 18:30 while the tree
 > was still changing. The M/L defects below were fixed (768 B, 41/41, 23/23,
 > 183-row manifest, t3 log unignored, license scope clarified). See

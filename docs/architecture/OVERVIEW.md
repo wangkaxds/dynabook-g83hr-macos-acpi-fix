@@ -25,7 +25,7 @@ frequency.
 The board-level net of GPP_E_4 is **L3/unknown**. `SATA_DEVSLP_0` and `ISH_GP_7`
 are Intel native mux names, not proven board nets.
 
-## Baseline C (the only deployable configuration)
+## Baseline C (the conservative deployable configuration)
 
 C is an OpenCore ACPI patch set, not a driver:
 
@@ -43,13 +43,14 @@ Wi-Fi/WWAN wake, sleep power are untested).
 
 | Layer | Goal | Status |
 |---|---|---|
-| **1** | Mask only E4's `GPI_GPE_EN` bit4 while keeping full C; Darwin-only; no `_L6F`; no PCH EN write | Candidate source + offline build; **NOT DEPLOYED** |
-| **2** | Restore normal shared-GPE processing (`_L6F`/`_PRW`/`#20`) with E4 masked | Design only; blocked by E16, resume, rollback |
+| **1** | Mask only E4's `GPI_GPE_EN` bit4 while keeping full C; Darwin-only; no `_L6F`; no PCH EN write | Executed on the test unit 2026-11-28: `E4RS=0x00`, no storm, 30 s resume; single unit |
+| **2** | Restore normal shared-GPE processing (`_L6F`/`_PRW`/`#20`) with E4 masked | **Layer 2a** executed on the test unit (`_L6F` restored): no storm at boot or after 67 s resume; Layer 2b/3 design only |
 | **3** | Wrapper for resume/S3 if firmware rewrites GEN | Design only; not needed unless Layer 2 proves rewrite |
 
-Layer 1 cannot prove storm suppression: under C, 0x6F never dispatches. Layer 1
-proves only that the SSDT loads, the guards pass, and the readback is sane.
-Efficacy proof requires Layer 2.
+Under C, Layer 1 cannot prove storm suppression: 0x6F never dispatches. Layer 1
+proves the SSDT loads, the guards pass, and the readback is sane. Layer 2a is
+the first efficacy signal; it is single-unit and short-window. E16 remains
+uncharacterised.
 
 ## Diagrams
 

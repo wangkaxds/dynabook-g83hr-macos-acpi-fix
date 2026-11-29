@@ -7,6 +7,12 @@
  *
  * STATUS: EXPERIMENTAL — NOT DEPLOYED. Not hardware-validated.
  *
+ * Observation: E4MK._INI stores E4G0's return code in \_SB.E4RS.
+ * E4R0..E4R4 are present (0x0F) when the matching bit of E4RS is set,
+ * absent (0x0B) otherwise.  Code = sum(1<<n) over present readers.
+ * All five present (0x1F) means E4RS is still 0xFFFF: E4MK._INI did
+ * not run before the readers, so the oracle is invalid.
+ *
  * Design constraints:
  *  - Does NOT define _L6F, _PRW, _WAK or _PTS.
  *  - Does NOT write PCH GPE0_EN (0x187D) or any shared-GPE register.
@@ -147,6 +153,15 @@ DefinitionBlock ("", "SSDT", 2, "G83HR", "E4INI", 0x00000001)
             }
 
             /*
+             * This unit's known-good MISCCFG is 0x0E0432FB (GPE0_DW0/1/2=2/3/4).
+             * Any other value (e.g. 2/3/5 or 2/3/0xD) fails closed.
+             */
+            If (LNotEqual (MCC, 0x0E0432FB))
+            {
+                Return (0x10)
+            }
+
+            /*
              * E4 identity: PMODE=0, TXDIS=1, RXEVCFG=level, RXINV=0,
              * ROUTE_SCI=1. Same mask as the G83/HS sibling.
              * E16 (0x02080100) does not match this mask.
@@ -202,17 +217,22 @@ DefinitionBlock ("", "SSDT", 2, "G83HR", "E4INI", 0x00000001)
             {
                 Return (0x0B)
             }
-            If (LNotEqual (And (Local2, 0x10), Zero))
+
+            /* Success: the whole dword matches the intended masked value. */
+            If (LEqual (Local2, And (Local0, 0xFFFFFFEF)))
+            {
+                Return (Zero)
+            }
+
+            /* Bit4 still 1 and every other bit unchanged: the write did not take. */
+            If (LEqual (Local2, Local0))
             {
                 Return (0x09)
             }
-            If (LNotEqual (Local2, And (Local0, 0xFFFFFFEF)))
-            {
-                /* Never write bit4=1. Leave the mask applied and stop. */
-                Return (0x0A)
-            }
 
-            Return (Zero)
+            /* Anything else (bit4 still 1 with another change, or bit4=0 with
+             * another change): never write bit4=1; leave the mask applied and stop. */
+            Return (0x0A)
         }
 
         /*
@@ -235,6 +255,66 @@ DefinitionBlock ("", "SSDT", 2, "G83HR", "E4INI", 0x00000001)
                 {
                     Store (\_SB.E4G0 (0x000E0004), \_SB.E4RS)
                 }
+            }
+        }
+
+        /*
+         * Oracle readers.  Defined after E4MK (name order E4MK < E4R0) so
+         * ACPICA initializes the setter first; the probe proved this
+         * cross-device _INI -> _STA ordering works on this firmware.
+         */
+        Device (E4R0)
+        {
+            Name (_HID, "GABF010")
+            Name (_UID, Zero)
+            Method (_STA, 0, NotSerialized)
+            {
+                If (LEqual (And (\_SB.E4RS, 0x01), 0x01)) { Return (0x0F) }
+                Return (0x0B)
+            }
+        }
+
+        Device (E4R1)
+        {
+            Name (_HID, "GABF011")
+            Name (_UID, Zero)
+            Method (_STA, 0, NotSerialized)
+            {
+                If (LEqual (And (\_SB.E4RS, 0x02), 0x02)) { Return (0x0F) }
+                Return (0x0B)
+            }
+        }
+
+        Device (E4R2)
+        {
+            Name (_HID, "GABF012")
+            Name (_UID, Zero)
+            Method (_STA, 0, NotSerialized)
+            {
+                If (LEqual (And (\_SB.E4RS, 0x04), 0x04)) { Return (0x0F) }
+                Return (0x0B)
+            }
+        }
+
+        Device (E4R3)
+        {
+            Name (_HID, "GABF013")
+            Name (_UID, Zero)
+            Method (_STA, 0, NotSerialized)
+            {
+                If (LEqual (And (\_SB.E4RS, 0x08), 0x08)) { Return (0x0F) }
+                Return (0x0B)
+            }
+        }
+
+        Device (E4R4)
+        {
+            Name (_HID, "GABF014")
+            Name (_UID, Zero)
+            Method (_STA, 0, NotSerialized)
+            {
+                If (LEqual (And (\_SB.E4RS, 0x10), 0x10)) { Return (0x0F) }
+                Return (0x0B)
             }
         }
     }

@@ -4,8 +4,10 @@ Extracted from the frozen Phase 1–6 archive at
 `<ARCHIVE>/20261129T004558Z/` (project snapshot + SD research tree).
 The source archive was read-only; this tree is a selection, not a complete copy.
 
-**Baseline C is the only deployable configuration. B1/Layer 1/2/3 are NO-GO.**
-Nothing here authorizes a register write, EFI/ACPI/BIOS/EC change, or a reboot.
+**Baseline C is the conservative configuration. Layer 1 and Layer 2a were
+executed on the maintainer's unit on 2026-11-28; they are single-unit results,
+not a general authorization.** Nothing here authorizes a register write,
+EFI/ACPI/BIOS/EC change, or a reboot on another unit.
 
 English reading guide: [`SUMMARY.en.md`](SUMMARY.en.md).
 
@@ -19,6 +21,15 @@ VOID and NOT EXECUTED labels are preserved. See `evidence/EVIDENCE-LEVELS.md` an
 
 | Public path | Archive source | Action | Level | Note |
 |---|---|---|---|---|
+| `research/phase8/PHASE8-REPORT.md` | (generated) | rewrite | L3/L4 | Phase 8 single-unit hardware validation: probe, Layer 1, Layer 2a; limits recorded |
+| `evidence/phase8/README.md` | (generated) | rewrite | L3/L4 index | Phase 8 evidence index and hashes |
+| `evidence/phase8/PROBE-RESULT.md` | (generated) | rewrite | L3 | Zero-write `_STA` oracle result |
+| `evidence/phase8/LAYER1-RESULT.md` | (generated) | rewrite | L3/L4 | Layer 1 `E4RS=0x00` and resume |
+| `evidence/phase8/LAYER2A-RESULT.md` | (generated) | rewrite | L3/L4 | Layer 2a (OEM `_L6F`) no-storm result |
+| `evidence/phase8/layer2a-gpe-sample.csv` | (generated) | rewrite | L3 raw | 386-point ACPI counter sample (Layer 2a, 20:45:36–20:56:25) |
+| `experiments/phase8-zero-write-probe/README.md` | (generated) | rewrite | L3 | Zero-write probe purpose/result |
+| `experiments/phase8-zero-write-probe/SSDT-P8PROBE.dsl` | (generated) | rewrite | L3 | Probe ASL source |
+| `experiments/phase8-zero-write-probe/SSDT-P8PROBE.aml` | (generated) | rewrite | L3 | Probe AML (489 B) |
 | `audits/DATA-AUDIT-phase5-A.md` | `<ARCHIVE>/snapshot/Hackintosh-Diagnostics/E3B-INVESTIGATION/phase5/A-data-audit.md` | copy | L1 audit | E3b-3 raw-data integrity audit (66/66) |
 | `audits/REDTEAM-final-17.md` | `<ARCHIVE>/snapshot/Hackintosh-Diagnostics/E3B-INVESTIGATION/17-MAIN-REDTEAM.md` | copy | L2 audit | Main-agent final red team (supplementary) |
 | `audits/REDTEAM-phase2-G.md` | `<ARCHIVE>/snapshot/Hackintosh-Diagnostics/E3B-INVESTIGATION/agents/G-redteam.md` | copy | L2 audit | Independent red team, round 2 |

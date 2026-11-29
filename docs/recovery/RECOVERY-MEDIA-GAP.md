@@ -1,28 +1,32 @@
 # Recovery-media gap
 
-> **An archive is not a recovery medium.** This project has extensive research
-> data but **no bootable, hash-verified, C-equivalent USB/SD**.
+> **An archive is not a generic recovery medium.** The maintainer's test unit
+> has a verified phone-C medium and a full internal-ESP backup. This repository
+> does **not** ship a bootable C USB/SD for another unit.
 
-## Current facts (L1)
+## Current facts (2026-11-28)
 
-| Medium | `config.plist` SHA256 | Is it C? |
-|---|---|---|
-| SD `/Volumes/OPENCORE/EFI` (bootable) | `92ce1a52…` | **No** (pre-C) |
-| Local `Backups/20261126-2345/SD_OPENCORE_EFI` | `92ce1a52…` | No |
-| Local `Backups/20261126-2345/PHONE_EFI` | `81770ca8…` | No |
-| `Backups/stable-hardmask-20261127-1938/OC/config.plist` | **`469ccc87…`** | **Yes (C)** |
+| Medium | `config.plist` SHA256 | Is it C? | Status |
+|---|---|---|---|
+| Internal ESP backup | **`469ccc87…`** | **Yes (C)** | 492 files; SHA256 verified before Phase 8 |
+| Internal ESP current | `78ed7bda…` | No (Layer 2a) | Rollback to C from `config.plist.pre-p8probe-20261128-201342` |
+| Phone C | **`469ccc87…`** | **Yes (C)** | Boot-tested on the unit; not modified |
+| SD `/Volumes/OPENCORE/EFI` | `92ce1a52…` | No (pre-C) | Not used for Phase 8 |
 
-- The C backup has `OC/` but **no `EFI/BOOT/BOOTx64.efi`**.
-- The internal ESP (`disk0s1`) could not be mounted read-only at the last check,
-  so the running config was not re-verified byte-for-byte.
-- There is no USB test ESP, no NVRAM/boot-order snapshot, and no rollback drill.
-- Therefore C recoverability is at most **R1-** ("files exist"), not R2/R3.
+- The phone C is the verified recovery boot for this unit (F12 → phone UEFI).
+- The internal ESP was mounted read-write for the test; `diskutil mount` can
+  fail until the `msdosfs` kext is loaded. `mount -t msdos` works as root.
+- There is no separate USB test ESP, no NVRAM/boot-order snapshot, and no
+  second-medium drill for another unit.
+- The internal ESP backup includes `EFI/BOOT` and `EFI/OC`; the C config is
+  preserved separately.
 
-## What "recovered" would require
+## What a general recovery medium would require
 
 1. A complete C ESP: `EFI/BOOT/BOOTx64.efi` +
    `EFI/OC/{config.plist,ACPI,Kexts,Drivers,Resources}`.
-2. Two independent media; both hash-verified; at least one boot-tested.
+2. Two independent media; both hash-verified; at least one boot-tested on the
+   target unit.
 3. A drill: boot from the medium, verify config `469ccc87…`, verify `_L6F` is
    absent, verify no 0x6F storm, then return to the internal disk unchanged.
 4. An NVRAM/boot-order snapshot and a written restore procedure.
@@ -38,8 +42,7 @@ From the frozen archive (verify before use):
 
 Do not use the SD's pre-C config as a C rollback.
 
-## What this repository does not do
+## Rollback for the test unit
 
-It does **not** create, format, or bless a boot medium. That requires a separate
-authorization and a physical USB. The research archive documents the gap; it
-does not close it.
+See `docs/recovery/ROLLBACK.md` for the exact Layer 2a → Layer 1 and
+Layer 2a → C paths, including the phone-C boot route.

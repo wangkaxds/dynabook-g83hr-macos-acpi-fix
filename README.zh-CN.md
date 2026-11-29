@@ -2,13 +2,16 @@
 
 **Dynabook G83/HR 的 ACPI GPE 0x6F 中断风暴：macOS/OpenCore 适配与硬件研究。**
 
-> ## 状态：实验性 — 尚未部署
+> ## 状态：实验性 — 单机实机验证
 >
-> - 仓库中的候选 SSDT **从未在真机上运行**。
-> - **不要安装。** 目前没有经过启动验证的恢复介质。
-> - 研究机唯一可部署的配置仍是 **方案 C**（OpenCore 补丁集），见
+> - Layer 1 SSDT 已于 2026-11-28 在维护者的 G83/HR 上执行：
+>   `E4RS=0x00`（bit4 清零、整 dword 读回匹配）、无 storm、30 秒合盖唤醒通过。
+> - 最小 Layer 2a（恢复 OEM `_L6F`，E4 仍被 mask）也已运行：
+>   启动和 67 秒唤醒后均无 0x6F storm。
+> - 这是**单台机器、短窗口**证据。E16 仍未定性；长期稳定性和 `GPI_GPE_EN`
+>   的实时持久性未证明。
+> - **不要在另一台机器上安装。** 保守基线仍是 **方案 C**，见
 >   [`docs/installation/C-BASELINE.md`](docs/installation/C-BASELINE.md)。
-> - G83/HR 上的精准屏蔽**因果验证尚未完成**。
 > - 这是研究仓库，不是安装器，也不是受支持的修复。
 
 ---
@@ -103,67 +106,91 @@ bit4 可停止 0x6F 风暴。本项目复用寄存器布局、身份掩码和“
   `GGPE(0x000E0004)` 返回 **0x69**。改用硬件身份 guard。
 - Layer 1 保持最小：不定义 `_L6F`、不写 PCH `GPE0_EN`、不 mask E16。
 
-## 9. 当前实现（Layer 1）
+## 9. 当前实现（Layer 1 + oracle）
 
-`src/acpi/SSDT-G83HR-E4INI.dsl` → `build/SSDT-G83HR-E4INI.aml`（768 字节）：
+`src/acpi/SSDT-G83HR-E4INI.dsl` → `build/SSDT-G83HR-E4INI.aml`（1071 字节）：
 
 - `E4MK._INI` 仅在 `_OSI("Darwin")` 下执行；
 - `E4G0(0x000E0004)` 依次 guard `LPCB`、`PADBAR`、`PADCFG0`、`PADCFGLOCK`、`GEN`；
 - 唯一写入：32-bit RMW `GPI_GPE_EN &= ~0x10`，保留 bit16（E16）；
 - 读回验证整个 dword 等于 `original & 0xFFFFFFEF`（bit4 清零，bit16 与其它位不变）；
 - `E4RS` 返回结果码（`0x00` 成功，`0x02–0x12` 失败）；
+- `E4R0..E4R4` 把 `E4RS` 每一位发布为 `_STA` 0x0F/0x0B（全 0x0B = 0x00）；
 - 不定义 `_L6F`/`_PRW`/`_WAK`/`_PTS`，不写 PCH `GPE0_EN`，不 mask E16；
-- **没有任何路径写 bit4=1**；回滚是“删 SSDT + 重启”。
+- **AML 没有任何路径写 bit4=1**；这只是写值属性，不代表写入被接受。回滚是“删 SSDT + 重启”。
+
+研究机实测：`E4RS=0x00`、`GpeLastDispatched=110`、无 storm、30 秒唤醒通过。
+见 [`evidence/phase8/`](evidence/phase8/)。
 
 细节见 [`docs/architecture/LAYER1.md`](docs/architecture/LAYER1.md)。
 
-## 10. 已通过的离线测试
+## 10. 测试与单机实机执行
+
+离线：
 
 | 测试 | 结果 |
 |---|---|
-| `iasl` 20260930 编译 | 0 error / 0 warning / 4 remark |
+| `iasl` 20260930 编译 | 0 error / 0 warning / 6 remark |
 | AML header/length/checksum/OEM ID | 通过 |
 | 禁止符号（`_L6F`/`_PRW`/`_WAK`/`_PTS`/`XPRW`） | 无 |
 | 禁止的 PCH GPE0 常量（`0x187D`、`0x186D` 等） | 无 |
 | guard/RMW 静态检查 | 41/41 |
-| 逻辑模拟（23 例，含 E16 保留、锁、写失败、bit16/其它位异常停止） | 23/23 |
+| 逻辑模拟（25 例，含 E16 保留、锁、写失败、bit16/其它位异常停止） | 25/25 |
 
-**这些是离线检查**，不等于 macOS 执行、硬件可写或因果有效。
-见 `build/static-check.json`、`build/logic-sim.json`。
+实机（维护者机器，2026-11-28）：
+
+| 测试 | 结果 |
+|---|---|
+| 零写 `_STA` oracle 探针 | `P8B0..4` 15/11/15/11/15；`P8C0/1` 9/10 |
+| Layer 1 `_INI` + 写入 | `E4RS=0x00`；读回匹配 |
+| Layer 1 启动 | `GpeLastDispatched=110`；~24 GPE/s；无 storm |
+| Layer 1 30 秒唤醒 | 通过；计数正常 |
+| Layer 2a（OEM `_L6F`）启动 + 67 秒唤醒 | 无 storm；0×0x6F wake GPE |
+| Layer 2a 10 分钟采样（386 点） | 只有 110；~21.3 GPE/s；单点最大增量 45 |
+
+离线检查不等于执行；实机行是单机、短窗口观察。见
+`build/static-check.json`、`build/logic-sim.json` 与
+[`evidence/phase8/`](evidence/phase8/)。
 
 ## 11. 尚未验证
 
-- macOS `_INI` 是否可达、相对 GPE 使能的顺序。
-- BIOS 8.60 上 `GPI_GPE_EN` 的写语义（SMM/trap/部分写）。
-- E16 的未来行为。
-- S0ix/S3 resume 是否重写 `GPI_GPE_EN`。
-- 屏蔽是否真的停止风暴（C 已经压住 0x6F，Layer 1 无法证明效力；需要 Layer 2）。
+- 长期稳定性，以及唤醒后 `GPI_GPE_EN.bit4` 是否保持（oracle 是枚举时缓存，
+  不是实时读取）。
+- E16 的未来行为（edge、粘滞 `STS16`、`GEN16=1`）；仍未定性。
+- `_L6F`/`AL6F` 对每一种可能的 0x6F 源的行为。
 - GPP_E_4/E16 的板级网络。
+- 另一台 G83/HR（BIOS 8.60 或不同版本）——没有新的授权与恢复演练，结果不可迁移。
 
 ## 12. 当前可部署基线 C
 
-OpenCore 补丁 `#16–#19`（`_PRW→XPRW`）、`#20`（`GGPE 0x6F→0x69`）、
-`#21`（`_L6F→XL6F`，无 handler）、`-s0ixecwake`；config SHA256
+OpenCore 补丁：RP03/04/05/08 `_PRW→XPRW`、`GGPE 0x6F→0x69`、`_L6F→XL6F`
+（无 handler）、`-s0ixecwake`；config SHA256
 `469ccc87664532aadeca7c508afee02862d3468323cddd95d6141149cd7ac893`。
 C 移除了 0x6F 派发，不是修好 pad；其代价未证明为零
 （RP03/04/05/08 唤醒、TB4 热插拔、Wi-Fi/WWAN 唤醒、睡眠功耗未测）。
 
+维护者的测试机目前运行 **Layer 2a**（Layer 1 + 恢复 OEM `_L6F`）。
+仓库不提供该 EFI/config；见
+[`docs/architecture/LAYER2-LAYER3.md`](docs/architecture/LAYER2-LAYER3.md) 与
+[`docs/recovery/ROLLBACK.md`](docs/recovery/ROLLBACK.md)。
+
 ## 13. 已知问题与安全限制
 
-- **没有可启动、等价于 C 的恢复介质**。见
+- **仓库不提供通用恢复介质。** 维护者机器的手机 C 已验证；仓库不提供可启动 C USB。见
   [`docs/recovery/RECOVERY-MEDIA-GAP.md`](docs/recovery/RECOVERY-MEDIA-GAP.md)。
 - 5.499 s 暂停（PCH `EN7=0`）意味着“计数归零”不能证明 mask 生效；因果测试必须记录
   PCH `EN7` 与 `gpe6F` flags。
 - `PADCFGLOCK.bit4=0` 只说明 GEN 没被该机制锁住，**不证明可写**。
 - E16（`GEN16=1`、`STS16=0`、edge、粘滞）是 armed orphan；`STS=0` 不是安全。
   不要 mask 它。
-- 候选不是已验证修复；不要把它当作已验证修复分发。
+- 2026-11-28 的结果是单机、短窗口；候选不是通用已验证修复，不要这样分发。
 
 ## 14. 研究资料导航
 
-- [`research/`](research/) — Phase 1–6 报告、架构、兼容性、ERRATA、冻结记录（已脱敏）。
-- [`experiments/`](experiments/) — E2/E3、E3b、E3b-2、E3b-3 数据与计划。
-- [`evidence/`](evidence/) — 精选原始 CSV/JSON 与时间线。
+- [`research/`](research/) — Phase 1–8 报告、架构、兼容性、ERRATA、冻结记录（已脱敏）。
+- [`experiments/`](experiments/) — E2/E3、E3b、E3b-2、E3b-3 数据与计划，
+  以及 Phase 8 零写探针。
+- [`evidence/`](evidence/) — 精选原始 CSV/JSON、时间线与 Phase 8 结果。
 - [`audits/`](audits/) — 独立红队与发布审计。
 - [`agents/`](agents/) — 独立子代理报告。
 - [`errata/`](errata/) — VOID / NOT EXECUTED / 已更正结论。
@@ -183,19 +210,22 @@ C 移除了 0x6F 派发，不是修好 pad；其代价未证明为零
 输出：`build/SSDT-G83HR-E4INI.aml`、`build/disasm.dsl`、
 `build/static-check.json`、`build/logic-sim.json`、`build/SHA256SUMS`。
 
-## 16. 未来验证与回滚
+## 16. 验证状态与回滚
 
-本仓库不授权任何实机测试。未来测试需要：
+2026-11-28 已在维护者的 G83/HR 上完成单机测试（Layer 1 与 Layer 2a）。
+见 [`evidence/phase8/`](evidence/phase8/)。这**不授权**另一台机器。
 
-1. 双介质、可启动、哈希可验证、等价于 C 的 USB，并完成演练；
+另一台机器仍需要：
+
+1. 双介质、可启动、哈希可验证、等价于 C 的 USB/SD，并完成演练；
 2. 单独书面授权加载 SSDT；
-3. `E4RS` 的读回路径；
+3. `E4RS` 的读回路径（`_STA` oracle 是一种选择）；
 4. 同 boot 基线、PCH `EN7` 记录、暂停检测；
 5. 回滚方案与停止条件。
 
 见 [`docs/recovery/ROLLBACK.md`](docs/recovery/ROLLBACK.md) 与
 [`docs/architecture/LAYER2-LAYER3.md`](docs/architecture/LAYER2-LAYER3.md)。
-**五项未齐之前，不要安装候选。**
+**五项未齐之前，不要在另一台机器上安装候选。**
 
 ## 17. 贡献
 

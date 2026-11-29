@@ -49,13 +49,14 @@ def check_dsl() -> list[dict]:
         f"{text.count('External (')} External declaration(s)")
     add("E4-only argument", "0x000E0004" in text, "only group 14 / pin 4 accepted")
     add("bit4 mask", "0xFFFFFFEF" in text, "clear bit4 only")
-    add("full-dword readback", "LNotEqual (Local2, And (Local0, 0xFFFFFFEF))" in text,
-        "readback compares the whole dword, not just bit16")
+    add("full-dword readback", "LEqual (Local2, And (Local0, 0xFFFFFFEF))" in text
+        and "LEqual (Local2, Local0)" in text,
+        "success by full-dword equality; no-take only if readback == original")
     add("PADCFGLOCK guard", "0x006A0098" in text and "Return (0x11)" in text, "GEN lock checked")
     add("HOSTSW guard", "0x006A00BC" in text and "Return (0x12)" in text, "ACPI ownership checked")
     add("PCH table guard", "PCHS" in text and "PCHL" in text and "0x0D" in text, "LP table selection")
-    add("MISCCFG direct guard", "And (MCC, 0x00000F00)" in text and "Return (0x0E)" in text
-        and "Return (0x10)" in text, "GPP_E not direct-routed; 0/all-ones rejected")
+    add("MISCCFG identity", "0x0E0432FB" in text and "Return (0x0E)" in text
+        and "Return (0x10)" in text, "known-good 0x0E0432FB; 0xC/unknown rejected")
     add("PADBAR guard", "0x006A000C" in text and "0x0700" in text, "community window checked")
     add("PADCFG0 guard", "0x06BE3F00" in text and "0x00080100" in text, "E4 identity mask checked")
     add("LPCB guard", "0xFD000000" in text, "PM base checked")

@@ -4,8 +4,10 @@
 > record; it is **not** an independent subagent report. Independent review is
 > in `agents/E-TEST-AND-RECOVERY.md` and `agents/H-INDEPENDENT-REDTEAM.md`.
 >
-> **Status:** EXPERIMENTAL — NOT DEPLOYED. No hardware write, no AML load,
-> no SSDT/kext installation, no EFI/config change.
+> **Status (Phase 7 record):** offline build and review. **Update 2026-11-28:**
+> the maintainer's unit executed the candidate (Layer 1, then Layer 2a); see
+> `evidence/phase8/` and `docs/architecture/LAYER1.md`. The build and tests in
+> this document remain offline.
 
 ## 1. Goal
 
@@ -21,13 +23,13 @@ for **GPP_E_4**, while:
 
 | File | Role |
 |---|---|
-| `src/acpi/SSDT-G83HR-E4INI.dsl` | ASL source (`3be4f87c…`) |
-| `build/SSDT-G83HR-E4INI.aml` | compiled AML, 768 bytes (`423a1dba…`) |
+| `src/acpi/SSDT-G83HR-E4INI.dsl` | ASL source (`6ca091e0…`, with oracle readers) |
+| `build/SSDT-G83HR-E4INI.aml` | compiled AML, 1071 bytes (`d3529f01…`) |
 | `build/disasm.dsl` | iasl disassembly for review |
 | `scripts/build.sh` | compile + disassemble + checks + hashes |
-| `scripts/check_candidate.py` | 39 static checks |
+| `scripts/check_candidate.py` | 41 static checks |
 | `scripts/check_namespace.py` | OEM namespace collision precheck |
-| `tests/simulate_guard.py` | 19-case guard/RMW logic model |
+| `tests/simulate_guard.py` | 25-case guard/RMW logic model |
 
 ## 3. ASL structure
 
@@ -42,6 +44,8 @@ DefinitionBlock ("", "SSDT", 2, "G83HR", "E4INI", 1)
     Device (E4MK)                  // fake node for _INI
       _HID "GABF001", _UID 0, _STA 0x0F
       _INI: If (_OSI("Darwin")) E4RS = E4G0(0x000E0004)
+    Device (E4R0..E4R4)            // read-only oracle readers
+      _STA: If (E4RS & bit) Return(0x0F) Else Return(0x0B)
 ```
 
 No `_L6F`, `_PRW`, `_WAK`, `_PTS`, no PCH `GPE0_EN`, no E16 mask.
@@ -88,9 +92,9 @@ GPI_GPE_EN (LPCB + 0x006A016C, dword)
 | Check | Result |
 |---|---|
 | `iasl` 20260930 | 0 errors, 0 warnings, 6 remarks |
-| AML | 768 bytes, header/length/checksum/OEM ID OK |
+| AML | 1071 bytes, header/length/checksum/OEM ID OK |
 | static checks | 41/41 |
-| logic model | 23/23 |
+| logic model | 25/25 |
 | namespace precheck | 0 candidate-name conflicts (private OEM ACPI) |
 | forbidden names/constants | none |
 | `E4ER` writes | exactly 1 (masked value only; no restore) |
@@ -99,18 +103,20 @@ E's independent review caught a real defect: the earlier `MISCCFG` check was a
 text-only match and the AML did not contain the guard. It is now in the AML and
 verified by the disassembly; the readback was also strengthened to full-dword.
 
-## 7. What this does not prove
+## 7. What the 2026-11-28 run did and did not prove
 
-- macOS executes `_INI` in the required order.
-- `GPI_GPE_EN` is writable on BIOS 8.60 (SMM/trap/partial write).
-- The mask stops the storm (C already suppresses 0x6F; Layer 2 is needed).
-- S0ix/S3 does not rewrite GEN.
-- E16 is safe (it is not; do not mask it).
-- The board net of GPP_E_4.
+Proved on the test unit: macOS loads the table, executes `_INI` before the
+oracle readers, `E4G0` returns `0x00`, and the full-dword readback matches the
+masked value. Layer 2a (OEM `_L6F` restored) produced no 0x6F storm at boot or
+after a 67 s resume.
+
+Still not proved: live GEN persistence after `_INI`/resume, long-term
+stability, E16 future behaviour, and any result on another unit.
 
 ## 8. Deployment
 
-**None.** The candidate must not be installed. See
+Executed on the maintainer's unit only, under a one-off authorization. **Do not
+install on another unit.** See
 `docs/installation/CANDIDATE-NOT-FOR-INSTALL.md`,
 `docs/recovery/RECOVERY-MEDIA-GAP.md`, and
 `agents/E-TEST-AND-RECOVERY.md` for the gates.

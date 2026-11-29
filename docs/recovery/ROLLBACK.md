@@ -1,50 +1,89 @@
-# Rollback (future, after an authorized test)
+# Rollback — current test unit and future tests
 
-**This document is a plan, not an instruction to deploy anything.**
+**The maintainer's test unit currently runs Layer 2a.** This document records
+the exact rollback paths used for that state, and the rules for any future
+test. It is not an instruction to deploy anything on another unit.
+
+## Current deployed state (2026-11-28)
+
+| Item | Value |
+|---|---|
+| Test-unit config | `78ed7bda…` (Layer 1 + patch `_L6F→XL6F` disabled) |
+| Layer 1 config backup (ESP) | `EFI/OC/config.plist.pre-layer2-20261128-203757` (`00edee32…`) |
+| C config backup (ESP) | `EFI/OC/config.plist.pre-p8probe-20261128-201342` (`469ccc87…`) |
+| Candidate AML | `EFI/OC/ACPI/SSDT-G83HR-E4INI.aml` (`d3529f01…`, 1071 B) |
+| Recovery boot | phone C: F12 → `MI9UMS32` (verified) |
+| Internal ESP backup | `Backups/phase8-internal-efi-20261128-2004/ESP` (492 files, SHA256 verified) |
+
+### L2a → Layer 1 (keep the E4 mask, disable OEM `_L6F`)
+
+Boot the internal SSD, mount the internal ESP, then:
+
+```sh
+cp /Volumes/EFI/EFI/OC/config.plist.pre-layer2-20261128-203757 \
+   /Volumes/EFI/EFI/OC/config.plist
+# unmount, reboot internal SSD
+```
+
+Expected: `config` `00edee32…`; `E4RS=0x00`; 0x6F not dispatched.
+
+### L2a → C (remove the candidate entirely)
+
+Boot the internal SSD (or phone C if the internal is unstable), mount the
+internal ESP, then:
+
+```sh
+cp /Volumes/EFI/EFI/OC/config.plist.pre-p8probe-20261128-201342 \
+   /Volumes/EFI/EFI/OC/config.plist
+rm -f /Volumes/EFI/EFI/OC/ACPI/SSDT-G83HR-E4INI.aml
+# unmount, reboot internal SSD
+```
+
+Expected: `config` `469ccc87…`; C behavior; no E4INI table.
+
+### If the internal SSD cannot boot
+
+1. Power off (long press).
+2. Boot with F12 → `MI9UMS32` (phone C, verified).
+3. Mount the internal ESP read-write:
+   `sudo mount -t msdos -o rw /dev/disk0s1 /Volumes/EFI`
+   (or `diskutil mount /dev/disk0s1` after the msdosfs kext is loaded).
+4. Apply one of the two rollback paths above.
+5. Reboot the internal SSD.
 
 ## Principles
 
 - A failed mask must never re-enable the shared GPE automatically.
-- Rollback is "remove the candidate SSDT + reboot", not a register write.
-- The internal ESP must not be the first place the candidate is tried.
-- Without a bootable C medium, there is no rollback. Stop here.
+- Rollback is "restore the config / remove the SSDT + reboot", not a register
+  write.
+- The internal ESP is not the first place to try a new candidate on another
+  unit.
+- Without a bootable recovery medium, there is no rollback. Stop.
 
-## Preconditions (all required)
+## For a future, separately authorized test
 
-- [ ] Bootable C USB (two media) verified by a real boot.
-- [ ] USB test ESP (separate from the internal ESP) prepared.
+- [ ] Bootable, hash-verified recovery medium (two media) and a real boot drill.
+- [ ] Separate USB test ESP, not the internal ESP.
 - [ ] NVRAM/boot-order snapshot.
 - [ ] Written authorization for the SSDT load.
-- [ ] A readback path for `E4RS`.
+- [ ] A read path for `E4RS` (the `_STA` oracle is one option).
 - [ ] A same-boot baseline and a pause detector.
-
-## If a test is authorized later
-
-1. Boot the USB test ESP, not the internal ESP.
-2. Record baseline: `gpe6F` rate, PCH `EN7`, `GPI_GPE_EN`, `PADCFG0`, `E4RS`.
-3. Load the candidate SSDT only on the test ESP.
-4. Observe: `E4RS` code, `GPI_GPE_EN.bit4`, bit16 unchanged, `gpe6F`, PCH `EN7`,
-   SCI, `gpe6E`.
-5. Stop immediately if: bit16 changes, the storm persists with bit4=0, the
-   machine panics, or `E4RS` is not a known code.
-6. Rollback: remove the SSDT from the test ESP, reboot the internal ESP, verify
-   C is unchanged.
 
 ## Pass / fail
 
 | Result | Meaning |
 |---|---|
-| `E4RS=0x00`, `GEN.bit4=0`, `GEN.bit16=1`, no regression, PCH `EN7=0` | Layer 1 executed under C; efficacy **not** proven (C gates 0x6F) |
-| `E4RS=0x00`, `GEN.bit4=0`, `GEN.bit16=1`, storm absent, PCH `EN7=1` | Layer 2 efficacy signal (requires Layer 2) |
+| `E4RS=0x00`, readback matches, no regression, 0x6F not dispatched | Layer 1 executed; efficacy not proven |
+| `E4RS=0x00`, readback matches, no storm, 0x6F dispatchable (L2a) | Layer 2a efficacy signal (test unit, short window) |
 | `E4RS=0x09` | write did not take; no change; stop |
-| `E4RS=0x0A` | bit16 changed and was restored; stop, do not retry |
+| `E4RS=0x0A` | a non-target bit changed; **no restore**, bit4 stays 0; stop, do not retry |
 | `E4RS=0x07` | locked; no write; stop |
-| storm absent but PCH `EN7=0` in a **Layer 2** test | **false positive** (channel gated); discard the window |
-| panic / no boot | boot the C USB; do not retry the candidate |
+| storm absent but PCH `EN7=0` | **false positive** (channel gated); discard the window |
+| panic / no boot | boot the recovery medium; do not retry the candidate |
 
 ## Never
 
 - Never write `E4EN=1` to "recover" inside the same test.
 - Never mask E16.
-- Never restore `_L6F` to "see the storm" without Layer-2 gates.
-- Never change `#20` and `#21` in the same step.
+- Never restore `_L6F` to "see the storm" without the Layer 2 gates.
+- Never change the `GGPE` fallback and the `_L6F` rename in the same step.

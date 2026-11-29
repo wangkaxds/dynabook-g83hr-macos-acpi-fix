@@ -4,7 +4,7 @@ Two offline layers; neither touches hardware or executes AML.
 
 ## 1. Static safety checks
 
-`scripts/check_candidate.py` — 39 checks on the ASL, AML header, and
+`scripts/check_candidate.py` — 41 checks on the ASL, AML header, and
 disassembly:
 
 - no `_L6F`, `_PRW`, `_WAK`, `_PTS`, `XPRW`;
@@ -16,13 +16,13 @@ disassembly:
 - `LPCB`, `PCHS/PCHL`, `PADBAR`, `MISCCFG`, `PADCFG0`, `PADCFGLOCK`, `HOSTSW` guards;
 - no unconditional `Store(One, E4ER)`;
 - AML signature/length/checksum/OEM ID;
-- two `E4ER` writes in the disassembly (mask + restore).
+- exactly one `E4ER` write in the disassembly (the masked value; no restore).
 
 Output: `build/static-check.json`.
 
 ## 2. Logic model
 
-`tests/simulate_guard.py` — 23 cases of the guard + RMW decision table:
+`tests/simulate_guard.py` — 25 cases of the guard + RMW decision table:
 
 - nominal: `0x10010 → 0x10000`, bit16 preserved;
 - wrong pad, bad LPCB, bad PADBAR, PCH mismatch, MISCCFG direct, E16 identity,
@@ -49,13 +49,14 @@ unit's DSDT/SSDTs. A clean clone can verify the committed file's hash but
 cannot regenerate the check without those tables. This is a **private-ACPI
 supplement**, not a substitute for the static checks.
 
-## What is not tested
+## What is not tested here
 
 - AML execution (no interpreter is run; SystemMemory reads could touch real
   MMIO, so this is deliberate).
-- macOS `_INI` reachability or ACPICA order.
-- Hardware writability, SMM/trap behaviour, S0ix resume.
-- Storm suppression (C already suppresses 0x6F).
+- Hardware writability, SMM/trap behaviour, long-term resume.
+- Storm suppression on another unit.
 
-These must be validated only after the recovery medium and a separate hardware
-authorization exist.
+The 2026-11-28 hardware run was separate and is recorded in
+`evidence/phase8/`: macOS `_INI` executed, `E4RS=0x00`, and Layer 2a produced
+no storm in a short window. That is single-unit evidence, not a test result
+for other units.

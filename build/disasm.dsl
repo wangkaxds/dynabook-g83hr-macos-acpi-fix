@@ -9,9 +9,9 @@
  *
  * Original Table Header:
  *     Signature        "SSDT"
- *     Length           0x00000300 (768)
+ *     Length           0x0000042F (1071)
  *     Revision         0x02
- *     Checksum         0xD4
+ *     Checksum         0x83
  *     OEM ID           "G83HR"
  *     OEM Table ID     "E4INI"
  *     OEM Revision     0x00000001 (1)
@@ -108,6 +108,11 @@ DefinitionBlock ("", "SSDT", 2, "G83HR", "E4INI", 0x00000001)
                 Return (0x0E)
             }
 
+            If ((MCC != 0x0E0432FB))
+            {
+                Return (0x10)
+            }
+
             If (((CFG0 & 0x06BE3F00) != 0x00080100))
             {
                 Return (0x06)
@@ -152,17 +157,17 @@ DefinitionBlock ("", "SSDT", 2, "G83HR", "E4INI", 0x00000001)
                 Return (0x0B)
             }
 
-            If (((Local2 & 0x10) != Zero))
+            If ((Local2 == (Local0 & 0xFFFFFFEF)))
+            {
+                Return (Zero)
+            }
+
+            If ((Local2 == Local0))
             {
                 Return (0x09)
             }
 
-            If ((Local2 != (Local0 & 0xFFFFFFEF)))
-            {
-                Return (0x0A)
-            }
-
-            Return (Zero)
+            Return (0x0A)
         }
 
         Device (E4MK)
@@ -180,6 +185,81 @@ DefinitionBlock ("", "SSDT", 2, "G83HR", "E4INI", 0x00000001)
                 {
                     \_SB.E4RS = \_SB.E4G0 (0x000E0004)
                 }
+            }
+        }
+
+        Device (E4R0)
+        {
+            Name (_HID, "GABF010")  // _HID: Hardware ID
+            Name (_UID, Zero)  // _UID: Unique ID
+            Method (_STA, 0, NotSerialized)  // _STA: Status
+            {
+                If (((\_SB.E4RS & One) == One))
+                {
+                    Return (0x0F)
+                }
+
+                Return (0x0B)
+            }
+        }
+
+        Device (E4R1)
+        {
+            Name (_HID, "GABF011")  // _HID: Hardware ID
+            Name (_UID, Zero)  // _UID: Unique ID
+            Method (_STA, 0, NotSerialized)  // _STA: Status
+            {
+                If (((\_SB.E4RS & 0x02) == 0x02))
+                {
+                    Return (0x0F)
+                }
+
+                Return (0x0B)
+            }
+        }
+
+        Device (E4R2)
+        {
+            Name (_HID, "GABF012")  // _HID: Hardware ID
+            Name (_UID, Zero)  // _UID: Unique ID
+            Method (_STA, 0, NotSerialized)  // _STA: Status
+            {
+                If (((\_SB.E4RS & 0x04) == 0x04))
+                {
+                    Return (0x0F)
+                }
+
+                Return (0x0B)
+            }
+        }
+
+        Device (E4R3)
+        {
+            Name (_HID, "GABF013")  // _HID: Hardware ID
+            Name (_UID, Zero)  // _UID: Unique ID
+            Method (_STA, 0, NotSerialized)  // _STA: Status
+            {
+                If (((\_SB.E4RS & 0x08) == 0x08))
+                {
+                    Return (0x0F)
+                }
+
+                Return (0x0B)
+            }
+        }
+
+        Device (E4R4)
+        {
+            Name (_HID, "GABF014")  // _HID: Hardware ID
+            Name (_UID, Zero)  // _UID: Unique ID
+            Method (_STA, 0, NotSerialized)  // _STA: Status
+            {
+                If (((\_SB.E4RS & 0x10) == 0x10))
+                {
+                    Return (0x0F)
+                }
+
+                Return (0x0B)
             }
         }
     }

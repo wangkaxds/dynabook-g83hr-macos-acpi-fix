@@ -1,7 +1,9 @@
-# Baseline C — the only deployable configuration
+# Baseline C — the conservative deployable configuration
 
-**Do not change C as part of this repository.** C is the current deployable mitigation on
-the research unit; it is not a fix for the pad.
+**Do not change C as part of this repository.** C is the conservative mitigation
+for other units; it is not a fix for the pad. The maintainer's test unit
+currently runs the experimental Layer 2a (Layer 1 + OEM `_L6F`); C remains the
+fallback and the baseline for any unit without a new authorization.
 
 ## Composition
 

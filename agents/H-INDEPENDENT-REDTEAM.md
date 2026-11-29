@@ -1,5 +1,10 @@
 # H — Independent red team (Phase 7)
 
+> **Phase 8 update (2026-11-28):** the candidate was executed on the
+> maintainer's unit (Layer 1: `E4RS=0x00`; Layer 2a: no 0x6F storm). The
+> "NOT DEPLOYED" verdict below is the historical Phase 7 snapshot, not the
+> current test-unit state. See `evidence/phase8/`.
+
 > **Post-audit fix:** H1/H2 and the M1–M4 fail-open issues were fixed after this
 > review. The `0x0A` restore write was removed (bit4 stays 0); the checker now
 > enforces exactly one `E4ER = Local1`; MISCCFG/PADCFGLOCK/HOSTSW/readback

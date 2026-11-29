@@ -3,14 +3,18 @@
 **macOS/OpenCore adaptation and hardware research for the ACPI GPE 0x6F
 interrupt storm on Dynabook G83/HR.**
 
-> ## Status: EXPERIMENTAL — NOT DEPLOYED
+> ## Status: EXPERIMENTAL — single-unit hardware validation
 >
-> - The candidate SSDT in this repository has **never run on hardware**.
-> - **Do not install it.** There is no bootable, verified recovery medium yet.
-> - The only deployable configuration on the research unit remains **baseline C**
->   (an OpenCore patch set), documented in
+> - The Layer 1 SSDT was executed on the maintainer's G83/HR on 2026-11-28:
+>   `E4RS=0x00` (bit4 cleared, full-dword readback matched), no storm, and a
+>   30 s clamshell resume passed.
+> - A minimal Layer 2a test (OEM `_L6F` restored, E4 still masked) also ran:
+>   no 0x6F storm at boot or after a 67 s resume.
+> - This is **one unit, short-window** evidence. E16 is still uncharacterised;
+>   long-term stability and live `GPI_GPE_EN` persistence are not proven.
+> - **Do not install this on another unit.** The conservative baseline remains
+>   **C**, documented in
 >   [`docs/installation/C-BASELINE.md`](docs/installation/C-BASELINE.md).
-> - The precise-mask causal test on G83/HR has **not** been done.
 > - This is a research repository, not an installer or a supported fix.
 
 ---
@@ -110,21 +114,27 @@ independent. See [`UPSTREAM.md`](UPSTREAM.md) and [`NOTICE.md`](NOTICE.md).
   Use hardware identity guards instead.
 - Keep Layer 1 minimal: no `_L6F`, no PCH `GPE0_EN` write, no E16 mask.
 
-## 9. Current implementation (Layer 1)
+## 9. Current implementation (Layer 1 + oracle)
 
-`src/acpi/SSDT-G83HR-E4INI.dsl` → `build/SSDT-G83HR-E4INI.aml` (768 bytes):
+`src/acpi/SSDT-G83HR-E4INI.dsl` → `build/SSDT-G83HR-E4INI.aml` (1071 bytes):
 
 - `E4MK._INI` runs only under `_OSI("Darwin")`;
 - `E4G0(0x000E0004)` guards `LPCB`, `PADBAR`, `PADCFG0`, `PADCFGLOCK`, `GEN`;
 - one 32-bit RMW: `GPI_GPE_EN &= ~0x10`, preserving bit 16 (E16);
 - readback verifies the full dword equals `original & 0xFFFFFFEF` (bit4 cleared, bit16 and all other bits unchanged);
 - `E4RS` returns a result code (`0x00` success, `0x02–0x12` failures);
+- `E4R0..E4R4` publish each `E4RS` bit as `_STA` 0x0F/0x0B (all 0x0B = 0x00);
 - no `_L6F`, no `_PRW`, no `_WAK`, no `_PTS`, no PCH `GPE0_EN` write, no E16 mask;
-- no path writes bit4=1; rollback is "remove the SSDT and reboot".
+- no path in the AML writes bit4=1; that is a property of the store value, not proof the store was accepted. Rollback is "remove the SSDT and reboot".
+
+Executed on the test unit: `E4RS=0x00`, `GpeLastDispatched=110`, no storm,
+30 s resume passed. See [`evidence/phase8/`](evidence/phase8/).
 
 Details: [`docs/architecture/LAYER1.md`](docs/architecture/LAYER1.md).
 
-## 10. Offline tests passed
+## 10. Tests and single-unit execution
+
+Offline:
 
 | Test | Result |
 |---|---|
@@ -133,32 +143,50 @@ Details: [`docs/architecture/LAYER1.md`](docs/architecture/LAYER1.md).
 | Forbidden names (`_L6F`, `_PRW`, `_WAK`, `_PTS`, `XPRW`) | none |
 | Forbidden PCH GPE0 constants (`0x187D`, `0x186D`, …) | none |
 | Guard/RMW static checks | 41/41 |
-| Logic simulation (23 cases, incl. E16 preservation, lock, readback failure, other-bit/readback stop) | 23/23 |
+| Logic simulation (25 cases, incl. E16 preservation, lock, readback failure, other-bit/readback stop) | 25/25 |
 
-**These are offline checks.** They do not prove macOS execution, hardware
-writability, or efficacy. See `build/static-check.json`, `build/logic-sim.json`.
+Hardware (maintainer's unit, 2026-11-28):
+
+| Test | Result |
+|---|---|
+| Zero-write `_STA` oracle probe | `P8B0..4` 15/11/15/11/15; `P8C0/1` 9/10 |
+| Layer 1 `_INI` + write | `E4RS=0x00`; readback matched |
+| Layer 1 boot | `GpeLastDispatched=110`; ~24 GPE/s; no storm |
+| Layer 1 30 s resume | passed; counters normal |
+| Layer 2a (OEM `_L6F`) boot + 67 s resume | no storm; 0×0x6F wake GPEs |
+| Layer 2a 10-minute sample (386 points) | 110 only; ~21.3 GPE/s; max 1-sample delta 45 |
+
+The offline checks do not prove execution; the hardware rows are single-unit,
+short-window observations. See `build/static-check.json`,
+`build/logic-sim.json`, and [`evidence/phase8/`](evidence/phase8/).
 
 ## 11. Not yet validated
 
-- macOS `_INI` reachability and order relative to GPE enable.
-- `GPI_GPE_EN` write semantics on BIOS 8.60 (SMM/trap/partial write).
-- E16 future behaviour.
-- S0ix/S3 resume rewrite of `GPI_GPE_EN`.
-- That the mask stops the storm (C already suppresses 0x6F, so Layer 1 cannot
-  prove efficacy; Layer 2 is required).
+- Long-term stability, and `GPI_GPE_EN.bit4` persistence after resume (the
+  oracle is cached at enumeration, not a live read).
+- E16 future behaviour (edge, sticky `STS16`, `GEN16=1`); still uncharacterised.
+- `_L6F`/`AL6F` behaviour for every possible 0x6F source.
 - The board-level net of GPP_E_4/E16.
+- Another G83/HR unit (BIOS 8.60 or different) — no result is transferable
+  without a new authorization and recovery drill.
 
 ## 12. Current deployable baseline C
 
-OpenCore patches `#16–#19` (`_PRW→XPRW`), `#20` (`GGPE 0x6F→0x69`), `#21`
-(`_L6F→XL6F`, no handler), `-s0ixecwake`; config SHA256
+OpenCore patches: RP03/04/05/08 `_PRW→XPRW`, `GGPE 0x6F→0x69`, `_L6F→XL6F`
+(no handler), `-s0ixecwake`; config SHA256
 `469ccc87664532aadeca7c508afee02862d3468323cddd95d6141149cd7ac893`.
 C removes 0x6F dispatch; it does not fix the pad. Its cost is not proven zero
 (RP03/04/05/08 wake, TB4 hotplug, Wi-Fi/WWAN wake, sleep power untested).
 
+The maintainer's test unit currently runs **Layer 2a** (Layer 1 + OEM `_L6F`
+restored). The repo does not ship that EFI/config; see
+[`docs/architecture/LAYER2-LAYER3.md`](docs/architecture/LAYER2-LAYER3.md) and
+[`docs/recovery/ROLLBACK.md`](docs/recovery/ROLLBACK.md).
+
 ## 13. Known issues and safety limits
 
-- **No bootable C-equivalent recovery medium.** See
+- **No general recovery medium is shipped.** The maintainer's phone C is
+  verified on that unit; the repo does not provide a bootable C USB. See
   [`docs/recovery/RECOVERY-MEDIA-GAP.md`](docs/recovery/RECOVERY-MEDIA-GAP.md).
 - The 5.499 s pause (PCH `EN7=0`) means "storm count = 0" is not proof of a mask;
   a causal test must log PCH `EN7` and `gpe6F` flags.
@@ -166,16 +194,19 @@ C removes 0x6F dispatch; it does not fix the pad. Its cost is not proven zero
   prove GEN is writable.
 - E16 (`GEN16=1`, `STS16=0`, edge, sticky) is an armed orphan. `STS=0` is not
   safety. Do not mask it.
-- The candidate is not a validated fix; do not distribute it as one.
+- The 2026-11-28 results are one unit and short-window; the candidate is not a
+  general validated fix. Do not distribute it as one.
 
 ## 14. Research navigation
 
-- [`research/`](research/) — Phase 1–6 reports, architecture, compatibility,
+- [`research/`](research/) — Phase 1–8 reports, architecture, compatibility,
   errata, freeze record (redacted for publication).
 - [`research/SUMMARY.en.md`](research/SUMMARY.en.md) — English reading guide to
   the Chinese-language research archive.
-- [`experiments/`](experiments/) — E2/E3, E3b, E3b-2, E3b-3 data and plans.
-- [`evidence/`](evidence/) — selected raw CSVs/JSON and timelines.
+- [`experiments/`](experiments/) — E2/E3, E3b, E3b-2, E3b-3 data and plans,
+  plus the Phase 8 zero-write probe.
+- [`evidence/`](evidence/) — selected raw CSVs/JSON, timelines, and Phase 8
+  results.
 - [`audits/`](audits/) — independent red-team and publication audits.
 - [`agents/`](agents/) — independent agent reports.
 - [`errata/`](errata/) — VOID / NOT EXECUTED / corrected claims.
@@ -196,19 +227,23 @@ Requirements: `iasl` (ACPICA 20260930), Python 3.9+.
 Outputs: `build/SSDT-G83HR-E4INI.aml`, `build/disasm.dsl`,
 `build/static-check.json`, `build/logic-sim.json`, `build/SHA256SUMS`.
 
-## 16. Future validation and rollback
+## 16. Validation status and rollback
 
-No real test is authorized by this repository. A future test needs:
+A single-unit test was performed on the maintainer's G83/HR on 2026-11-28
+(Layer 1 and Layer 2a). See [`evidence/phase8/`](evidence/phase8/). It does
+**not** authorize another unit.
 
-1. a bootable, hash-verified C-equivalent USB (two media) and a drill;
+Another unit still needs:
+
+1. a bootable, hash-verified C-equivalent USB/SD (two media) and a drill;
 2. a separate written authorization for loading an SSDT;
-3. a readback path for `E4RS`;
+3. a readback path for `E4RS` (the `_STA` oracle is one option);
 4. a same-boot baseline, PCH `EN7` logging, and a pause detector;
 5. a rollback plan and a stop condition.
 
 See [`docs/recovery/ROLLBACK.md`](docs/recovery/ROLLBACK.md) and
 [`docs/architecture/LAYER2-LAYER3.md`](docs/architecture/LAYER2-LAYER3.md).
-**Do not install the candidate before all five exist.**
+**Do not install the candidate on another unit before all five exist.**
 
 ## 17. Contributing
 

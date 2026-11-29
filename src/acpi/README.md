@@ -14,7 +14,7 @@ Outputs in `build/`:
 
 | File | What |
 |---|---|
-| `SSDT-G83HR-E4INI.aml` | compiled candidate (768 bytes) |
+| `SSDT-G83HR-E4INI.aml` | compiled candidate (1071 bytes, including oracle readers) |
 | `disasm.dsl` | iasl disassembly for review |
 | `static-check.json` | static safety checks |
 | `logic-sim.json` | guard/RMW model results |
@@ -30,5 +30,9 @@ Outputs in `build/`:
 
 ## Status
 
-**EXPERIMENTAL — NOT DEPLOYED.** The AML is not executed by the build.
-Do not add it to an EFI or load it. See `docs/installation/`.
+**EXPERIMENTAL — executed once on the maintainer's unit (2026-11-28).**
+`E4RS=0x00`; no storm; 30 s resume passed. The build itself is offline.
+
+Do not add it to another unit's EFI without the gates in
+`docs/installation/`. The zero-write probe used to validate the oracle is in
+`experiments/phase8-zero-write-probe/`.

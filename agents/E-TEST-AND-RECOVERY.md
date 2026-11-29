@@ -1,5 +1,9 @@
 # E — 验证、部署与恢复计划（Phase 7）
 
+> **Phase 8 update (2026-11-28):** 候选已在维护者机器上执行（Layer 1
+> `E4RS=0x00`；Layer 2a 无 0x6F storm）。下文的 NO-GO/“未部署”是 Phase 7
+> 快照结论，不是当前测试机状态。见 `evidence/phase8/`。
+
 > **Snapshot note (post-audit):** the candidate was extended after this review
 > (full-dword readback; 768 B; 41/41 static; 23/23 logic). The defects listed
 > below were triaged; see `PUBLICATION-MANIFEST.md` for the final state.

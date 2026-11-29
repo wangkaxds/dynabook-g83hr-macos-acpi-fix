@@ -70,7 +70,7 @@
     {
       "check": "full-dword readback",
       "ok": true,
-      "detail": "readback compares the whole dword, not just bit16"
+      "detail": "success by full-dword equality; no-take only if readback == original"
     },
     {
       "check": "PADCFGLOCK guard",
@@ -88,9 +88,9 @@
       "detail": "LP table selection"
     },
     {
-      "check": "MISCCFG direct guard",
+      "check": "MISCCFG identity",
       "ok": true,
-      "detail": "GPP_E not direct-routed; 0/all-ones rejected"
+      "detail": "known-good 0x0E0432FB; 0xC/unknown rejected"
     },
     {
       "check": "PADBAR guard",
@@ -130,7 +130,7 @@
     {
       "check": "aml length",
       "ok": true,
-      "detail": "768/768"
+      "detail": "1071/1071"
     },
     {
       "check": "aml checksum",
