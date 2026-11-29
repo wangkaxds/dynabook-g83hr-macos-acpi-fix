@@ -1,0 +1,20 @@
+label: smoke
+start_local: 2026-11-28T08:04:40.087487+00:00
+kernel: 6.18.60-1-lts
+samples: 11  interval: 1.0s
+
+gpe6F: 284734 -> 288254  delta=3520  dt=10.002s  rate=351.93/s
+        0s..     10s     351.92/s  delta=3168
+gpe6E: 23602 -> 23810  delta=208  dt=10.002s  rate=20.80/s
+        0s..     10s      20.77/s  delta=187
+sci: 307752 -> 311471  delta=3719  dt=10.002s  rate=371.83/s
+        0s..     10s     371.92/s  delta=3348
+gpe_all: 308336 -> 312065  delta=3729  dt=10.002s  rate=372.83/s
+        0s..     10s     372.69/s  delta=3355
+
+flags_start:
+  gpe6F: STS enabled unmasked
+  gpe6E: EN enabled unmasked
+flags_end:
+  gpe6F: EN STS enabled unmasked
+  gpe6E: EN enabled unmasked

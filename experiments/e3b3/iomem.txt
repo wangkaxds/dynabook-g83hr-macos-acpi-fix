@@ -1,0 +1,110 @@
+00000000-00000fff : Reserved
+00001000-0009efff : System RAM
+0009f000-000fffff : Reserved
+  000a0000-000bffff : PCI Bus 0000:00
+  000e0000-000fffff : PCI Bus 0000:00
+    000f0000-000fffff : System ROM
+00100000-3be54fff : System RAM
+3be55000-3be55fff : Reserved
+3be56000-409defff : System RAM
+409df000-409dffff : Reserved
+409e0000-49a06fff : System RAM
+49a07000-49c23fff : Reserved
+49c24000-4ec88fff : System RAM
+4ec89000-4ec89fff : Reserved
+4ec8a000-515d2fff : System RAM
+515d3000-599dafff : Reserved
+599db000-59aaefff : ACPI Tables
+59aaf000-59b6afff : ACPI Non-volatile Storage
+  59ad9000-59ad9fff : USBC000:00
+59b6b000-5a7fefff : Reserved
+5a7ff000-5a7fffff : System RAM
+5a800000-60ffffff : Reserved
+61200000-613fffff : Reserved
+62000000-687fffff : Reserved
+  64800000-687fffff : Graphics Stolen Memory
+68800000-bfffffff : PCI Bus 0000:00
+  68800000-68800fff : 0000:00:1f.5
+    68800000-68800fff : spi_intel_pci
+  6a000000-761fffff : PCI Bus 0000:2c
+  78000000-841fffff : PCI Bus 0000:01
+  84200000-842fffff : PCI Bus 0000:58
+    84200000-84203fff : 0000:58:00.0
+      84200000-84203fff : nvme
+  84300000-843fffff : PCI Bus 0000:57
+    84300000-84300fff : 0000:57:00.0
+      84300000-84300fff : rtsx_pci
+  84400000-8441ffff : 0000:00:1f.6
+    84400000-8441ffff : e1000e
+c0000000-c58fffff : PCI ECAM 0000 [bus 00-58]
+fd000000-fd68ffff : pnp 00:03
+fd690000-fd69ffff : INT34C5:00
+  fd690000-fd69ffff : INT34C5:00 INT34C5:00
+fd6a0000-fd6affff : INT34C5:00
+  fd6a0000-fd6affff : INT34C5:00 INT34C5:00
+fd6b0000-fd6cffff : pnp 00:03
+fd6d0000-fd6dffff : INT34C5:00
+  fd6d0000-fd6dffff : INT34C5:00 INT34C5:00
+fd6e0000-fd6effff : INT34C5:00
+  fd6e0000-fd6effff : INT34C5:00 INT34C5:00
+fd6f0000-fdffffff : pnp 00:03
+fe000000-fe010fff : Reserved
+fe04c000-fe04ffff : pnp 00:03
+fe050000-fe0affff : pnp 00:03
+fe0d0000-fe0fffff : pnp 00:03
+fe200000-fe7fffff : pnp 00:03
+fec00000-fec00fff : Reserved
+  fec00000-fec003ff : IOAPIC 0
+fed00000-fed00fff : Reserved
+  fed00000-fed003ff : HPET 0
+    fed00000-fed003ff : PNP0103:00
+fed20000-fed7ffff : Reserved
+  fed40000-fed44fff : MSFT0101:00
+    fed40000-fed44fff : MSFT0101:00 MSFT0101:00
+fed84000-fed84fff : dmar1
+fed85000-fed85fff : dmar2
+fed90000-fed90fff : dmar0
+fed91000-fed91fff : dmar3
+feda0000-feda0fff : pnp 00:02
+feda1000-feda1fff : pnp 00:02
+fedc0000-fedc7fff : pnp 00:02
+fee00000-fee00fff : Reserved
+ff000000-ffffffff : pnp 00:03
+100000000-3977fffff : System RAM
+  374e00000-376303047 : Kernel code
+  376400000-377419fff : Kernel rodata
+  377600000-3778df9ff : Kernel data
+  378296000-3787fffff : Kernel bss
+397800000-397ffffff : RAM buffer
+4000000000-7fffffffff : PCI Bus 0000:00
+  4000000000-403fffffff : 0000:00:02.0
+  4040000000-411fffffff : 0000:00:02.0
+  4120000000-4126ffffff : 0000:00:02.0
+  4127000000-4127000fff : 0000:00:15.0
+    4127000000-41270001ff : lpss_dev
+      4127000000-41270001ff : i2c_designware.0 lpss_dev
+    4127000200-41270002ff : lpss_priv
+    4127000800-4127000fff : idma64.0
+      4127000800-4127000fff : idma64.0 idma64.0
+  6000000000-601bffffff : PCI Bus 0000:2c
+  6020000000-603bffffff : PCI Bus 0000:01
+  603c000000-603cffffff : 0000:00:02.0
+  603d000000-603d0fffff : 0000:00:1f.3
+    603d000000-603d0fffff : Audio DSP
+  603d100000-603d13ffff : 0000:00:0d.2
+    603d100000-603d13ffff : thunderbolt
+  603d140000-603d14ffff : 0000:00:14.0
+    603d140000-603d14ffff : xhci-hcd
+  603d150000-603d15ffff : 0000:00:0d.0
+    603d150000-603d15ffff : xhci-hcd
+  603d160000-603d163fff : 0000:00:1f.3
+    603d160000-603d163fff : Audio DSP
+  603d164000-603d167fff : 0000:00:14.3
+    603d164000-603d167fff : iwlwifi
+  603d168000-603d16bfff : 0000:00:14.2
+  603d16c000-603d16c0ff : 0000:00:1f.4
+    603d16c000-603d16c0ff : i801_smbus
+  603d16d000-603d16dfff : 0000:00:16.0
+    603d16d000-603d16dfff : mei_me
+  603d16f000-603d16ffff : 0000:00:14.2
+  603d170000-603d170fff : 0000:00:0d.2

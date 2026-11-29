@@ -1,0 +1,1 @@
+BOOT_IMAGE=/sysresccd/boot/x86_64/vmlinuz archisobasedir=sysresccd archisolabel=RESCUE1303 iomem=relaxed

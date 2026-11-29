@@ -1,0 +1,29 @@
+DSDT: /sys/firmware/acpi/tables/DSDT
+  sha256=b97a49fa70c0a5f47a530e783b2debe7dc2945bd47180d7a983395c74078b44c
+  expected=b97a49fa70c0a5f47a530e783b2debe7dc2945bd47180d7a983395c74078b44c
+cmdline: BOOT_IMAGE=/sysresccd/boot/x86_64/vmlinuz archisobasedir=sysresccd archisolabel=RESCUE1303 iomem=relaxed
+
+MMIO checks:
+  target_padcfg0      : OK INT34C5:00 [0xfd6a0000-0xfd6affff]
+  target_padcfg1      : OK INT34C5:00 [0xfd6a0000-0xfd6affff]
+  target_sts          : OK INT34C5:00 [0xfd6a0000-0xfd6affff]
+  target_en           : OK INT34C5:00 [0xfd6a0000-0xfd6affff]
+  target_hostsw       : OK INT34C5:00 [0xfd6a0000-0xfd6affff]
+  target_padown       : OK INT34C5:00 [0xfd6a0000-0xfd6affff]
+  revid               : OK INT34C5:00 [0xfd6a0000-0xfd6affff]
+  padbar              : OK INT34C5:00 [0xfd6a0000-0xfd6affff]
+  misccfg             : OK INT34C5:00 [0xfd6a0000-0xfd6affff]
+  padcfglock          : OK INT34C5:00 [0xfd6a0000-0xfd6affff]
+  padcfglocktx        : OK INT34C5:00 [0xfd6a0000-0xfd6affff]
+  gpi_is              : OK INT34C5:00 [0xfd6a0000-0xfd6affff]
+  gpi_ie              : OK INT34C5:00 [0xfd6a0000-0xfd6affff]
+  padown_0x44         : OK INT34C5:00 [0xfd6a0000-0xfd6affff]
+  padown_0x48         : OK INT34C5:00 [0xfd6a0000-0xfd6affff]
+
+ACPI names: GNVS=0x59aed000 SANB=0x59b26098 SANL=None
+
+Tools: {"devmem": {"path": null, "realpath": null}, "busybox": {"path": "/usr/bin/busybox", "realpath": "/usr/bin/busybox"}, "dd": {"path": "/usr/bin/dd", "realpath": "/usr/bin/dd"}, "gpioinfo": {"path": null, "realpath": null}, "lsusb": {"path": "/usr/bin/lsusb", "realpath": "/usr/bin/lsusb"}, "lspci": {"path": "/usr/bin/lspci", "realpath": "/usr/bin/lspci"}, "dmidecode": {"path": "/usr/bin/dmidecode", "realpath": "/usr/bin/dmidecode"}, "dmesg": {"path": "/usr/bin/dmesg", "realpath": "/usr/bin/dmesg"}, "timeout": {"path": "/usr/bin/timeout", "realpath": "/usr/bin/timeout"}, "findmnt": {"path": "/usr/bin/findmnt", "realpath": "/usr/bin/findmnt"}, "lsblk": {"path": "/usr/bin/lsblk", "realpath": "/usr/bin/lsblk"}}
+  /dev/mem mode=0o20640
+  /dev/port mode=0o20640
+
+plan-only: no /dev/mem or /dev/port opened

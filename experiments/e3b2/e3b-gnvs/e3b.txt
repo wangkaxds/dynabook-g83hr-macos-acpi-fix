@@ -1,0 +1,81 @@
+==============================================================================
+E3b read-only GNVS / GPP_E_4 probe
+time=2026-11-28T10:23:03.105371+00:00  kernel=6.18.60-1-lts
+safety: /dev/mem O_RDONLY, PROT_READ; no register/sysfs/EFI writes
+==============================================================================
+cmdline: BOOT_IMAGE=/sysresccd/boot/x86_64/vmlinuz archisobasedir=sysresccd archisolabel=RESCUE1303 iomem=relaxed
+DSDT sha256: b97a49fa70c0a5f47a530e783b2debe7dc2945bd47180d7a983395c74078b44c
+expected   : b97a49fa70c0a5f47a530e783b2debe7dc2945bd47180d7a983395c74078b44c
+AML GNVS OperationRegion: {'base': 1504628736, 'len': 2749, 'aml_offset': 8869}
+AML Name PNVB: {'value': 1504865048, 'aml_offset': 38660}
+AML Name PNVL: {'value': 728, 'aml_offset': 38670}
+AML Name SANB: {'value': 1504862360, 'aml_offset': 7813}
+AML Name SANL: {'value': 444, 'aml_offset': 7823}
+GNVS base=0x59aed000 len=0x0abd (aml)
+PNVA base=0x59b26b18 len=0x02d8 (aml-name)
+SANV base=0x59b26098 len=0x01bc (aml-name)
+Bases match the known BIOS 8.60 constants.
+
+ACPI NVS ranges:
+  0x59aaf000-0x59b6afff  ACPI Non-volatile Storage
+GNVS: OK - ACPI Non-volatile Storage [0x59aaf000-0x59b6afff]
+PNVA: OK - ACPI Non-volatile Storage [0x59aaf000-0x59b6afff]
+SANV: OK - ACPI Non-volatile Storage [0x59aaf000-0x59b6afff]
+
+GNVS window 0x59aed3e0..0x59aed4c0:
+  03e0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+  03f0: 00 00 00 00 00 00 00 00 00 00 00 01 02 00 00 00  ................
+  0400: 00 00 01 00 01 00 00 01 00 00 00 01 01 01 00 00  ................
+  0410: 00 00 00 01 01 00 00 00 00 00 00 00 00 00 00 00  ................
+  0420: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+  0430: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+  0440: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+  0450: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+  0460: 00 00 00 00 00 00 00 00 00 03 00 0e 09 0a 00 0b  ................
+  0470: 09 04 00 00 09 00 00 00 00 14 00 00 09 11 00 0e  ................
+  0480: 09 00 00 00 00 00 00 00 00 00 00 00 00 00 01 02  ................
+  0490: 50 10 00 00 00 00 03 4d 00 00 00 00 00 00 00 00  P......M........
+  04a0: 00 00 00 00 00 01 01 01 01 00 00 00 00 29 00 00  .............)..
+  04b0: 00 00 00 01 03 00 01 01 20 10 00 00 00 02 03 49  ........ ......I
+
+PNVA: PCHS=2 LPCB=0xfd000000 GEI=[2, 3, 5] GED=[0, 0, 0]
+SANV: CPRT=0 HGMD=0 (CPRT=0 means _L6F skips P*L6)
+
+GNVS field decode:
+  GFPS @0x465 = 0x00000000  <unset>
+  GFPI @0x469 = 0x090e0003  tag=0x09 group=14 pin=3 GPP_E_3 acpi_gpio=323 linux_pin=229
+  WBBR @0x46D = 0x090b000a  tag=0x09 group=11 pin=10 GPP_C_10 acpi_gpio=266 linux_pin=181
+  GBTK @0x471 = 0x09000004  tag=0x09 group=0 pin=4 GPP_B_4 acpi_gpio=4 linux_pin=4
+  GBTI @0x475 = 0x00000000  <unset>
+  GPDI @0x479 = 0x09000014  tag=0x09 group=0 pin=20 GPP_B_20 acpi_gpio=20 linux_pin=20
+  GPLI @0x47D = 0x090e0011  tag=0x09 group=14 pin=17 GPP_E_17 acpi_gpio=337 linux_pin=243
+
+Presence/policy flags:
+  SDS0 @0x3FB = 0x01
+  SDS1 @0x3FC = 0x02
+  SDS2 @0x3FD = 0x00
+  SDS3 @0x3FE = 0x00
+  SDS7 @0x402 = 0x01
+  SDS8 @0x403 = 0x00
+  SDS9 @0x404 = 0x01
+  TPDT @0x40C = 0x01
+  TPDM @0x40D = 0x01
+  TPLT @0x406 = 0x00
+  TPLM @0x407 = 0x01
+  FPTT @0x412 = 0x00
+  FPTM @0x413 = 0x01
+  SDM9 @0x437 = 0x00
+
+RESULT: none of GFPS/GFPI/WBBR/GBTK/GBTI/GPDI/GPLI is GPP_E_4.
+
+GNVS OSYS = 0x07df (TPD0 uses GpioInt if >= 0x07DC and TPDM==0)
+
+GNVS whole-region scan for (value & 0x00FFFFFF) == 0x0e0004: 0 hit(s)
+
+PINR() group/pin pairs checked: 30; matches g14/pin4: 0
+
+Pad read skipped (optional; use --read-pad to enable).
+
+ACPI devices with status 15 (relevant): 2
+  3030303142534F54:00: 3030303142534F54 \_SB_.PC00.I2C0.TPD0
+  INT34C5:00: INT34C5 \_SB_.GPI0

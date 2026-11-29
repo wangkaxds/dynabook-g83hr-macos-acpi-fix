@@ -1,0 +1,354 @@
+{
+  "schema": "e3b3-readonly/1",
+  "mode": "run",
+  "timestamp_utc": "2026-11-28T23:56:47.631938+00:00",
+  "boot_id": "<BOOT_ID>",
+  "phase": "fingerprint",
+  "outdir": "<SD_MOUNT>/gpe-diag/e3b3-<BOOT_ID>-20261128T233316Z/fingerprint",
+  "safety": {
+    "devmem_open": "O_RDONLY",
+    "mmap_prot": "PROT_READ",
+    "devport_open": "O_RDONLY",
+    "hardware_writes": 0,
+    "result_files_written": 3,
+    "files_written": [
+      "<SD_MOUNT>/gpe-diag/e3b3-<BOOT_ID>-20261128T233316Z/fingerprint/e3b3.json",
+      "<SD_MOUNT>/gpe-diag/e3b3-<BOOT_ID>-20261128T233316Z/fingerprint/e3b3.txt",
+      "<SD_MOUNT>/gpe-diag/e3b3-<BOOT_ID>-20261128T233316Z/fingerprint/samples/sample-fingerprint.csv"
+    ]
+  },
+  "provenance": {
+    "script_path": "<LINUX_TOOLS>/e3b3_readonly_probe.py",
+    "script_sha256": "faf81fd751c02ad791efadce3c4a9c0107153398bd50b97d9b1f4bbf08c49d01"
+  },
+  "dsdt": {
+    "sha256": "b97a49fa70c0a5f47a530e783b2debe7dc2945bd47180d7a983395c74078b44c",
+    "expected": "b97a49fa70c0a5f47a530e783b2debe7dc2945bd47180d7a983395c74078b44c"
+  },
+  "cmdline": "BOOT_IMAGE=/sysresccd/boot/x86_64/vmlinuz archisobasedir=sysresccd archisolabel=RESCUE1303 iomem=relaxed",
+  "iomem": {
+    "int34c": [
+      {
+        "start": 4251516928,
+        "end": 4251582463,
+        "name": "INT34C5:00"
+      },
+      {
+        "start": 4251516928,
+        "end": 4251582463,
+        "name": "INT34C5:00 INT34C5:00"
+      },
+      {
+        "start": 4251582464,
+        "end": 4251647999,
+        "name": "INT34C5:00"
+      },
+      {
+        "start": 4251582464,
+        "end": 4251647999,
+        "name": "INT34C5:00 INT34C5:00"
+      },
+      {
+        "start": 4251779072,
+        "end": 4251844607,
+        "name": "INT34C5:00"
+      },
+      {
+        "start": 4251779072,
+        "end": 4251844607,
+        "name": "INT34C5:00 INT34C5:00"
+      },
+      {
+        "start": 4251844608,
+        "end": 4251910143,
+        "name": "INT34C5:00"
+      },
+      {
+        "start": 4251844608,
+        "end": 4251910143,
+        "name": "INT34C5:00 INT34C5:00"
+      }
+    ],
+    "nvs": [
+      {
+        "start": 1504374784,
+        "end": 1505144831,
+        "name": "ACPI Non-volatile Storage"
+      }
+    ]
+  },
+  "checks": {
+    "target_padcfg0": {
+      "addr": 4251585200,
+      "ok": true,
+      "why": "INT34C5:00 [0xfd6a0000-0xfd6affff]"
+    },
+    "target_padcfg1": {
+      "addr": 4251585204,
+      "ok": true,
+      "why": "INT34C5:00 [0xfd6a0000-0xfd6affff]"
+    },
+    "target_sts": {
+      "addr": 4251582796,
+      "ok": true,
+      "why": "INT34C5:00 [0xfd6a0000-0xfd6affff]"
+    },
+    "target_en": {
+      "addr": 4251582828,
+      "ok": true,
+      "why": "INT34C5:00 [0xfd6a0000-0xfd6affff]"
+    },
+    "target_hostsw": {
+      "addr": 4251582652,
+      "ok": true,
+      "why": "INT34C5:00 [0xfd6a0000-0xfd6affff]"
+    },
+    "target_padown": {
+      "addr": 4251582528,
+      "ok": true,
+      "why": "INT34C5:00 [0xfd6a0000-0xfd6affff]"
+    },
+    "revid": {
+      "addr": 4251582464,
+      "ok": true,
+      "why": "INT34C5:00 [0xfd6a0000-0xfd6affff]"
+    },
+    "padbar": {
+      "addr": 4251582476,
+      "ok": true,
+      "why": "INT34C5:00 [0xfd6a0000-0xfd6affff]"
+    },
+    "misccfg": {
+      "addr": 4251582480,
+      "ok": true,
+      "why": "INT34C5:00 [0xfd6a0000-0xfd6affff]"
+    },
+    "padcfglock": {
+      "addr": 4251582616,
+      "ok": true,
+      "why": "INT34C5:00 [0xfd6a0000-0xfd6affff]"
+    },
+    "padcfglocktx": {
+      "addr": 4251582620,
+      "ok": true,
+      "why": "INT34C5:00 [0xfd6a0000-0xfd6affff]"
+    },
+    "gpi_is": {
+      "addr": 4251582732,
+      "ok": true,
+      "why": "INT34C5:00 [0xfd6a0000-0xfd6affff]"
+    },
+    "gpi_ie": {
+      "addr": 4251582764,
+      "ok": true,
+      "why": "INT34C5:00 [0xfd6a0000-0xfd6affff]"
+    },
+    "padown_0x44": {
+      "addr": 4251582532,
+      "ok": true,
+      "why": "INT34C5:00 [0xfd6a0000-0xfd6affff]"
+    },
+    "padown_0x48": {
+      "addr": 4251582536,
+      "ok": true,
+      "why": "INT34C5:00 [0xfd6a0000-0xfd6affff]"
+    }
+  },
+  "acpi_names": {
+    "gnvs_base": 1504628736,
+    "sanv_base": 1504862360,
+    "sanv_len": null
+  },
+  "tools": {
+    "devmem": {
+      "path": null,
+      "realpath": null
+    },
+    "busybox": {
+      "path": "/usr/bin/busybox",
+      "realpath": "/usr/bin/busybox"
+    },
+    "dd": {
+      "path": "/usr/bin/dd",
+      "realpath": "/usr/bin/dd"
+    },
+    "gpioinfo": {
+      "path": null,
+      "realpath": null
+    },
+    "lsusb": {
+      "path": "/usr/bin/lsusb",
+      "realpath": "/usr/bin/lsusb"
+    },
+    "lspci": {
+      "path": "/usr/bin/lspci",
+      "realpath": "/usr/bin/lspci"
+    },
+    "dmidecode": {
+      "path": "/usr/bin/dmidecode",
+      "realpath": "/usr/bin/dmidecode"
+    },
+    "dmesg": {
+      "path": "/usr/bin/dmesg",
+      "realpath": "/usr/bin/dmesg"
+    },
+    "timeout": {
+      "path": "/usr/bin/timeout",
+      "realpath": "/usr/bin/timeout"
+    },
+    "findmnt": {
+      "path": "/usr/bin/findmnt",
+      "realpath": "/usr/bin/findmnt"
+    },
+    "lsblk": {
+      "path": "/usr/bin/lsblk",
+      "realpath": "/usr/bin/lsblk"
+    },
+    "/dev/mem": {
+      "mode": "0o20640",
+      "size": 0
+    },
+    "/dev/port": {
+      "mode": "0o20640",
+      "size": 0
+    }
+  },
+  "identity": {
+    "uname": {
+      "system": "Linux",
+      "node": "sysrescue",
+      "release": "6.18.60-1-lts",
+      "version": "#1 SMP PREEMPT_DYNAMIC Fri, 30 Oct 2026 12:43:14 +0000",
+      "machine": "x86_64",
+      "processor": ""
+    },
+    "proc_version": "Linux version 6.18.60-1-lts (linux-lts@archlinux) (gcc (GCC) 16.2.1 20260810, GNU ld (GNU Binutils) 2.47) #1 SMP PREEMPT_DYNAMIC Fri, 30 Oct 2026 12:43:14 +0000",
+    "cmdline": "BOOT_IMAGE=/sysresccd/boot/x86_64/vmlinuz archisobasedir=sysresccd archisolabel=RESCUE1303 iomem=relaxed",
+    "boot_id": "<BOOT_ID>",
+    "uptime": "1848.28 13206.38",
+    "dmi": {
+      "sys_vendor": "Dynabook Inc.",
+      "product_name": "dynabook G83/HR",
+      "product_version": "A6G9HREAD521",
+      "product_sku": "PCR10N",
+      "board_vendor": "Dynabook Inc.",
+      "board_name": "A010D/0001",
+      "board_version": "Version A0",
+      "bios_vendor": "Dynabook Inc.",
+      "bios_version": "Version 8.60",
+      "bios_date": "07/19/2023",
+      "chassis_type": "10"
+    },
+    "dmidecode_t0": {
+      "cmd": [
+        "/usr/bin/dmidecode",
+        "-t",
+        "0"
+      ],
+      "rc": 0,
+      "out": "# dmidecode 3.7\nGetting SMBIOS data from sysfs.\nSMBIOS 3.3.0 present.\n\nHandle 0x0000, DMI type 0, 26 bytes\nPlatform Firmware Information\n\tVendor: Dynabook Inc.\n\tVersion: Version 8.60\n\tRelease Date: 07/19/2023\n\tROM Size: 16 MiB\n\tCharacteristics:\n\t\tPCI is supported\n\t\tFirmware is upgradeable\n\t\tFirmware shadowing is allowed\n\t\tBoot from CD is supported\n\t\tSelectable boot is supported\n\t\tACPI is supported\n\t\tUSB legacy is supported\n\t\tSmart battery is supported\n\t\tBIOS boot specification is supported\n\t\tFunction key-initiated network boot is supported\n\t\tTargeted content distribution is supported\n\t\tUEFI is supported\n\tPlatform Firmware Revision: 8.60\n\tEmbedded Controller Firmware Revision: 5.20\n\n",
+      "err": ""
+    },
+    "ec_firmware_revision": null,
+    "lsblk": {
+      "cmd": [
+        "/usr/bin/lsblk",
+        "-o",
+        "NAME,SIZE,TYPE,MOUNTPOINT"
+      ],
+      "rc": 0,
+      "out": "NAME          SIZE TYPE MOUNTPOINT\nloop0         1.1G loop /run/archiso/sfs/airootfs\nsda           3.8G disk \n├─sda1        1.3G part /run/archiso/bootmnt\n└─sda2        1.4M part \nsdb            32G disk \nmmcblk0      29.1G disk \n└─mmcblk0p1  29.1G part <SD_MOUNT>\nnvme0n1     238.5G disk \n├─nvme0n1p1   200M part \n└─nvme0n1p2 238.3G part \n",
+      "err": ""
+    }
+  },
+  "target": {
+    "padcfg0": {
+      "raw": 524546,
+      "tx_state": 0,
+      "rx_state": 1,
+      "tx_disable": 1,
+      "rx_disable": 0,
+      "pmode": 0,
+      "route_ioapic": 0,
+      "route_sci": 1,
+      "route_smi": 0,
+      "route_nmi": 0,
+      "rxevcfg": 0,
+      "rxevcfg_name": "level",
+      "rxinv": 0,
+      "rxraw1": 0,
+      "rxpadstsel": 0,
+      "reset": 0
+    },
+    "padcfg1": {
+      "raw": 48,
+      "irq": 48,
+      "iosterm": 0,
+      "term": 0,
+      "iosstate": 0
+    },
+    "sts": 20,
+    "en": 65552,
+    "hostsw": 8320,
+    "padown": 0,
+    "all_ones_target": false
+  },
+  "samples": {
+    "fingerprint": {
+      "csv": "<SD_MOUNT>/gpe-diag/e3b3-<BOOT_ID>-20261128T233316Z/fingerprint/samples/sample-fingerprint.csv",
+      "summary": {
+        "n": 300,
+        "valid": 300,
+        "rx1": 300,
+        "sts4_1": 300,
+        "gen4_1": 300,
+        "rx_changes": 0,
+        "sts_falls": 0,
+        "gen_changes": 0,
+        "gpe6F_start": 556625,
+        "gpe6F_end": 562073,
+        "gpe6F_delta": 5448,
+        "gpe6F_rate_per_s": 363.297,
+        "gpe6F_advancing_samples": 299
+      },
+      "interpretation": [
+        "RX=1 in every valid sample and gpe6F is advancing: persistent-high; GEN0 is the candidate precise fix"
+      ]
+    }
+  },
+  "e16": null,
+  "comparison": {
+    "local": {
+      "bios_version": "Version 8.60",
+      "bios_date": "07/19/2023",
+      "product_name": "dynabook G83/HR",
+      "product_version": "A6G9HREAD521",
+      "product_sku": "PCR10N",
+      "board_name": "A010D/0001",
+      "board_version": "Version A0",
+      "ec_firmware_revision": null
+    },
+    "published_g83hs": {
+      "bios_version": "8.90",
+      "board_string": "A010D/0001",
+      "sts_expected": 20,
+      "gen_expected": 65552,
+      "padcfg0_mask": 113131264,
+      "padcfg0_expected": 524544
+    },
+    "same_register_state_as_published_sibling": true,
+    "padcfg0_mask_ok": true,
+    "bios_differs_from_sibling": true,
+    "e16_class": null,
+    "fingerprint_any_candidate": null,
+    "misccfg_contains_0xC": null,
+    "notes": [
+      "Local BIOS is not 8.90; the sibling's 8.90 result cannot be assumed for this unit.",
+      "STS/GEN match the published G83/HS values (0x14/0x10010); same mechanism is likely."
+    ]
+  },
+  "interpretation": [
+    "Read-only run: it cannot prove causality, GEN writability, S3 persistence, macOS behavior, or the physical board net. B1 remains NO-GO."
+  ],
+  "conclusion": "ok"
+}

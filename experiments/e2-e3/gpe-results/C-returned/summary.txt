@@ -1,0 +1,64 @@
+label: C-returned
+start_local: 2026-11-28T08:18:57.529162+00:00
+kernel: 6.18.60-1-lts
+samples: 121  interval: 1.0s
+
+gpe6F: 536155 -> 575409  delta=39254  dt=120.035s  rate=327.02/s
+        0s..     10s      17.21/s  delta=155
+       10s..     20s     352.10/s  delta=3170
+       20s..     30s     351.70/s  delta=3166
+       30s..     40s     352.26/s  delta=3171
+       40s..     50s     352.44/s  delta=3173
+       50s..     60s     352.37/s  delta=3172
+       60s..     70s     351.48/s  delta=3164
+       70s..     80s     352.26/s  delta=3171
+       80s..     90s     352.33/s  delta=3172
+       90s..    100s     352.33/s  delta=3172
+      100s..    110s     352.26/s  delta=3171
+      110s..    120s     352.03/s  delta=3169
+gpe6E: 39256 -> 41767  delta=2511  dt=120.035s  rate=20.92/s
+        0s..     10s      20.99/s  delta=189
+       10s..     20s      20.88/s  delta=188
+       20s..     30s      20.88/s  delta=188
+       30s..     40s      21.00/s  delta=189
+       40s..     50s      20.88/s  delta=188
+       50s..     60s      20.88/s  delta=188
+       60s..     70s      20.55/s  delta=185
+       70s..     80s      20.88/s  delta=188
+       80s..     90s      20.88/s  delta=188
+       90s..    100s      20.99/s  delta=189
+      100s..    110s      20.88/s  delta=188
+      110s..    120s      21.33/s  delta=192
+sci: 574309 -> 616001  delta=41692  dt=120.035s  rate=347.33/s
+        0s..     10s      38.09/s  delta=343
+       10s..     20s     371.88/s  delta=3348
+       20s..     30s     372.14/s  delta=3350
+       30s..     40s     372.69/s  delta=3355
+       40s..     50s     372.76/s  delta=3356
+       50s..     60s     372.58/s  delta=3354
+       60s..     70s     371.36/s  delta=3343
+       70s..     80s     372.58/s  delta=3354
+       80s..     90s     372.65/s  delta=3355
+       90s..    100s     372.88/s  delta=3357
+      100s..    110s     372.36/s  delta=3352
+      110s..    120s     372.69/s  delta=3355
+gpe_all: 575411 -> 617176  delta=41765  dt=120.035s  rate=347.94/s
+        0s..     10s      38.20/s  delta=344
+       10s..     20s     372.99/s  delta=3358
+       20s..     30s     372.58/s  delta=3354
+       30s..     40s     373.25/s  delta=3360
+       40s..     50s     373.32/s  delta=3361
+       50s..     60s     373.25/s  delta=3360
+       60s..     70s     372.03/s  delta=3349
+       70s..     80s     373.14/s  delta=3359
+       80s..     90s     373.21/s  delta=3360
+       90s..    100s     373.32/s  delta=3361
+      100s..    110s     373.14/s  delta=3359
+      110s..    120s     373.36/s  delta=3361
+
+flags_start:
+  gpe6F: STS disabled unmasked
+  gpe6E: EN enabled unmasked
+flags_end:
+  gpe6F: STS enabled unmasked
+  gpe6E: EN enabled unmasked

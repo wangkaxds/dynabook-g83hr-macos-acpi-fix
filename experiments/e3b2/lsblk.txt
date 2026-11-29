@@ -1,0 +1,11 @@
+NAME          SIZE TYPE FSTYPE   MOUNTPOINT
+loop0         1.1G loop squashfs /run/archiso/sfs/airootfs
+sda           3.8G disk iso9660  
+├─sda1        1.3G part iso9660  /run/archiso/bootmnt
+└─sda2        1.4M part vfat     
+sdb            32G disk vfat     
+mmcblk0      29.1G disk          
+└─mmcblk0p1  29.1G part vfat     <SD_MOUNT>
+nvme0n1     238.5G disk          
+├─nvme0n1p1   200M part vfat     
+└─nvme0n1p2 238.3G part apfs     

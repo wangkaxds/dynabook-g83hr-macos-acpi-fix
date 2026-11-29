@@ -1,0 +1,77 @@
+{
+  "schema": "e3b-gnvs-probe/1",
+  "timestamp_utc": "2026-11-28T10:18:43.730483+00:00",
+  "host": {
+    "kernel": "6.18.60-1-lts",
+    "arch": "x86_64",
+    "cmdline": "BOOT_IMAGE=/sysresccd/boot/x86_64/vmlinuz archisobasedir=sysresccd archisolabel=RESCUE1303 iomem=relaxed"
+  },
+  "safety": {
+    "devmem_open": "O_RDONLY",
+    "mmap_prot": "PROT_READ",
+    "writes": 0,
+    "files_written": [
+      "<LINUX_OUT>/e3b-plan/e3b.txt",
+      "<LINUX_OUT>/e3b-plan/e3b.json"
+    ]
+  },
+  "dsdt": {
+    "path": "/sys/firmware/acpi/tables/DSDT",
+    "sha256": "b97a49fa70c0a5f47a530e783b2debe7dc2945bd47180d7a983395c74078b44c",
+    "expected": "b97a49fa70c0a5f47a530e783b2debe7dc2945bd47180d7a983395c74078b44c",
+    "match": true
+  },
+  "iomem": {
+    "nvs_ok": true,
+    "checks": {
+      "gnvs": {
+        "ok": true,
+        "why": "ACPI Non-volatile Storage [0x59aaf000-0x59b6afff]"
+      },
+      "pnva": {
+        "ok": true,
+        "why": "ACPI Non-volatile Storage [0x59aaf000-0x59b6afff]"
+      },
+      "sanv": {
+        "ok": true,
+        "why": "ACPI Non-volatile Storage [0x59aaf000-0x59b6afff]"
+      }
+    },
+    "nvs_ranges": [
+      {
+        "start": 1504374784,
+        "end": 1505144831,
+        "name": "ACPI Non-volatile Storage"
+      }
+    ]
+  },
+  "addresses": {
+    "gnvs_base": 1504628736,
+    "gnvs_len": 2749,
+    "gnvs_source": "aml",
+    "pnva_base": 1504865048,
+    "pnva_len": 728,
+    "pnva_source": "aml-name",
+    "sanv_base": 1504862360,
+    "sanv_len": 444,
+    "sanv_source": "aml-name",
+    "matches_known_constants": {
+      "GNVS": true,
+      "PNVA": true,
+      "SANV": true
+    }
+  },
+  "target": {
+    "group": 14,
+    "pin": 4,
+    "acpi_gpio": 324,
+    "masked_descriptor": 917508
+  },
+  "gnvs": {},
+  "decode": {},
+  "target_scan": [],
+  "padcfg": null,
+  "sysfs": {},
+  "conclusion": "plan-only",
+  "errors": []
+}

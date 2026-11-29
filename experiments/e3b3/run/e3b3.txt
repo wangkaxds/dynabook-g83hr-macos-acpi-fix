@@ -1,0 +1,75 @@
+DSDT: /sys/firmware/acpi/tables/DSDT
+  sha256=b97a49fa70c0a5f47a530e783b2debe7dc2945bd47180d7a983395c74078b44c
+  expected=b97a49fa70c0a5f47a530e783b2debe7dc2945bd47180d7a983395c74078b44c
+cmdline: BOOT_IMAGE=/sysresccd/boot/x86_64/vmlinuz archisobasedir=sysresccd archisolabel=RESCUE1303 iomem=relaxed
+
+MMIO checks:
+  target_padcfg0      : OK INT34C5:00 [0xfd6a0000-0xfd6affff]
+  target_padcfg1      : OK INT34C5:00 [0xfd6a0000-0xfd6affff]
+  target_sts          : OK INT34C5:00 [0xfd6a0000-0xfd6affff]
+  target_en           : OK INT34C5:00 [0xfd6a0000-0xfd6affff]
+  target_hostsw       : OK INT34C5:00 [0xfd6a0000-0xfd6affff]
+  target_padown       : OK INT34C5:00 [0xfd6a0000-0xfd6affff]
+  revid               : OK INT34C5:00 [0xfd6a0000-0xfd6affff]
+  padbar              : OK INT34C5:00 [0xfd6a0000-0xfd6affff]
+  misccfg             : OK INT34C5:00 [0xfd6a0000-0xfd6affff]
+  padcfglock          : OK INT34C5:00 [0xfd6a0000-0xfd6affff]
+  padcfglocktx        : OK INT34C5:00 [0xfd6a0000-0xfd6affff]
+  gpi_is              : OK INT34C5:00 [0xfd6a0000-0xfd6affff]
+  gpi_ie              : OK INT34C5:00 [0xfd6a0000-0xfd6affff]
+  padown_0x44         : OK INT34C5:00 [0xfd6a0000-0xfd6affff]
+  padown_0x48         : OK INT34C5:00 [0xfd6a0000-0xfd6affff]
+
+ACPI names: GNVS=0x59aed000 SANB=0x59b26098 SANL=None
+
+Tools: {"devmem": {"path": null, "realpath": null}, "busybox": {"path": "/usr/bin/busybox", "realpath": "/usr/bin/busybox"}, "dd": {"path": "/usr/bin/dd", "realpath": "/usr/bin/dd"}, "gpioinfo": {"path": null, "realpath": null}, "lsusb": {"path": "/usr/bin/lsusb", "realpath": "/usr/bin/lsusb"}, "lspci": {"path": "/usr/bin/lspci", "realpath": "/usr/bin/lspci"}, "dmidecode": {"path": "/usr/bin/dmidecode", "realpath": "/usr/bin/dmidecode"}, "dmesg": {"path": "/usr/bin/dmesg", "realpath": "/usr/bin/dmesg"}, "timeout": {"path": "/usr/bin/timeout", "realpath": "/usr/bin/timeout"}, "findmnt": {"path": "/usr/bin/findmnt", "realpath": "/usr/bin/findmnt"}, "lsblk": {"path": "/usr/bin/lsblk", "realpath": "/usr/bin/lsblk"}}
+  /dev/mem mode=0o20640
+  /dev/port mode=0o20640
+
+Identity: {"sys_vendor": "Dynabook Inc.", "product_name": "dynabook G83/HR", "product_version": "A6G9HREAD521", "product_sku": "PCR10N", "board_vendor": "Dynabook Inc.", "board_name": "A010D/0001", "board_version": "Version A0", "bios_vendor": "Dynabook Inc.", "bios_version": "Version 8.60", "bios_date": "07/19/2023", "chassis_type": "10"}
+
+Capturing ACPI tables
+  tables=38 dynamic=True
+
+Capturing fingerprint enumeration
+  summary={"usb_candidate_present": true, "usb_candidate_bound": true, "i2c_candidate_present": false, "i2c_candidate_bound": false, "spi_candidate_present": false, "spi_candidate_bound": false, "hid_candidate_present": false, "hid_candidate_bound": false, "acpi_fpnt": [{"path": "/sys/bus/acpi/devices/DUMY0000:00", "hid": "DUMY0000", "status": "0", "acpi_path": "\\_SB_.PC00.SPI1.FPNT", "modalias": "", "driver": null, "interesting": true}, {"path": "/sys/bus/acpi/devices/DUMY0000:01", "hid": "DUMY0000", "status": "0", "acpi_path": "\\_SB_.PC00.SPI2.FPNT", "modalias": "", "driver": null, "interesting": true}], "acpi_spfd": [], "any_candidate": true}
+
+Capturing GPIO/pinctrl
+  GPIO capture failed: [Errno 22] Invalid argument: '<SD_MOUNT>/gpe-diag/e3b3-<BOOT_ID>-20261128T233316Z/run/capture/pinctrl-INT34C5:00-pins.txt'
+  runtime_status='unsupported'
+
+Method comparison
+  target_padcfg0         @0xfd6a0ab0: {'mmap': 524546, 'pread': 524546, 'devmem': {'rc': 127, 'value': None, 'out': 'devmem: applet not found'}, 'dd': 524546}
+  neighbor_e0_padcfg0    @0xfd6a0a70: {'mmap': 67109376, 'pread': 67109376, 'devmem': {'rc': 127, 'value': None, 'out': 'devmem: applet not found'}, 'dd': 67109376}
+  target_sts             @0xfd6a014c: {'mmap': 20, 'pread': 20, 'devmem': {'rc': 127, 'value': None, 'out': 'devmem: applet not found'}, 'dd': 20}
+  target_en              @0xfd6a016c: {'mmap': 65552, 'pread': 65552, 'devmem': {'rc': 127, 'value': None, 'out': 'devmem: applet not found'}, 'dd': 65552}
+  padbar                 @0xfd6a000c: {'mmap': 1792, 'pread': 1792, 'devmem': {'rc': 127, 'value': None, 'out': 'devmem: applet not found'}, 'dd': 1792}
+  misccfg                @0xfd6a0010: {'mmap': 235156219, 'pread': 235156219, 'devmem': {'rc': 127, 'value': None, 'out': 'devmem: applet not found'}, 'dd': 235156219}
+
+Control registers
+  control registers: {"registers": {"REVID": {"addr": 4251582464, "raw": 9830400}, "PADBAR": {"addr": 4251582476, "raw": 1792}, "MISCCFG": {"addr": 4251582480, "raw": 235156219}, "PADCFGLOCK": {"addr": 4251582616, "raw": 12779375}, "PADCFGLOCKTX": {"addr": 4251582620, "raw": 259060}, "GPI_IS": {"addr": 4251582732, "raw": 0}, "GPI_IE": {"addr": 4251582764, "raw": 0}}, "all_ones_registers": [], "padown_dwords": {"0x40": 0, "0x44": 0, "0x48": 0, "0x4C": 0}, "misccfg_decoded": {"dw0": 2, "dw1": 3, "dw2": 4, "contains_0xC": false}, "padbar_low16": 1792, "padbar_expected_0x700": true, "padcfglock_bit4": 0, "padcfglocktx_bit4": 1, "gpi_is_bit4": 0, "gpi_ie_bit4": 0, "padcfglock_bit16": 0, "gpi_is_bit16": 0, "gpi_ie_bit16": 0, "e4_padown_2bit": 0, "e4_padown_4bit": 0, "e16_padown_2bit": 0, "e16_padown_4bit": 0}
+
+GPP_E group sweep
+  GPP_E sweep: 25 pads; errors=[]; E4 {"pin": 4, "padcfg0": {"raw": 524546, "tx_state": 0, "rx_state": 1, "tx_disable": 1, "rx_disable": 0, "pmode": 0, "route_ioapic": 0, "route_sci": 1, "route_smi": 0, "route_nmi": 0, "rxevcfg": 0, "rxevcfg_name": "level", "rxinv": 0, "rxraw1": 0, "rxpadstsel": 0, "reset": 0}, "padcfg1": {"raw": 48, "irq": 48, "iosterm": 0, "term": 0, "iosstate": 0}, "hostsw_own_bit": 0, "sts_bit": 1, "gen_bit": 1, "padown_4bit": 0, "padown_2bit": 0}; E16 {"pin": 16, "padcfg0": {"raw": 34078976, "tx_state": 0, "rx_state": 0, "tx_disable": 1, "rx_disable": 0, "pmode": 0, "route_ioapic": 0, "route_sci": 1, "route_smi": 0, "route_nmi": 0, "rxevcfg": 1, "rxevcfg_name": "edge", "rxinv": 0, "rxraw1": 0, "rxpadstsel": 0, "reset": 0}, "padcfg1": {"raw": 60, "irq": 60, "iosterm": 0, "term": 0, "iosstate": 0}, "hostsw_own_bit": 0, "sts_bit": 0, "gen_bit": 1, "padown_4bit": 0, "padown_2bit": 0}
+  GPE dword0: {"dword": 0, "sts_addr": 4251582796, "en_addr": 4251582828, "sts": 20, "en": 65552, "sts_bits": [2, 4], "gen_bits": [4, 16], "both_bits": [4]}
+
+GNVS/SANV
+  SANV: SKIP (GNVS/SANB/SANL parse failed)
+
+Target snapshot
+  {"padcfg0": {"raw": 524546, "tx_state": 0, "rx_state": 1, "tx_disable": 1, "rx_disable": 0, "pmode": 0, "route_ioapic": 0, "route_sci": 1, "route_smi": 0, "route_nmi": 0, "rxevcfg": 0, "rxevcfg_name": "level", "rxinv": 0, "rxraw1": 0, "rxpadstsel": 0, "reset": 0}, "padcfg1": {"raw": 48, "irq": 48, "iosterm": 0, "term": 0, "iosstate": 0}, "sts": 20, "en": 65552, "hostsw": 8320, "padown": 0, "all_ones_target": false}
+
+Sampling baseline: 30.0s @ 0.05s
+  summary={"n": 599, "valid": 599, "rx1": 599, "sts4_1": 599, "gen4_1": 599, "rx_changes": 0, "sts_falls": 0, "gen_changes": 0, "gpe6F_start": 166405, "gpe6F_end": 177227, "gpe6F_delta": 10822, "gpe6F_rate_per_s": 360.805, "gpe6F_advancing_samples": 595}
+  interpretation=["RX=1 in every valid sample and gpe6F is advancing: persistent-high; GEN0 is the candidate precise fix"]
+
+PCH GPE0 0x6F direct read feasibility (/dev/port)
+  summary={"n": 100, "valid": 100, "rx1": 100, "sts4_1": 100, "gen4_1": 100, "rx_changes": 0, "sts_falls": 0, "gen_changes": 0, "gpe6F_start": 177227, "gpe6F_end": 177227, "gpe6F_delta": 0, "gpe6F_rate_per_s": 0.0, "gpe6F_advancing_samples": 0, "pch_samples": 100, "pch_sts1": 100, "pch_en1": 0, "pch_both": 0}
+  interpretation=["gpe6F is not storming in this sample; do not infer B1 from this boot", "direct PCH read mostly STS=1/EN=0: consistent with the ACPICA dispatch window"]
+
+Comparison: {"local": {"bios_version": "Version 8.60", "bios_date": "07/19/2023", "product_name": "dynabook G83/HR", "product_version": "A6G9HREAD521", "product_sku": "PCR10N", "board_name": "A010D/0001", "board_version": "Version A0", "ec_firmware_revision": null}, "published_g83hs": {"bios_version": "8.90", "board_string": "A010D/0001", "sts_expected": 20, "gen_expected": 65552, "padcfg0_mask": 113131264, "padcfg0_expected": 524544}, "same_register_state_as_published_sibling": true, "padcfg0_mask_ok": true, "bios_differs_from_sibling": true, "e16_class": "gpio-input-sci", "fingerprint_any_candidate": true, "misccfg_contains_0xC": false, "notes": ["Local BIOS is not 8.90; the sibling's 8.90 result cannot be assumed for this unit.", "STS/GEN match the published G83/HS values (0x14/0x10010); same mechanism is likely."]}
+
+Interpretation:
+  - E16 classification: gpio-input-sci
+  - Fingerprint candidate(s) enumerated; inspect the fingerprint section before naming E4.
+  - Read-only run: it cannot prove causality, GEN writability, S3 persistence, macOS behavior, or the physical board net. B1 remains NO-GO.

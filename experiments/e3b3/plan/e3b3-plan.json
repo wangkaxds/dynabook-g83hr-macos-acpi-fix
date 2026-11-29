@@ -1,0 +1,216 @@
+{
+  "schema": "e3b3-readonly/1",
+  "mode": "plan-only",
+  "timestamp_utc": "2026-11-28T23:33:54.680532+00:00",
+  "boot_id": "<BOOT_ID>",
+  "phase": "baseline",
+  "outdir": "<SD_MOUNT>/gpe-diag/e3b3-<BOOT_ID>-20261128T233316Z/plan",
+  "safety": {
+    "devmem_open": "O_RDONLY",
+    "mmap_prot": "PROT_READ",
+    "devport_open": "O_RDONLY",
+    "hardware_writes": 0,
+    "result_files_written": 2,
+    "files_written": [
+      "<SD_MOUNT>/gpe-diag/e3b3-<BOOT_ID>-20261128T233316Z/plan/e3b3-plan.json",
+      "<SD_MOUNT>/gpe-diag/e3b3-<BOOT_ID>-20261128T233316Z/plan/e3b3-plan.txt"
+    ]
+  },
+  "provenance": {
+    "script_path": "<LINUX_TOOLS>/e3b3_readonly_probe.py",
+    "script_sha256": "faf81fd751c02ad791efadce3c4a9c0107153398bd50b97d9b1f4bbf08c49d01"
+  },
+  "dsdt": {
+    "sha256": "b97a49fa70c0a5f47a530e783b2debe7dc2945bd47180d7a983395c74078b44c",
+    "expected": "b97a49fa70c0a5f47a530e783b2debe7dc2945bd47180d7a983395c74078b44c"
+  },
+  "cmdline": "BOOT_IMAGE=/sysresccd/boot/x86_64/vmlinuz archisobasedir=sysresccd archisolabel=RESCUE1303 iomem=relaxed",
+  "iomem": {
+    "int34c": [
+      {
+        "start": 4251516928,
+        "end": 4251582463,
+        "name": "INT34C5:00"
+      },
+      {
+        "start": 4251516928,
+        "end": 4251582463,
+        "name": "INT34C5:00 INT34C5:00"
+      },
+      {
+        "start": 4251582464,
+        "end": 4251647999,
+        "name": "INT34C5:00"
+      },
+      {
+        "start": 4251582464,
+        "end": 4251647999,
+        "name": "INT34C5:00 INT34C5:00"
+      },
+      {
+        "start": 4251779072,
+        "end": 4251844607,
+        "name": "INT34C5:00"
+      },
+      {
+        "start": 4251779072,
+        "end": 4251844607,
+        "name": "INT34C5:00 INT34C5:00"
+      },
+      {
+        "start": 4251844608,
+        "end": 4251910143,
+        "name": "INT34C5:00"
+      },
+      {
+        "start": 4251844608,
+        "end": 4251910143,
+        "name": "INT34C5:00 INT34C5:00"
+      }
+    ],
+    "nvs": [
+      {
+        "start": 1504374784,
+        "end": 1505144831,
+        "name": "ACPI Non-volatile Storage"
+      }
+    ]
+  },
+  "checks": {
+    "target_padcfg0": {
+      "addr": 4251585200,
+      "ok": true,
+      "why": "INT34C5:00 [0xfd6a0000-0xfd6affff]"
+    },
+    "target_padcfg1": {
+      "addr": 4251585204,
+      "ok": true,
+      "why": "INT34C5:00 [0xfd6a0000-0xfd6affff]"
+    },
+    "target_sts": {
+      "addr": 4251582796,
+      "ok": true,
+      "why": "INT34C5:00 [0xfd6a0000-0xfd6affff]"
+    },
+    "target_en": {
+      "addr": 4251582828,
+      "ok": true,
+      "why": "INT34C5:00 [0xfd6a0000-0xfd6affff]"
+    },
+    "target_hostsw": {
+      "addr": 4251582652,
+      "ok": true,
+      "why": "INT34C5:00 [0xfd6a0000-0xfd6affff]"
+    },
+    "target_padown": {
+      "addr": 4251582528,
+      "ok": true,
+      "why": "INT34C5:00 [0xfd6a0000-0xfd6affff]"
+    },
+    "revid": {
+      "addr": 4251582464,
+      "ok": true,
+      "why": "INT34C5:00 [0xfd6a0000-0xfd6affff]"
+    },
+    "padbar": {
+      "addr": 4251582476,
+      "ok": true,
+      "why": "INT34C5:00 [0xfd6a0000-0xfd6affff]"
+    },
+    "misccfg": {
+      "addr": 4251582480,
+      "ok": true,
+      "why": "INT34C5:00 [0xfd6a0000-0xfd6affff]"
+    },
+    "padcfglock": {
+      "addr": 4251582616,
+      "ok": true,
+      "why": "INT34C5:00 [0xfd6a0000-0xfd6affff]"
+    },
+    "padcfglocktx": {
+      "addr": 4251582620,
+      "ok": true,
+      "why": "INT34C5:00 [0xfd6a0000-0xfd6affff]"
+    },
+    "gpi_is": {
+      "addr": 4251582732,
+      "ok": true,
+      "why": "INT34C5:00 [0xfd6a0000-0xfd6affff]"
+    },
+    "gpi_ie": {
+      "addr": 4251582764,
+      "ok": true,
+      "why": "INT34C5:00 [0xfd6a0000-0xfd6affff]"
+    },
+    "padown_0x44": {
+      "addr": 4251582532,
+      "ok": true,
+      "why": "INT34C5:00 [0xfd6a0000-0xfd6affff]"
+    },
+    "padown_0x48": {
+      "addr": 4251582536,
+      "ok": true,
+      "why": "INT34C5:00 [0xfd6a0000-0xfd6affff]"
+    }
+  },
+  "acpi_names": {
+    "gnvs_base": 1504628736,
+    "sanv_base": 1504862360,
+    "sanv_len": null
+  },
+  "tools": {
+    "devmem": {
+      "path": null,
+      "realpath": null
+    },
+    "busybox": {
+      "path": "/usr/bin/busybox",
+      "realpath": "/usr/bin/busybox"
+    },
+    "dd": {
+      "path": "/usr/bin/dd",
+      "realpath": "/usr/bin/dd"
+    },
+    "gpioinfo": {
+      "path": null,
+      "realpath": null
+    },
+    "lsusb": {
+      "path": "/usr/bin/lsusb",
+      "realpath": "/usr/bin/lsusb"
+    },
+    "lspci": {
+      "path": "/usr/bin/lspci",
+      "realpath": "/usr/bin/lspci"
+    },
+    "dmidecode": {
+      "path": "/usr/bin/dmidecode",
+      "realpath": "/usr/bin/dmidecode"
+    },
+    "dmesg": {
+      "path": "/usr/bin/dmesg",
+      "realpath": "/usr/bin/dmesg"
+    },
+    "timeout": {
+      "path": "/usr/bin/timeout",
+      "realpath": "/usr/bin/timeout"
+    },
+    "findmnt": {
+      "path": "/usr/bin/findmnt",
+      "realpath": "/usr/bin/findmnt"
+    },
+    "lsblk": {
+      "path": "/usr/bin/lsblk",
+      "realpath": "/usr/bin/lsblk"
+    },
+    "/dev/mem": {
+      "mode": "0o20640",
+      "size": 0
+    },
+    "/dev/port": {
+      "mode": "0o20640",
+      "size": 0
+    }
+  },
+  "conclusion": "plan-only"
+}

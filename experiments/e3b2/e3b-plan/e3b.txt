@@ -1,0 +1,25 @@
+==============================================================================
+E3b read-only GNVS / GPP_E_4 probe
+time=2026-11-28T10:18:43.730483+00:00  kernel=6.18.60-1-lts
+safety: /dev/mem O_RDONLY, PROT_READ; no register/sysfs/EFI writes
+==============================================================================
+cmdline: BOOT_IMAGE=/sysresccd/boot/x86_64/vmlinuz archisobasedir=sysresccd archisolabel=RESCUE1303 iomem=relaxed
+DSDT sha256: b97a49fa70c0a5f47a530e783b2debe7dc2945bd47180d7a983395c74078b44c
+expected   : b97a49fa70c0a5f47a530e783b2debe7dc2945bd47180d7a983395c74078b44c
+AML GNVS OperationRegion: {'base': 1504628736, 'len': 2749, 'aml_offset': 8869}
+AML Name PNVB: {'value': 1504865048, 'aml_offset': 38660}
+AML Name PNVL: {'value': 728, 'aml_offset': 38670}
+AML Name SANB: {'value': 1504862360, 'aml_offset': 7813}
+AML Name SANL: {'value': 444, 'aml_offset': 7823}
+GNVS base=0x59aed000 len=0x0abd (aml)
+PNVA base=0x59b26b18 len=0x02d8 (aml-name)
+SANV base=0x59b26098 len=0x01bc (aml-name)
+Bases match the known BIOS 8.60 constants.
+
+ACPI NVS ranges:
+  0x59aaf000-0x59b6afff  ACPI Non-volatile Storage
+GNVS: OK - ACPI Non-volatile Storage [0x59aaf000-0x59b6afff]
+PNVA: OK - ACPI Non-volatile Storage [0x59aaf000-0x59b6afff]
+SANV: OK - ACPI Non-volatile Storage [0x59aaf000-0x59b6afff]
+
+--plan-only: checks complete; /dev/mem not opened.

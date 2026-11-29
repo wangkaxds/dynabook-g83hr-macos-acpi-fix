@@ -1,0 +1,50 @@
+==============================================================================
+E3 compare: A vs B
+==============================================================================
+
+--- Key values --------------------------------------------------------
+PCHS  A=         0x2  B=         0x2
+LPCB  A=  0xfd000000  B=  0xfd000000
+GEI0  A=         0x2  B=         0x2
+GEI1  A=         0x3  B=         0x3
+GEI2  A=         0x5  B=         0x5
+GED0  A=         0x0  B=         0x0
+GED1  A=         0x0  B=         0x0
+GED2  A=         0x0  B=         0x0
+PSWP  A=   0x90c0005  B=   0x90c0005
+PSW2  A=   0x90c0004  B=   0x90c0004
+WLWK  A=   0x90b0017  B=   0x90b0017
+WWKP  A=   0x90b0009  B=   0x90b0009
+CPRT  A=         0x0  B=         0x0
+HGMD  A=         0x0  B=         0x0
+package A=GPCL B=GPCL
+
+--- The 8 pads --------------------------------------------------------
+PSWP  A: pad=0x90c0005 g=0xc pin=0x5 STS=0x0 GEN=0x0 STSbit=0 GENbit=0 ISME=0
+      B: pad=0x90c0005 g=0xc pin=0x5 STS=0x0 GEN=0x0 STSbit=0 GENbit=0 ISME=0
+WLWK  A: pad=0x90b0017 g=0xb pin=0x17 STS=0x3000 GEN=0x0 STSbit=0 GENbit=0 ISME=0
+      B: pad=0x90b0017 g=0xb pin=0x17 STS=0x3000 GEN=0x0 STSbit=0 GENbit=0 ISME=0
+WWKP  A: pad=0x90b0009 g=0xb pin=0x9 STS=0x3000 GEN=0x0 STSbit=0 GENbit=0 ISME=0
+      B: pad=0x90b0009 g=0xb pin=0x9 STS=0x3000 GEN=0x0 STSbit=0 GENbit=0 ISME=0
+PSW2  A: pad=0x90c0004 g=0xc pin=0x4 STS=0x0 GEN=0x0 STSbit=0 GENbit=0 ISME=0
+      B: pad=0x90c0004 g=0xc pin=0x4 STS=0x0 GEN=0x0 STSbit=0 GENbit=0 ISME=0
+P0WK  A: pad=0x0 g=0x0 pin=0x0 STS=0x220408 GEN=0x0 STSbit=0 GENbit=0 ISME=0
+      B: pad=0x0 g=0x0 pin=0x0 STS=0x220408 GEN=0x0 STSbit=0 GENbit=0 ISME=0
+P1WK  A: pad=0x0 g=0x0 pin=0x0 STS=0x220408 GEN=0x0 STSbit=0 GENbit=0 ISME=0
+      B: pad=0x0 g=0x0 pin=0x0 STS=0x220408 GEN=0x0 STSbit=0 GENbit=0 ISME=0
+P2WK  A: pad=0x0 g=0x0 pin=0x0 STS=0x220408 GEN=0x0 STSbit=0 GENbit=0 ISME=0
+      B: pad=0x0 g=0x0 pin=0x0 STS=0x220408 GEN=0x0 STSbit=0 GENbit=0 ISME=0
+P3WK  A: pad=0x0 g=0x0 pin=0x0 STS=0x220408 GEN=0x0 STSbit=0 GENbit=0 ISME=0
+      B: pad=0x0 g=0x0 pin=0x0 STS=0x220408 GEN=0x0 STSbit=0 GENbit=0 ISME=0
+
+--- 0x6F candidates ---------------------------------------------------
+A: [(14, 0, 4, 4, 324)]
+B: [(14, 0, 4, 4, 324)]
+
+--- Changed STS/GEN words --------------------------------------------
+no STS/GEN word changes (or both snapshots have no scan data)
+
+--- Verdict -----------------------------------------------------------
+PSW2 is not asserting in A: it is not the 0x6F source in this phase.
+
+Note: this script only compares JSON files; it does not touch hardware.

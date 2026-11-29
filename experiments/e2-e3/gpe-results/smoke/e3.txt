@@ -1,0 +1,128 @@
+==============================================================================
+E3 read-only probe  label=smoke
+time=2026-11-28T08:04:40.145691+00:00  kernel=6.18.60-1-lts
+==============================================================================
+
+--- ACPI NVS field snapshot -------------------------------------------
+GNVS  base=0x59aed000 len=0xabd  (ACPI Non-volatile Storage [0x59aaf000-0x59b6afff])
+PNVA  base=0x59b26b18 len=0x2d8  (ACPI Non-volatile Storage [0x59aaf000-0x59b6afff])
+SANV  base=0x59b26098 len=0x1bc  (ACPI Non-volatile Storage [0x59aaf000-0x59b6afff])
+
+GNVS:
+  PSWP  = 0x090c0005 (151781381)   addr=0x59aed95b
+  RPNB  = 0x00000005 (5)   addr=0x59aed95f
+  PSW2  = 0x090c0004 (151781380)   addr=0x59aed961
+  RPN2  = 0x00000008 (8)   addr=0x59aed965
+  WWKP  = 0x090b0009 (151715849)   addr=0x59aed970
+  WLWK  = 0x090b0017 (151715863)   addr=0x59aed9a3
+  WLRP  = 0x00000003 (3)   addr=0x59aed9a7
+  WWRP  = 0x00000004 (4)   addr=0x59aed9d6
+PNVA:
+  PCHS  = 0x00000002 (2)   addr=0x59b26b18
+  LPCB  = 0xfd000000 (4244635648)   addr=0x59b26bb4
+  GEI0  = 0x00000002 (2)   addr=0x59b26bb8
+  GEI1  = 0x00000003 (3)   addr=0x59b26bb9
+  GEI2  = 0x00000005 (5)   addr=0x59b26bba
+  GED0  = 0x00000000 (0)   addr=0x59b26bbb
+  GED1  = 0x00000000 (0)   addr=0x59b26bbc
+  GED2  = 0x00000000 (0)   addr=0x59b26bbd
+SANV:
+  HGMD  = 0x00000000 (0)   addr=0x59b26120
+  SGGP  = 0x00000000 (0)   addr=0x59b26122
+  P1GP  = 0x00000000 (0)   addr=0x59b2612f
+  P2GP  = 0x00000000 (0)   addr=0x59b2613c
+  P3GP  = 0x00000000 (0)   addr=0x59b26149
+  P3WK  = 0x00000000 (0)   addr=0x59b26156
+  P0WK  = 0x00000000 (0)   addr=0x59b26199
+  P1WK  = 0x00000000 (0)   addr=0x59b2619d
+  P2WK  = 0x00000000 (0)   addr=0x59b261a1
+  CPRT  = 0x00000000 (0)   addr=0x59b26224
+  HGST  = 0x00000000 (0)   addr=0x59b2624e
+
+PCHS=0x2, PCHL=0x2 -> selected package GPCL (18 groups)
+LPCB=0xfd000000  region=pnp 00:03 [0xfd000000-0xfd68ffff]
+GEI0..2=[2, 3, 5]  GED0..2=[0, 0, 0]  direct dwords=[(2, 0), (3, 0), (5, 0)]
+
+--- The 8 pads handled by AL6F / P*L6 ---------------------------------
+PSWP  pad=0x090c0005 group=0x0c pin=0x0005 dword=0 bit=5 direct=False STS@0xfd6a0144=0x00000000 GEN@0xfd6a0164=0x00000000 STS_bit=0 GEN_bit=0 ISME=0 target=PEG0/RP05
+WLWK  pad=0x090b0017 group=0x0b pin=0x0017 dword=0 bit=23 direct=False STS@0xfd6a0140=0x00003000 GEN@0xfd6a0160=0x00000000 STS_bit=0 GEN_bit=0 ISME=0 target=RP03
+WWKP  pad=0x090b0009 group=0x0b pin=0x0009 dword=0 bit=9 direct=False STS@0xfd6a0140=0x00003000 GEN@0xfd6a0160=0x00000000 STS_bit=0 GEN_bit=0 ISME=0 target=RP04
+PSW2  pad=0x090c0004 group=0x0c pin=0x0004 dword=0 bit=4 direct=False STS@0xfd6a0144=0x00000000 GEN@0xfd6a0164=0x00000000 STS_bit=0 GEN_bit=0 ISME=0 target=RP08 / RTS522A reader
+P0WK  pad=0x00000000 group=0x00 pin=0x0000 dword=0 bit=0 direct=False STS@0xfd6e0140=0x00220408 GEN@0xfd6e0160=0x00000000 STS_bit=0 GEN_bit=0 ISME=0 target=PEG0
+P1WK  pad=0x00000000 group=0x00 pin=0x0000 dword=0 bit=0 direct=False STS@0xfd6e0140=0x00220408 GEN@0xfd6e0160=0x00000000 STS_bit=0 GEN_bit=0 ISME=0 target=PEG1
+P2WK  pad=0x00000000 group=0x00 pin=0x0000 dword=0 bit=0 direct=False STS@0xfd6e0140=0x00220408 GEN@0xfd6e0160=0x00000000 STS_bit=0 GEN_bit=0 ISME=0 target=PEG2
+P3WK  pad=0x00000000 group=0x00 pin=0x0000 dword=0 bit=0 direct=False STS@0xfd6e0140=0x00220408 GEN@0xfd6e0160=0x00000000 STS_bit=0 GEN_bit=0 ISME=0 target=PEG3
+
+--- All DSDT-defined GPIO GPE STS/GEN words ---------------------------
+Legend: g=group d=dword; STS/GEN are 32-bit; bits beyond pad_count are marked
+outside-pad-count but still read, matching the AML (which does not check pad_count).
+  candidate = STS bit 1, GEN bit 1, not a direct GEI/GED dword
+g=00 d=0 community=0x6e0000 STS@0xfd6e0140=0x00220408 GEN@0xfd6e0160=0x00000000 direct=False
+    bit=03 pin=003 gpio=3 STS=1 GEN=0 status-only
+    bit=10 pin=010 gpio=10 STS=1 GEN=0 status-only
+    bit=17 pin=017 gpio=17 STS=1 GEN=0 status-only
+    bit=21 pin=021 gpio=21 STS=1 GEN=0 status-only
+g=07 d=0 community=0x6d0000 STS@0xfd6d0144=0x00005000 GEN@0xfd6d0164=0x00000000 direct=False
+    bit=12 pin=012 gpio=140 STS=1 GEN=0 status-only
+    bit=14 pin=014 gpio=142 STS=1 GEN=0 status-only
+g=11 d=0 community=0x6a0000 STS@0xfd6a0140=0x00003000 GEN@0xfd6a0160=0x00000000 direct=False
+    bit=12 pin=012 gpio=268 STS=1 GEN=0 status-only
+    bit=13 pin=013 gpio=269 STS=1 GEN=0 status-only
+g=14 d=0 community=0x6a0000 STS@0xfd6a014c=0x00000014 GEN@0xfd6a016c=0x00010010 direct=False
+    bit=02 pin=002 gpio=322 STS=1 GEN=0 status-only
+    bit=04 pin=004 gpio=324 STS=1 GEN=1 0x6F-candidate
+    bit=16 pin=016 gpio=336 STS=0 GEN=1 gen-only
+
+--- Monitor the 8 pads for 3s (1s interval) ----------
+PSWP  STS_set=0/3 GEN_set=0/3 ISME=0/3
+WLWK  STS_set=0/3 GEN_set=0/3 ISME=0/3
+WWKP  STS_set=0/3 GEN_set=0/3 ISME=0/3
+PSW2  STS_set=0/3 GEN_set=0/3 ISME=0/3
+P0WK  STS_set=0/3 GEN_set=0/3 ISME=0/3
+P1WK  STS_set=0/3 GEN_set=0/3 ISME=0/3
+P2WK  STS_set=0/3 GEN_set=0/3 ISME=0/3
+P3WK  STS_set=0/3 GEN_set=0/3 ISME=0/3
+
+--- Raw hex windows ---------------------------------------------------
+GNVS 0x950..0x9e0:
+  0950: 00 00 00 00 01 03 11 00 00 09 00 05 00 0c 09 05  ................
+  0960: 00 04 00 0c 09 08 0b 00 0b 09 01 0a 00 0b 09 00  ................
+  0970: 09 00 0b 09 0e 00 07 09 06 00 0e 09 12 00 0c 09  ................
+  0980: 07 00 0c 09 11 00 0c 09 01 01 01 01 01 01 01 0e  ................
+  0990: 00 02 09 00 0d 00 0b 09 00 09 00 0c 09 01 0a 00  ................
+  09a0: 0c 09 00 17 00 0b 09 03 04 00 00 09 01 10 00 00  ................
+  09b0: 09 01 00 00 07 09 00 00 00 00 00 00 00 00 00 00  ................
+  09c0: 00 10 00 08 09 01 0b 00 02 09 00 00 02 06 06 00  ................
+  09d0: 02 00 00 00 00 00 04 00 18 28 28 28 28 18 28 28  .........((((.((
+PNVA 0x90..0xb0:
+  0090: 03 03 01 01 01 01 04 01 00 00 00 00 00 00 00 fd  ................
+  00a0: 02 03 05 00 00 00 03 10 03 10 03 10 03 10 03 10  ................
+SANV 0x80..0x1c0:
+  0080: 64 00 00 00 00 00 00 01 00 00 00 00 00 00 00 00  d...............
+  0090: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+  00a0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+  00b0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+  00c0: 00 00 00 00 00 00 00 00 00 00 c0 00 00 00 00 00  ................
+  00d0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+  00e0: 00 46 08 46 08 00 00 00 00 40 00 00 00 00 00 00  .F.F.....@......
+  00f0: 00 40 00 00 00 c1 06 08 00 00 00 80 68 00 00 80  .@..........h...
+  0100: 57 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  W...............
+  0110: d9 fe 00 00 00 00 00 10 d9 fe 00 40 d8 fe 00 50  ...........@...P
+  0120: d8 fe 00 00 00 00 00 00 00 00 86 80 ff ff 00 00  ................
+  0130: 00 00 00 00 00 01 00 01 00 01 01 00 00 00 00 07  ................
+  0140: 00 01 00 07 00 02 00 07 00 03 00 07 00 00 00 00  ................
+  0150: 00 01 10 01 00 00 00 00 00 00 00 00 01 01 a5 5a  ...............Z
+  0160: c8 08 c8 08 5a b5 a5 7a c8 08 c8 08 5a b5 a5 7a  ....Z..z....Z..z
+  0170: 01 01 01 00 00 00 00 00 00 00 00 00 00 00 00 01  ................
+  0180: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+  0190: 00 00 00 00 00 01 00 00 00 00 00 00 00 00 00 00  ................
+  01a0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+  01b0: 00 00 00 00 00 00 00 00 00 00 e8 03 da 43 0b 60  .............C.`
+
+--- Interpretation ----------------------------------------------------
+CPRT=0: _L6F does not call P0L6..P3L6; P0WK..P3WK are not handled on this boot.
+PSW2 is nonzero but STS&GEN=0 at this sample; it is not currently asserting.
+0x6F candidates (STS=1, GEN=1, not direct):
+  group=14 dword=0 bit=4 pin=4 gpio=324 STS@0xfd6a014c GEN@0xfd6a016c
+
+No register was written. /dev/mem was opened O_RDONLY and mapped PROT_READ.

@@ -1,0 +1,502 @@
+{
+  "schema": "e3b-gnvs-probe/1",
+  "timestamp_utc": "2026-11-28T10:23:03.105371+00:00",
+  "host": {
+    "kernel": "6.18.60-1-lts",
+    "arch": "x86_64",
+    "cmdline": "BOOT_IMAGE=/sysresccd/boot/x86_64/vmlinuz archisobasedir=sysresccd archisolabel=RESCUE1303 iomem=relaxed"
+  },
+  "safety": {
+    "devmem_open": "O_RDONLY",
+    "mmap_prot": "PROT_READ",
+    "writes": 0,
+    "files_written": [
+      "<LINUX_OUT>/e3b-gnvs/e3b.txt",
+      "<LINUX_OUT>/e3b-gnvs/e3b.json"
+    ]
+  },
+  "dsdt": {
+    "path": "/sys/firmware/acpi/tables/DSDT",
+    "sha256": "b97a49fa70c0a5f47a530e783b2debe7dc2945bd47180d7a983395c74078b44c",
+    "expected": "b97a49fa70c0a5f47a530e783b2debe7dc2945bd47180d7a983395c74078b44c",
+    "match": true
+  },
+  "iomem": {
+    "nvs_ok": true,
+    "checks": {
+      "gnvs": {
+        "ok": true,
+        "why": "ACPI Non-volatile Storage [0x59aaf000-0x59b6afff]"
+      },
+      "pnva": {
+        "ok": true,
+        "why": "ACPI Non-volatile Storage [0x59aaf000-0x59b6afff]"
+      },
+      "sanv": {
+        "ok": true,
+        "why": "ACPI Non-volatile Storage [0x59aaf000-0x59b6afff]"
+      }
+    },
+    "nvs_ranges": [
+      {
+        "start": 1504374784,
+        "end": 1505144831,
+        "name": "ACPI Non-volatile Storage"
+      }
+    ]
+  },
+  "addresses": {
+    "gnvs_base": 1504628736,
+    "gnvs_len": 2749,
+    "gnvs_source": "aml",
+    "pnva_base": 1504865048,
+    "pnva_len": 728,
+    "pnva_source": "aml-name",
+    "sanv_base": 1504862360,
+    "sanv_len": 444,
+    "sanv_source": "aml-name",
+    "matches_known_constants": {
+      "GNVS": true,
+      "PNVA": true,
+      "SANV": true
+    },
+    "pchs": 2,
+    "lpcb": 4244635648,
+    "gei": [
+      2,
+      3,
+      5
+    ],
+    "ged": [
+      0,
+      0,
+      0
+    ],
+    "sanv_cprt": 0,
+    "sanv_hgmd": 0
+  },
+  "target": {
+    "group": 14,
+    "pin": 4,
+    "acpi_gpio": 324,
+    "masked_descriptor": 917508
+  },
+  "gnvs": {
+    "window": {
+      "start": 1504629728,
+      "len": 224,
+      "hex": "000000000000000000000000000000000000000000000000000000010200000000000100010000010000000101010000000000010100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000003000e090a000b0904000009000000001400000911000e09000000000000000000000000000102501000000000034d00000000000000000000000000010101010000000029000000000001030001012010000000020349"
+    },
+    "whole_len": 2749,
+    "osys": 2015
+  },
+  "decode": {
+    "SDS0": {
+      "offset": 1019,
+      "width": 1,
+      "value": 1
+    },
+    "SDS1": {
+      "offset": 1020,
+      "width": 1,
+      "value": 2
+    },
+    "SDS2": {
+      "offset": 1021,
+      "width": 1,
+      "value": 0
+    },
+    "SDS3": {
+      "offset": 1022,
+      "width": 1,
+      "value": 0
+    },
+    "SDS7": {
+      "offset": 1026,
+      "width": 1,
+      "value": 1
+    },
+    "SDS8": {
+      "offset": 1027,
+      "width": 1,
+      "value": 0
+    },
+    "SDS9": {
+      "offset": 1028,
+      "width": 1,
+      "value": 1
+    },
+    "TPLT": {
+      "offset": 1030,
+      "width": 1,
+      "value": 0
+    },
+    "TPLM": {
+      "offset": 1031,
+      "width": 1,
+      "value": 1
+    },
+    "TPDT": {
+      "offset": 1036,
+      "width": 1,
+      "value": 1
+    },
+    "TPDM": {
+      "offset": 1037,
+      "width": 1,
+      "value": 1
+    },
+    "FPTT": {
+      "offset": 1042,
+      "width": 1,
+      "value": 0
+    },
+    "FPTM": {
+      "offset": 1043,
+      "width": 1,
+      "value": 1
+    },
+    "SDM9": {
+      "offset": 1079,
+      "width": 1,
+      "value": 0
+    },
+    "USTP": {
+      "offset": 1083,
+      "width": 1,
+      "value": 0
+    },
+    "GFPS": {
+      "offset": 1125,
+      "width": 4,
+      "value": 0,
+      "desc": {
+        "raw": 0,
+        "set": false,
+        "reason": "zero or all-ones"
+      },
+      "is_target": false,
+      "consumer": "SPI1/SPI2.FPNT _CRS GpioIo output (power/reset)"
+    },
+    "GFPI": {
+      "offset": 1129,
+      "width": 4,
+      "value": 151912451,
+      "desc": {
+        "raw": 151912451,
+        "set": true,
+        "tag": 9,
+        "group": 14,
+        "pin": 3,
+        "valid": true,
+        "community": 6946816,
+        "pad_count": 25,
+        "gpio_base": 320,
+        "in_pad_count": true,
+        "acpi_gpio": 323,
+        "group_name": "GPP_E",
+        "linux_pin": 229
+      },
+      "is_target": false,
+      "consumer": "SPI1/SPI2.FPNT _CRS GpioInt (fingerprint IRQ)"
+    },
+    "WBBR": {
+      "offset": 1133,
+      "width": 4,
+      "value": 151715850,
+      "desc": {
+        "raw": 151715850,
+        "set": true,
+        "tag": 9,
+        "group": 11,
+        "pin": 10,
+        "valid": true,
+        "community": 6946816,
+        "pad_count": 24,
+        "gpio_base": 256,
+        "in_pad_count": true,
+        "acpi_gpio": 266,
+        "group_name": "GPP_C",
+        "linux_pin": 181
+      },
+      "is_target": false,
+      "consumer": "unreferenced in this DSDT; decoded for completeness"
+    },
+    "GBTK": {
+      "offset": 1137,
+      "width": 4,
+      "value": 150994948,
+      "desc": {
+        "raw": 150994948,
+        "set": true,
+        "tag": 9,
+        "group": 0,
+        "pin": 4,
+        "valid": true,
+        "community": 7208960,
+        "pad_count": 26,
+        "gpio_base": 0,
+        "in_pad_count": true,
+        "acpi_gpio": 4,
+        "group_name": "GPP_B",
+        "linux_pin": 4
+      },
+      "is_target": false,
+      "consumer": "UA00.BTH0 _CRS GpioIo output (BT kill)"
+    },
+    "GBTI": {
+      "offset": 1141,
+      "width": 4,
+      "value": 0,
+      "desc": {
+        "raw": 0,
+        "set": false,
+        "reason": "zero or all-ones"
+      },
+      "is_target": false,
+      "consumer": "UA00.BTH0 _CRS GpioInt (BT IRQ/wake)"
+    },
+    "GPDI": {
+      "offset": 1145,
+      "width": 4,
+      "value": 150994964,
+      "desc": {
+        "raw": 150994964,
+        "set": true,
+        "tag": 9,
+        "group": 0,
+        "pin": 20,
+        "valid": true,
+        "community": 7208960,
+        "pad_count": 26,
+        "gpio_base": 0,
+        "in_pad_count": true,
+        "acpi_gpio": 20,
+        "group_name": "GPP_B",
+        "linux_pin": 20
+      },
+      "is_target": false,
+      "consumer": "I2C0..I2C3.TPD0 _CRS GpioInt (touchpad IRQ)"
+    },
+    "GPLI": {
+      "offset": 1149,
+      "width": 4,
+      "value": 151912465,
+      "desc": {
+        "raw": 151912465,
+        "set": true,
+        "tag": 9,
+        "group": 14,
+        "pin": 17,
+        "valid": true,
+        "community": 6946816,
+        "pad_count": 25,
+        "gpio_base": 320,
+        "in_pad_count": true,
+        "acpi_gpio": 337,
+        "group_name": "GPP_E",
+        "linux_pin": 243
+      },
+      "is_target": false,
+      "consumer": "I2C0..I2C3.TPL1 _CRS GpioInt (trackpoint IRQ)"
+    }
+  },
+  "target_scan": [],
+  "padcfg": null,
+  "sysfs": {
+    "3030303142534F54:00": {
+      "hid": "3030303142534F54",
+      "status": "15",
+      "path": "\\_SB_.PC00.I2C0.TPD0"
+    },
+    "INT34C5:00": {
+      "hid": "INT34C5",
+      "status": "15",
+      "path": "\\_SB_.GPI0"
+    }
+  },
+  "conclusion": "target-not-in-gnvs-pins",
+  "errors": [],
+  "pinr_pairs": [
+    {
+      "name": "C0P0/C0G0",
+      "pin": 0,
+      "group": 0,
+      "is_target": false
+    },
+    {
+      "name": "C0P1/C0G1",
+      "pin": 0,
+      "group": 0,
+      "is_target": false
+    },
+    {
+      "name": "C0P2/C0G2",
+      "pin": 0,
+      "group": 0,
+      "is_target": false
+    },
+    {
+      "name": "C0P3/C0G3",
+      "pin": 0,
+      "group": 0,
+      "is_target": false
+    },
+    {
+      "name": "C1P0/C1G0",
+      "pin": 13,
+      "group": 7,
+      "is_target": false
+    },
+    {
+      "name": "C1P1/C1G1",
+      "pin": 15,
+      "group": 7,
+      "is_target": false
+    },
+    {
+      "name": "C1P2/C1G2",
+      "pin": 0,
+      "group": 0,
+      "is_target": false
+    },
+    {
+      "name": "C1P3/C1G3",
+      "pin": 0,
+      "group": 0,
+      "is_target": false
+    },
+    {
+      "name": "C2P0/C2G0",
+      "pin": 22,
+      "group": 8,
+      "is_target": false
+    },
+    {
+      "name": "C2P1/C2G1",
+      "pin": 11,
+      "group": 8,
+      "is_target": false
+    },
+    {
+      "name": "C2P2/C2G2",
+      "pin": 0,
+      "group": 0,
+      "is_target": false
+    },
+    {
+      "name": "C2P3/C2G3",
+      "pin": 0,
+      "group": 0,
+      "is_target": false
+    },
+    {
+      "name": "C3P0/C3G0",
+      "pin": 22,
+      "group": 8,
+      "is_target": false
+    },
+    {
+      "name": "C3P1/C3G1",
+      "pin": 11,
+      "group": 8,
+      "is_target": false
+    },
+    {
+      "name": "C3P2/C3G2",
+      "pin": 0,
+      "group": 0,
+      "is_target": false
+    },
+    {
+      "name": "C3P3/C3G3",
+      "pin": 0,
+      "group": 0,
+      "is_target": false
+    },
+    {
+      "name": "C4P0/C4G0",
+      "pin": 22,
+      "group": 8,
+      "is_target": false
+    },
+    {
+      "name": "C4P1/C4G1",
+      "pin": 11,
+      "group": 8,
+      "is_target": false
+    },
+    {
+      "name": "C4P2/C4G2",
+      "pin": 0,
+      "group": 0,
+      "is_target": false
+    },
+    {
+      "name": "C4P3/C4G3",
+      "pin": 0,
+      "group": 0,
+      "is_target": false
+    },
+    {
+      "name": "C5P0/C5G0",
+      "pin": 22,
+      "group": 8,
+      "is_target": false
+    },
+    {
+      "name": "C5P1/C5G1",
+      "pin": 11,
+      "group": 8,
+      "is_target": false
+    },
+    {
+      "name": "C5P2/C5G2",
+      "pin": 0,
+      "group": 0,
+      "is_target": false
+    },
+    {
+      "name": "C5P3/C5G3",
+      "pin": 0,
+      "group": 0,
+      "is_target": false
+    },
+    {
+      "name": "F0GP/F0GG",
+      "pin": 5,
+      "group": 8,
+      "is_target": false
+    },
+    {
+      "name": "F1GP/F1GG",
+      "pin": 3,
+      "group": 8,
+      "is_target": false
+    },
+    {
+      "name": "F2GP/F2GG",
+      "pin": 18,
+      "group": 8,
+      "is_target": false
+    },
+    {
+      "name": "F3GP/F3GG",
+      "pin": 3,
+      "group": 8,
+      "is_target": false
+    },
+    {
+      "name": "F4GP/F4GG",
+      "pin": 3,
+      "group": 8,
+      "is_target": false
+    },
+    {
+      "name": "F5GP/F5GG",
+      "pin": 3,
+      "group": 8,
+      "is_target": false
+    }
+  ]
+}
