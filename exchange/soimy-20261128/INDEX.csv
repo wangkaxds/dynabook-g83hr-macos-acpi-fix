@@ -1,10 +1,10 @@
 path,size,sha256,description
 README.zh-CN.md,11855,2967d63a6f8c82c06ceacd325089d0aca09f5e8073bb9f72fdacf564edd1a567,技术交流包主文档（中文）
-data/acpi-devices-layer1.csv,10553,ee53ad1e1702516e5bd4e51b7d81d7552bcef33aaa1964fb88c55b9b608ebd32,Layer 1 ACPI 设备表
-data/gpe-samples.csv,386,4275243b5a315c3c3e40e82b64ba89296f8cddac7946b2a5296799799f02a1a7,gpe6F/gpe6E 初始采样
-data/gpe-snapshot.csv,3597,0037663ce178216468e5fec9984bf096825cc2532a54d2d26ff532922f69d58c,Linux GPE/fixed-event 快照（137 行）
+data/acpi-devices-layer1.csv,10356,318e82f79b8b0acf7080f1f21314351d8b35c318cc6706c92d179e212c56a640,Layer 1 ACPI 设备表
+data/gpe-samples.csv,380,a5eaf45f98e2b94cf91f9a309e39a3fda95c587e91a3241729b60c5d939868fd,gpe6F/gpe6E 初始采样
+data/gpe-snapshot.csv,3459,8d3e626546f66e3ed94dcf8da3b85c5ef02fe902becd9f0a6d7e1caf10b95499,Linux GPE/fixed-event 快照（137 行）
 data/layer2a-gpe-sample.csv,12674,10581aaf5c60b929b2265dfb422451dc8a1121e3d2c417b82c58601c84f3d7c7,Phase 8 10 分钟 386 点
-data/storm-timeline.csv,13589,9c8b5a76b7192a5aba0403395d163725471c456a022db7e18651eb32647d560e,1 Hz storm 时间线（240 行）
+data/storm-timeline.csv,13348,19749c59ffe1e355a03bd443341a7caf3c0e5ac0f12f6eb39895edf74a8b6d7a,1 Hz storm 时间线（240 行）
 experiment-matrix.csv,2145,22235b68b5014f60e4ecc4b29043201a672293c987ae395babef7a87d602428c,Linux/macOS 实验对照表
 register-table.csv,1808,32f05b3c5880ca399fe335d922503a2ebb163f6e069f0a6136b247de93506887,E4/E16/GPE6F/EC6E 寄存器表
 src/SSDT-G83HR-E4INI.aml,1071,d3529f0194a3313efa4714a0cd900cb7ce964a9d6d4f21489cc531d05ce1dfc0,Layer 1 AML（1071 B）
