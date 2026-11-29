@@ -16,6 +16,12 @@ def main() -> int:
         print(f"missing {DISASM}", file=sys.stderr)
         return 1
     text = DISASM.read_text()
+    # Path-independent: the header may use /var or /private/var for the same file.
+    text = re.sub(
+        r"(?m)^( \* Disassembly of ).*/build/(SSDT-G83HR-E4INI\.aml)$",
+        r"\1build/\2",
+        text,
+    )
     text = text.replace(str(ROOT) + "/", "")
     text = re.sub(r"/Users/[^/\s]+/", "<HOME>/", text)
     text = re.sub(r"/home/[^/\s]+/", "<HOME>/", text)
