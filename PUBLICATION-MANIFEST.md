@@ -16,7 +16,7 @@
 - **Visibility:** **PUBLIC** (verified with `gh api`: `isPrivate=false`, `visibility=PUBLIC`)
 - **Default branch:** `main`
 - **Release tag:** `v0.1.0-alpha.2` (annotated; Phase 8)
-- **Research release:** `research-20261128` (public snapshot + soimy exchange pack; no version semantics)
+- **Research releases:** `research-20261128` (initial Phase 9 snapshot) and `research-20261128.1` (adds the 04:52 negative capture); both include the soimy exchange pack; no version semantics
 - **Published:** 2026-11-29 (Phase 7); Phase 8 pre-release 2026-11-28; Phase 9 research release 2026-11-28
 - **Warning:** the candidate is **EXPERIMENTAL — single-unit hardware-validated**.
   No installer, no binary release asset, no general recovery medium. Do not
@@ -24,8 +24,8 @@
 
 ## 1. Published inventory
 
-Counts exclude `.git/`, `.upstream/` and `_internal/`. Total: **396 files,
-≈4.90 MiB** (Phase 9).
+Counts exclude `.git/`, `.upstream/` and `_internal/`. Total: **417 files,
+≈5.17 MiB** (Phase 9).
 
 | Path | Files | What | License |
 |---|---:|---|---|
@@ -38,8 +38,8 @@ Counts exclude `.git/`, `.upstream/` and `_internal/`. Total: **396 files,
 | `build/` | 6 | **1071-byte** AML (with oracle readers), disassembly, static/logic/namespace JSON, SHA256SUMS | MIT |
 | `agents/` | **9** | A–H reports + status map (D is the main implementation record; H independent red team) | CC BY 4.0 |
 | `research/` | 145 | Phase 1–9 synthesis, architecture, compatibility, recovery, THUNDER, raw agents, prompts, history, Phase 8 agents, failed ASL, index, REDACTION | CC BY 4.0; quoted third-party material keeps its own license |
-| `experiments/` | 101 | E2/E3, E3b, E3b-2, E3b-3, Phase 8 zero-write probe, LICENSE | MIT (code) / CC BY 4.0 (docs) |
-| `evidence/` | 31 | evidence levels, ACPI excerpts, table hashes, USB descriptors, Phase 8 results, macOS/GPIO captures | CC BY 4.0 |
+| `experiments/` | 104 | E2/E3, E3b, E3b-2, E3b-3, Phase 8 zero-write probe, LICENSE | MIT (code) / CC BY 4.0 (docs) |
+| `evidence/` | 49 | evidence levels, ACPI excerpts, table hashes, USB descriptors, Phase 8 results, macOS/GPIO captures, 04:52 negative capture | CC BY 4.0 |
 | `data/` | 5 | Derived Linux GPE snapshot/samples/timelines | CC BY 4.0 |
 | `tools/` | 16 | Read-only probes, sanitizer, ACPI helpers, ESP template, safety/audit docs | MIT (code) / CC BY 4.0 (docs) |
 | `exchange/` | 13 | Chinese sibling-model exchange pack | CC BY 4.0 / MIT |

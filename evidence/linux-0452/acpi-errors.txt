@@ -1,0 +1,2 @@
+[    0.243200] ACPI: Enabled 8 GPEs in block 00 to 7F
+[    0.850104] ACPI: EC: GPE=0x6e

@@ -21,6 +21,8 @@ alpha.2 limits are unchanged.**
 - `research/history/` — superseded plans/audits; `research/phase9/` — Phase 9
   consolidations; `research/phase9/phase8-agents/` — Phase 8 reasoning records;
   `research/phase9/failed-asl/` — abandoned SSDT designs.
+- `evidence/linux-0452/` — the 04:52 UTC negative capture (storm not
+  reproduced) and the time-to-storm gap.
 - `evidence/macos/`, `evidence/gpio/`, `data/linux/` — redacted macOS/GPIO
   captures and derived GPE/timeline CSVs.
 - `tools/` — one-boot diagnostic + sanitizer, ACPI C2 helpers, parameterized
@@ -48,8 +50,9 @@ alpha.2 limits are unchanged.**
 
 ### Release
 
-- Research release `research-20261128`: full public snapshot and the
-  `soimy-exchange-20261128.zip` pack. It carries no new hardware validation.
+- Research releases `research-20261128` and `.1`: full public snapshot and the
+  `soimy-exchange-20261128.zip` pack. `.1` adds the 04:52 negative capture. No
+  new hardware validation.
 
 ### Not changed
 

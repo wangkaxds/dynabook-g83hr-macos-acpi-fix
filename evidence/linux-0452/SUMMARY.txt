@@ -1,0 +1,24 @@
+== gpe rates (delta/10s, per_s, gpe)
+     215     21.5  sci
+     215     21.5  gpe_all
+     215     21.5  gpe6E
+
+== storm verdict
+NOT REPRODUCED (or gpe6F absent): gpe6F +0/10s
+
+== acpidbg
+acpidbg not available (CONFIG_ACPI_DEBUGGER or debugfs missing)
+
+== tools
+OK: lspci
+OK: setpci
+OK: dmidecode
+MISSING: acpidump
+MISSING: iasl
+MISSING: acpidbg
+OK: xxd
+OK: od
+OK: python3
+OK: tar
+OK: sha256sum
+OK: awk

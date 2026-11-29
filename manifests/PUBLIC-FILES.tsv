@@ -124,7 +124,7 @@ experiments/e3b3/script-sha256.txt	snapshot/SD-gpe-diag/e3b3-600969b7-20261128T2
 manifests/README.md	(generated)	rewrite	bbe1a9f76897d88aaf225562c7b8d5fb0191f11ff7a37b0e5876659889ddd4b7
 manifests/redact.py	(generated)	rewrite	c93d8fc52c5774377603f15d363cd8803c78e63b6b8c16d777599735f2bfd431
 manifests/verify_manifest.py	(generated)	rewrite	8edd21d88066c07997e16e2d65052f5ed4fc935be5d86f39e06111d3a6f28441
-research/INDEX.md	(generated)	rewrite	3b1b04113480c768c6eb9b56c56a39ab8c40f08d5afab3a18c7edf3533a10269
+research/INDEX.md	(generated)	rewrite	dd2642b1f471414a02298fe13e9b6caa81045acb0f8229cc8df893a22f29f5b9
 research/REDACTION.md	(generated)	rewrite	36458325ba6054cf27b6c36f530e1f3718647d10cee4577fe8a79869425d4679
 research/architecture/02-GPIO-MAPPING.md	snapshot/Hackintosh-Diagnostics/E3B-INVESTIGATION/02-GPIO-MAPPING.md	copy	dc9d06f02e28937009965d74ebc1a8164344797fd1993eb9f6bdee421de973f9
 research/architecture/03-ACPI-CALL-CHAIN.md	snapshot/Hackintosh-Diagnostics/E3B-INVESTIGATION/03-ACPI-CALL-CHAIN.md	copy	c3f5d8c7915602dc4f418f251fc8ecd2ebf9b12e9f8da94563135db0cd840c4e

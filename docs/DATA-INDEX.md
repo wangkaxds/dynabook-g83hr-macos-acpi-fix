@@ -20,6 +20,13 @@ capture. No register write.
 The early THUNDER notes are **not** the final synthesis; read
 `research/thunder/CORRECTIONS.md` first.
 
+## Linux 04:52 negative capture
+
+`evidence/linux-0452/` — the earlier 04:52 UTC boot where `SUMMARY.txt`
+reported `gpe6F +0/10s`, `STS disabled` (“NOT REPRODUCED”). It is the negative
+side of the time-to-storm gap; full tables are not included. See the README in
+that directory.
+
 ## macOS (read-only)
 
 **Conditions:** 2026-11-28, macOS 26.x on the research unit, C baseline;

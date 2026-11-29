@@ -36,6 +36,7 @@ VOID and NOT EXECUTED labels are preserved. See `evidence/EVIDENCE-LEVELS.md` an
 | `evidence/phase8/LAYER2A-RESULT.md` | (generated) | rewrite | L3/L4 | Layer 2a (OEM `_L6F`) no-storm result |
 | `evidence/phase8/layer2a-gpe-sample.csv` | (generated) | rewrite | L3 raw | 386-point ACPI counter sample (Layer 2a, 20:45:36–20:56:25) |
 | `evidence/phase8/acpi-devices-*.csv` | (generated) | rewrite | L3 raw | Filtered ACPI device tables (`_STA`/`_UID`/name) |
+| `evidence/linux-0452/` | `snapshot/SD-gpe-diag/gpe-diag-20261128-045218.tar.gz` | rewrite | L1 | 04:52 negative capture (storm not reproduced); redacted text extracts |
 | `evidence/macos/` | `snapshot/SD-gpe-diag/phase3/sources/` | rewrite | L1 | macOS runtime/pmset/SD logs, redacted |
 | `evidence/gpio/` | `snapshot/SD-gpe-diag/e3b3-…/capture/` | rewrite | L1 raw | pinctrl/GPIO captures, redacted |
 | `data/linux/` | derived from THUNDER `04_acpi_int`/timelines | rewrite | L1 raw | GPE snapshot, samples, storm/long timelines |

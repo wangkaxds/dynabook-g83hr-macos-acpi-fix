@@ -1,0 +1,1063 @@
+Nov 28 04:47:08 sysrescue kernel: Linux version 6.18.60-1-lts (linux-lts@archlinux) (gcc (GCC) 16.2.1 20260810, GNU ld (GNU Binutils) 2.47) #1 SMP PREEMPT_DYNAMIC Fri, 30 Oct 2026 12:43:14 +0000
+Nov 28 04:47:08 sysrescue kernel: Command line: BOOT_IMAGE=/sysresccd/boot/x86_64/vmlinuz archisobasedir=sysresccd archisolabel=RESCUE1303 iomem=relaxed
+Nov 28 04:47:08 sysrescue kernel: x86/split lock detection: #AC: crashing the kernel on kernel split_locks and warning on user-space split_locks
+Nov 28 04:47:08 sysrescue kernel: BIOS-provided physical RAM map:
+Nov 28 04:47:08 sysrescue kernel: BIOS-e820: [mem 0x0000000000000000-0x000000000009efff] usable
+Nov 28 04:47:08 sysrescue kernel: BIOS-e820: [mem 0x000000000009f000-0x00000000000fffff] reserved
+Nov 28 04:47:08 sysrescue kernel: BIOS-e820: [mem 0x0000000000100000-0x000000003be54fff] usable
+Nov 28 04:47:08 sysrescue kernel: BIOS-e820: [mem 0x000000003be55000-0x000000003be55fff] reserved
+Nov 28 04:47:08 sysrescue kernel: BIOS-e820: [mem 0x000000003be56000-0x00000000409defff] usable
+Nov 28 04:47:08 sysrescue kernel: BIOS-e820: [mem 0x00000000409df000-0x00000000409dffff] reserved
+Nov 28 04:47:08 sysrescue kernel: BIOS-e820: [mem 0x00000000409e0000-0x00000000515d2fff] usable
+Nov 28 04:47:08 sysrescue kernel: BIOS-e820: [mem 0x00000000515d3000-0x00000000599dafff] reserved
+Nov 28 04:47:08 sysrescue kernel: BIOS-e820: [mem 0x00000000599db000-0x0000000059aaefff] ACPI data
+Nov 28 04:47:08 sysrescue kernel: BIOS-e820: [mem 0x0000000059aaf000-0x0000000059b6afff] ACPI NVS
+Nov 28 04:47:08 sysrescue kernel: BIOS-e820: [mem 0x0000000059b6b000-0x000000005a7fefff] reserved
+Nov 28 04:47:08 sysrescue kernel: BIOS-e820: [mem 0x000000005a7ff000-0x000000005a7fffff] usable
+Nov 28 04:47:08 sysrescue kernel: BIOS-e820: [mem 0x000000005a800000-0x0000000060ffffff] reserved
+Nov 28 04:47:08 sysrescue kernel: BIOS-e820: [mem 0x0000000061200000-0x00000000613fffff] reserved
+Nov 28 04:47:08 sysrescue kernel: BIOS-e820: [mem 0x0000000062000000-0x00000000687fffff] reserved
+Nov 28 04:47:08 sysrescue kernel: BIOS-e820: [mem 0x00000000c0000000-0x00000000cfffffff] reserved
+Nov 28 04:47:08 sysrescue kernel: BIOS-e820: [mem 0x00000000fe000000-0x00000000fe010fff] reserved
+Nov 28 04:47:08 sysrescue kernel: BIOS-e820: [mem 0x00000000fec00000-0x00000000fec00fff] reserved
+Nov 28 04:47:08 sysrescue kernel: BIOS-e820: [mem 0x00000000fed00000-0x00000000fed00fff] reserved
+Nov 28 04:47:08 sysrescue kernel: BIOS-e820: [mem 0x00000000fed20000-0x00000000fed7ffff] reserved
+Nov 28 04:47:08 sysrescue kernel: BIOS-e820: [mem 0x00000000fee00000-0x00000000fee00fff] reserved
+Nov 28 04:47:08 sysrescue kernel: BIOS-e820: [mem 0x00000000ff000000-0x00000000ffffffff] reserved
+Nov 28 04:47:08 sysrescue kernel: BIOS-e820: [mem 0x0000000100000000-0x00000003977fffff] usable
+Nov 28 04:47:08 sysrescue kernel: NX (Execute Disable) protection: active
+Nov 28 04:47:08 sysrescue kernel: APIC: Static calls initialized
+Nov 28 04:47:08 sysrescue kernel: efi: EFI v2.7 by American Megatrends
+Nov 28 04:47:08 sysrescue kernel: efi: ACPI=0x59aae000 ACPI 2.0=0x59aae014 TPMFinalLog=0x59af6000 SMBIOS=0x5a3a7000 SMBIOS 3.0=0x5a3a6000 MEMATTR=0x48fb5018 ESRT=0x4c58b398 INITRD=0x4a576e18 RNG=0x59a04018 TPMEventLog=0x599fb018 
+Nov 28 04:47:08 sysrescue kernel: random: crng init done
+Nov 28 04:47:08 sysrescue kernel: efi: Remove mem113: MMIO range=[0xc0000000-0xcfffffff] (256MB) from e820 map
+Nov 28 04:47:08 sysrescue kernel: e820: remove [mem 0xc0000000-0xcfffffff] reserved
+Nov 28 04:47:08 sysrescue kernel: efi: Not removing mem114: MMIO range=[0xfe000000-0xfe010fff] (68KB) from e820 map
+Nov 28 04:47:08 sysrescue kernel: efi: Not removing mem115: MMIO range=[0xfec00000-0xfec00fff] (4KB) from e820 map
+Nov 28 04:47:08 sysrescue kernel: efi: Not removing mem116: MMIO range=[0xfed00000-0xfed00fff] (4KB) from e820 map
+Nov 28 04:47:08 sysrescue kernel: efi: Not removing mem118: MMIO range=[0xfee00000-0xfee00fff] (4KB) from e820 map
+Nov 28 04:47:08 sysrescue kernel: efi: Remove mem119: MMIO range=[0xff000000-0xffffffff] (16MB) from e820 map
+Nov 28 04:47:08 sysrescue kernel: e820: remove [mem 0xff000000-0xffffffff] reserved
+Nov 28 04:47:08 sysrescue kernel: SMBIOS 3.3.0 present.
+Nov 28 04:47:08 sysrescue kernel: DMI: Dynabook Inc. dynabook G83/HR/A010D/0001, BIOS Version 8.60 07/19/2023
+Nov 28 04:47:08 sysrescue kernel: DMI: Memory slots populated: 2/2
+Nov 28 04:47:08 sysrescue kernel: tsc: Detected 2800.000 MHz processor
+Nov 28 04:47:08 sysrescue kernel: tsc: Detected 2803.200 MHz TSC
+Nov 28 04:47:08 sysrescue kernel: e820: update [mem 0x00000000-0x00000fff] usable ==> reserved
+Nov 28 04:47:08 sysrescue kernel: e820: remove [mem 0x000a0000-0x000fffff] usable
+Nov 28 04:47:08 sysrescue kernel: last_pfn = 0x397800 max_arch_pfn = 0x400000000
+Nov 28 04:47:08 sysrescue kernel: MTRR map: 5 entries (3 fixed + 2 variable; max 23), built from 10 variable MTRRs
+Nov 28 04:47:08 sysrescue kernel: x86/PAT: Configuration [0-7]: WB  WC  UC- UC  WB  WP  UC- WT  
+Nov 28 04:47:08 sysrescue kernel: last_pfn = 0x5a800 max_arch_pfn = 0x400000000
+Nov 28 04:47:08 sysrescue kernel: esrt: Reserving ESRT space from 0x000000004c58b398 to 0x000000004c58b448.
+Nov 28 04:47:08 sysrescue kernel: e820: update [mem 0x4c58b000-0x4c58bfff] usable ==> reserved
+Nov 28 04:47:08 sysrescue kernel: Using GB pages for direct mapping
+Nov 28 04:47:08 sysrescue kernel: Secure boot disabled
+Nov 28 04:47:08 sysrescue kernel: RAMDISK: [mem 0x2de67000-0x39e54fff]
+Nov 28 04:47:08 sysrescue kernel: ACPI: Early table checksum verification disabled
+Nov 28 04:47:08 sysrescue kernel: ACPI: RSDP 0x0000000059AAE014 000024 (v02 TOSHIB)
+Nov 28 04:47:08 sysrescue kernel: ACPI: XSDT 0x0000000059AAD728 000104 (v01 TOSHIB A010D    01072009 AMI  01000013)
+Nov 28 04:47:08 sysrescue kernel: ACPI: FACP 0x0000000059AA9000 000114 (v06 TOSHIB A010D    01072009 AMI  01000013)
+Nov 28 04:47:08 sysrescue kernel: ACPI: DSDT 0x0000000059A36000 072029 (v02 TOSHIB A010D    20230620 INTL 20191018)
+Nov 28 04:47:08 sysrescue kernel: ACPI: FACS 0x0000000059B67000 000040
+Nov 28 04:47:08 sysrescue kernel: ACPI: SSDT 0x0000000059AAA000 00255D (v02 CpuRef CpuSsdt  00003000 INTL 20191018)
+Nov 28 04:47:08 sysrescue kernel: ACPI: FIDT 0x0000000059A35000 00009C (v01 TOSHIB A010D    20230620 AMI  00010013)
+Nov 28 04:47:08 sysrescue kernel: ACPI: SSDT 0x0000000059A32000 002E3C (v02 SaSsdt SaSsdt   00003000 INTL 20191018)
+Nov 28 04:47:08 sysrescue kernel: ACPI: SSDT 0x0000000059A2E000 003378 (v02 INTEL  IgfxSsdt 00003000 INTL 20191018)
+Nov 28 04:47:08 sysrescue kernel: ACPI: SSDT 0x0000000059A22000 00B3B2 (v02 INTEL  TcssSsdt 00001000 INTL 20191018)
+Nov 28 04:47:08 sysrescue kernel: ACPI: HPET 0x0000000059A21000 000038 (v01 TOSHIB A010D    01072009 AMI  01000013)
+Nov 28 04:47:08 sysrescue kernel: ACPI: APIC 0x0000000059A20000 00012C (v04 TOSHIB A010D    01072009 AMI  01000013)
+Nov 28 04:47:08 sysrescue kernel: ACPI: SSDT 0x0000000059A1C000 003B34 (v02 TOSHIB TglU_Rvp 00001000 INTL 20191018)
+Nov 28 04:47:08 sysrescue kernel: ACPI: SSDT 0x0000000059A1A000 001156 (v02 TOSHIB Ther_Rvp 00001000 INTL 20191018)
+Nov 28 04:47:08 sysrescue kernel: ACPI: NHLT 0x0000000059A18000 00189E (v00 TOSHIB A010D    01072009 AMI  01000013)
+Nov 28 04:47:08 sysrescue kernel: ACPI: UEFI 0x0000000059ADC000 000048 (v01 TOSHIB A010D    01072009 AMI  01000013)
+Nov 28 04:47:08 sysrescue kernel: ACPI: MSDM 0x0000000059A17000 000055 (v03 TOSHIB A010D    20230620      00010013)
+Nov 28 04:47:08 sysrescue kernel: ACPI: LPIT 0x0000000059A16000 0000CC (v01 TOSHIB A010D    01072009 AMI  01000013)
+Nov 28 04:47:08 sysrescue kernel: ACPI: SSDT 0x0000000059A12000 002720 (v02 TOSHIB PtidDevc 00001000 INTL 20191018)
+Nov 28 04:47:08 sysrescue kernel: ACPI: SSDT 0x0000000059A11000 00012A (v02 TOSHIB TbtTypeC 00000000 INTL 20191018)
+Nov 28 04:47:08 sysrescue kernel: ACPI: DBGP 0x0000000059A10000 000034 (v01 TOSHIB A010D    01072009 AMI  01000013)
+Nov 28 04:47:08 sysrescue kernel: ACPI: DBG2 0x0000000059A0F000 000054 (v00 TOSHIB A010D    01072009 AMI  01000013)
+Nov 28 04:47:08 sysrescue kernel: ACPI: SSDT 0x0000000059A0E000 000C93 (v02 TOSHIB SYSTEM-1 00001000 INTL 20191018)
+Nov 28 04:47:08 sysrescue kernel: ACPI: SSDT 0x0000000059A0C000 0014A9 (v02 TOSHIB UsbCTabl 00001000 INTL 20191018)
+Nov 28 04:47:08 sysrescue kernel: ACPI: DMAR 0x0000000059A0B000 0000B8 (v02 INTEL  EDK2     00000002      01000013)
+Nov 28 04:47:08 sysrescue kernel: ACPI: FPDT 0x0000000059A0A000 000044 (v01 TOSHIB A M I    01072009 AMI  01000013)
+Nov 28 04:47:08 sysrescue kernel: ACPI: MCFG 0x0000000059A09000 00003C (v01                 00000001      00000000)
+Nov 28 04:47:08 sysrescue kernel: ACPI: SSDT 0x0000000059A08000 000144 (v02 Intel  ADebTabl 00001000 INTL 20191018)
+Nov 28 04:47:08 sysrescue kernel: ACPI: TPM2 0x0000000059A06000 00004C (v04 TOSHIB A010D    00000001 AMI  00000000)
+Nov 28 04:47:08 sysrescue kernel: ACPI: BGRT 0x0000000059A07000 000038 (v01 TOSHIB A010D    20230620 AMI  00010013)
+Nov 28 04:47:08 sysrescue kernel: ACPI: PTDT 0x0000000059A05000 000D44 (v00 TOSHIB A010D    00000005 MSFT 0100000D)
+Nov 28 04:47:08 sysrescue kernel: ACPI: WSMT 0x0000000059A15000 000028 (v01 TOSHIB A010D    20230620 AMI  00010013)
+Nov 28 04:47:08 sysrescue kernel: ACPI: Reserving FACP table memory at [mem 0x59aa9000-0x59aa9113]
+Nov 28 04:47:08 sysrescue kernel: ACPI: Reserving DSDT table memory at [mem 0x59a36000-0x59aa8028]
+Nov 28 04:47:08 sysrescue kernel: ACPI: Reserving FACS table memory at [mem 0x59b67000-0x59b6703f]
+Nov 28 04:47:08 sysrescue kernel: ACPI: Reserving SSDT table memory at [mem 0x59aaa000-0x59aac55c]
+Nov 28 04:47:08 sysrescue kernel: ACPI: Reserving FIDT table memory at [mem 0x59a35000-0x59a3509b]
+Nov 28 04:47:08 sysrescue kernel: ACPI: Reserving SSDT table memory at [mem 0x59a32000-0x59a34e3b]
+Nov 28 04:47:08 sysrescue kernel: ACPI: Reserving SSDT table memory at [mem 0x59a2e000-0x59a31377]
+Nov 28 04:47:08 sysrescue kernel: ACPI: Reserving SSDT table memory at [mem 0x59a22000-0x59a2d3b1]
+Nov 28 04:47:08 sysrescue kernel: ACPI: Reserving HPET table memory at [mem 0x59a21000-0x59a21037]
+Nov 28 04:47:08 sysrescue kernel: ACPI: Reserving APIC table memory at [mem 0x59a20000-0x59a2012b]
+Nov 28 04:47:08 sysrescue kernel: ACPI: Reserving SSDT table memory at [mem 0x59a1c000-0x59a1fb33]
+Nov 28 04:47:08 sysrescue kernel: ACPI: Reserving SSDT table memory at [mem 0x59a1a000-0x59a1b155]
+Nov 28 04:47:08 sysrescue kernel: ACPI: Reserving NHLT table memory at [mem 0x59a18000-0x59a1989d]
+Nov 28 04:47:08 sysrescue kernel: ACPI: Reserving UEFI table memory at [mem 0x59adc000-0x59adc047]
+Nov 28 04:47:08 sysrescue kernel: ACPI: Reserving MSDM table memory at [mem 0x59a17000-0x59a17054]
+Nov 28 04:47:08 sysrescue kernel: ACPI: Reserving LPIT table memory at [mem 0x59a16000-0x59a160cb]
+Nov 28 04:47:08 sysrescue kernel: ACPI: Reserving SSDT table memory at [mem 0x59a12000-0x59a1471f]
+Nov 28 04:47:08 sysrescue kernel: ACPI: Reserving SSDT table memory at [mem 0x59a11000-0x59a11129]
+Nov 28 04:47:08 sysrescue kernel: ACPI: Reserving DBGP table memory at [mem 0x59a10000-0x59a10033]
+Nov 28 04:47:08 sysrescue kernel: ACPI: Reserving DBG2 table memory at [mem 0x59a0f000-0x59a0f053]
+Nov 28 04:47:08 sysrescue kernel: ACPI: Reserving SSDT table memory at [mem 0x59a0e000-0x59a0ec92]
+Nov 28 04:47:08 sysrescue kernel: ACPI: Reserving SSDT table memory at [mem 0x59a0c000-0x59a0d4a8]
+Nov 28 04:47:08 sysrescue kernel: ACPI: Reserving DMAR table memory at [mem 0x59a0b000-0x59a0b0b7]
+Nov 28 04:47:08 sysrescue kernel: ACPI: Reserving FPDT table memory at [mem 0x59a0a000-0x59a0a043]
+Nov 28 04:47:08 sysrescue kernel: ACPI: Reserving MCFG table memory at [mem 0x59a09000-0x59a0903b]
+Nov 28 04:47:08 sysrescue kernel: ACPI: Reserving SSDT table memory at [mem 0x59a08000-0x59a08143]
+Nov 28 04:47:08 sysrescue kernel: ACPI: Reserving TPM2 table memory at [mem 0x59a06000-0x59a0604b]
+Nov 28 04:47:08 sysrescue kernel: ACPI: Reserving BGRT table memory at [mem 0x59a07000-0x59a07037]
+Nov 28 04:47:08 sysrescue kernel: ACPI: Reserving PTDT table memory at [mem 0x59a05000-0x59a05d43]
+Nov 28 04:47:08 sysrescue kernel: ACPI: Reserving WSMT table memory at [mem 0x59a15000-0x59a15027]
+Nov 28 04:47:08 sysrescue kernel: No NUMA configuration found
+Nov 28 04:47:08 sysrescue kernel: Faking a node at [mem 0x0000000000000000-0x00000003977fffff]
+Nov 28 04:47:08 sysrescue kernel: NODE_DATA(0) allocated [mem 0x3977d5280-0x3977fffff]
+Nov 28 04:47:08 sysrescue kernel: Zone ranges:
+Nov 28 04:47:08 sysrescue kernel:   DMA      [mem 0x0000000000001000-0x0000000000ffffff]
+Nov 28 04:47:08 sysrescue kernel:   DMA32    [mem 0x0000000001000000-0x00000000ffffffff]
+Nov 28 04:47:08 sysrescue kernel:   Normal   [mem 0x0000000100000000-0x00000003977fffff]
+Nov 28 04:47:08 sysrescue kernel:   Device   empty
+Nov 28 04:47:08 sysrescue kernel: Movable zone start for each node
+Nov 28 04:47:08 sysrescue kernel: Early memory node ranges
+Nov 28 04:47:08 sysrescue kernel:   node   0: [mem 0x0000000000001000-0x000000000009efff]
+Nov 28 04:47:08 sysrescue kernel:   node   0: [mem 0x0000000000100000-0x000000003be54fff]
+Nov 28 04:47:08 sysrescue kernel:   node   0: [mem 0x000000003be56000-0x00000000409defff]
+Nov 28 04:47:08 sysrescue kernel:   node   0: [mem 0x00000000409e0000-0x00000000515d2fff]
+Nov 28 04:47:08 sysrescue kernel:   node   0: [mem 0x000000005a7ff000-0x000000005a7fffff]
+Nov 28 04:47:08 sysrescue kernel:   node   0: [mem 0x0000000100000000-0x00000003977fffff]
+Nov 28 04:47:08 sysrescue kernel: Initmem setup node 0 [mem 0x0000000000001000-0x00000003977fffff]
+Nov 28 04:47:08 sysrescue kernel: On node 0, zone DMA: 1 pages in unavailable ranges
+Nov 28 04:47:08 sysrescue kernel: On node 0, zone DMA: 97 pages in unavailable ranges
+Nov 28 04:47:08 sysrescue kernel: On node 0, zone DMA32: 1 pages in unavailable ranges
+Nov 28 04:47:08 sysrescue kernel: On node 0, zone DMA32: 1 pages in unavailable ranges
+Nov 28 04:47:08 sysrescue kernel: On node 0, zone DMA32: 37420 pages in unavailable ranges
+Nov 28 04:47:08 sysrescue kernel: On node 0, zone Normal: 22528 pages in unavailable ranges
+Nov 28 04:47:08 sysrescue kernel: On node 0, zone Normal: 2048 pages in unavailable ranges
+Nov 28 04:47:08 sysrescue kernel: Reserving Intel graphics memory at [mem 0x64800000-0x687fffff]
+Nov 28 04:47:08 sysrescue kernel: ACPI: PM-Timer IO Port: 0x1808
+Nov 28 04:47:08 sysrescue kernel: ACPI: LAPIC_NMI (acpi_id[0x01] high edge lint[0x1])
+Nov 28 04:47:08 sysrescue kernel: ACPI: LAPIC_NMI (acpi_id[0x02] high edge lint[0x1])
+Nov 28 04:47:08 sysrescue kernel: ACPI: LAPIC_NMI (acpi_id[0x03] high edge lint[0x1])
+Nov 28 04:47:08 sysrescue kernel: ACPI: LAPIC_NMI (acpi_id[0x04] high edge lint[0x1])
+Nov 28 04:47:08 sysrescue kernel: ACPI: LAPIC_NMI (acpi_id[0x05] high edge lint[0x1])
+Nov 28 04:47:08 sysrescue kernel: ACPI: LAPIC_NMI (acpi_id[0x06] high edge lint[0x1])
+Nov 28 04:47:08 sysrescue kernel: ACPI: LAPIC_NMI (acpi_id[0x07] high edge lint[0x1])
+Nov 28 04:47:08 sysrescue kernel: ACPI: LAPIC_NMI (acpi_id[0x08] high edge lint[0x1])
+Nov 28 04:47:08 sysrescue kernel: ACPI: LAPIC_NMI (acpi_id[0x09] high edge lint[0x1])
+Nov 28 04:47:08 sysrescue kernel: ACPI: LAPIC_NMI (acpi_id[0x0a] high edge lint[0x1])
+Nov 28 04:47:08 sysrescue kernel: ACPI: LAPIC_NMI (acpi_id[0x0b] high edge lint[0x1])
+Nov 28 04:47:08 sysrescue kernel: ACPI: LAPIC_NMI (acpi_id[0x0c] high edge lint[0x1])
+Nov 28 04:47:08 sysrescue kernel: ACPI: LAPIC_NMI (acpi_id[0x0d] high edge lint[0x1])
+Nov 28 04:47:08 sysrescue kernel: ACPI: LAPIC_NMI (acpi_id[0x0e] high edge lint[0x1])
+Nov 28 04:47:08 sysrescue kernel: ACPI: LAPIC_NMI (acpi_id[0x0f] high edge lint[0x1])
+Nov 28 04:47:08 sysrescue kernel: ACPI: LAPIC_NMI (acpi_id[0x10] high edge lint[0x1])
+Nov 28 04:47:08 sysrescue kernel: IOAPIC[0]: apic_id 2, version 32, address 0xfec00000, GSI 0-119
+Nov 28 04:47:08 sysrescue kernel: ACPI: INT_SRC_OVR (bus 0 bus_irq 0 global_irq 2 dfl dfl)
+Nov 28 04:47:08 sysrescue kernel: ACPI: INT_SRC_OVR (bus 0 bus_irq 9 global_irq 9 high level)
+Nov 28 04:47:08 sysrescue kernel: ACPI: Using ACPI (MADT) for SMP configuration information
+Nov 28 04:47:08 sysrescue kernel: ACPI: HPET id: 0x8086a201 base: 0xfed00000
+Nov 28 04:47:08 sysrescue kernel: e820: update [mem 0x49a27000-0x49c43fff] usable ==> reserved
+Nov 28 04:47:08 sysrescue kernel: TSC deadline timer available
+Nov 28 04:47:08 sysrescue kernel: CPU topo: Max. logical packages:   1
+Nov 28 04:47:08 sysrescue kernel: CPU topo: Max. logical dies:       1
+Nov 28 04:47:08 sysrescue kernel: CPU topo: Max. dies per package:   1
+Nov 28 04:47:08 sysrescue kernel: CPU topo: Max. threads per core:   2
+Nov 28 04:47:08 sysrescue kernel: CPU topo: Num. cores per package:     4
+Nov 28 04:47:08 sysrescue kernel: CPU topo: Num. threads per package:   8
+Nov 28 04:47:08 sysrescue kernel: CPU topo: Allowing 8 present CPUs plus 0 hotplug CPUs
+Nov 28 04:47:08 sysrescue kernel: PM: hibernation: Registered nosave memory: [mem 0x00000000-0x00000fff]
+Nov 28 04:47:08 sysrescue kernel: PM: hibernation: Registered nosave memory: [mem 0x0009f000-0x000fffff]
+Nov 28 04:47:08 sysrescue kernel: PM: hibernation: Registered nosave memory: [mem 0x3be55000-0x3be55fff]
+Nov 28 04:47:08 sysrescue kernel: PM: hibernation: Registered nosave memory: [mem 0x409df000-0x409dffff]
+Nov 28 04:47:08 sysrescue kernel: PM: hibernation: Registered nosave memory: [mem 0x49a27000-0x49c43fff]
+Nov 28 04:47:08 sysrescue kernel: PM: hibernation: Registered nosave memory: [mem 0x4c58b000-0x4c58bfff]
+Nov 28 04:47:08 sysrescue kernel: PM: hibernation: Registered nosave memory: [mem 0x515d3000-0x5a7fefff]
+Nov 28 04:47:08 sysrescue kernel: PM: hibernation: Registered nosave memory: [mem 0x5a800000-0xffffffff]
+Nov 28 04:47:08 sysrescue kernel: [mem 0x68800000-0xfdffffff] available for PCI devices
+Nov 28 04:47:08 sysrescue kernel: Booting paravirtualized kernel on bare hardware
+Nov 28 04:47:08 sysrescue kernel: clocksource: refined-jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 6370452778343963 ns
+Nov 28 04:47:08 sysrescue kernel: setup_percpu: NR_CPUS:8192 nr_cpumask_bits:8 nr_cpu_ids:8 nr_node_ids:1
+Nov 28 04:47:08 sysrescue kernel: percpu: Embedded 63 pages/cpu s221184 r8192 d28672 u262144
+Nov 28 04:47:08 sysrescue kernel: pcpu-alloc: s221184 r8192 d28672 u262144 alloc=1*2097152
+Nov 28 04:47:08 sysrescue kernel: pcpu-alloc: [0] 0 1 2 3 4 5 6 7 
+Nov 28 04:47:08 sysrescue kernel: Kernel command line: BOOT_IMAGE=/sysresccd/boot/x86_64/vmlinuz archisobasedir=sysresccd archisolabel=RESCUE1303 iomem=relaxed
+Nov 28 04:47:08 sysrescue kernel: Unknown kernel command line parameters "archisobasedir=sysresccd archisolabel=RESCUE1303", will be passed to user space.
+Nov 28 04:47:08 sysrescue kernel: printk: log buffer data + meta data: 131072 + 458752 = 589824 bytes
+Nov 28 04:47:08 sysrescue kernel: Dentry cache hash table entries: 2097152 (order: 12, 16777216 bytes, linear)
+Nov 28 04:47:08 sysrescue kernel: Inode-cache hash table entries: 1048576 (order: 11, 8388608 bytes, linear)
+Nov 28 04:47:08 sysrescue kernel: software IO TLB: area num 8.
+Nov 28 04:47:08 sysrescue kernel: Fallback order for Node 0: 0 
+Nov 28 04:47:08 sysrescue kernel: Built 1 zonelists, mobility grouping on.  Total pages: 3050864
+Nov 28 04:47:08 sysrescue kernel: Policy zone: Normal
+Nov 28 04:47:08 sysrescue kernel: mem auto-init: stack:all(zero), heap alloc:on, heap free:off
+Nov 28 04:47:08 sysrescue kernel: SLUB: HWalign=64, Order=0-3, MinObjects=0, CPUs=8, Nodes=1
+Nov 28 04:47:08 sysrescue kernel: ftrace: allocating 57393 entries in 226 pages
+Nov 28 04:47:08 sysrescue kernel: ftrace: allocated 226 pages with 4 groups
+Nov 28 04:47:08 sysrescue kernel: Dynamic Preempt: voluntary
+Nov 28 04:47:08 sysrescue kernel: rcu: Preemptible hierarchical RCU implementation.
+Nov 28 04:47:08 sysrescue kernel: rcu:         RCU restricting CPUs from NR_CPUS=8192 to nr_cpu_ids=8.
+Nov 28 04:47:08 sysrescue kernel: rcu:         RCU priority boosting: priority 1 delay 500 ms.
+Nov 28 04:47:08 sysrescue kernel:         Trampoline variant of Tasks RCU enabled.
+Nov 28 04:47:08 sysrescue kernel:         Rude variant of Tasks RCU enabled.
+Nov 28 04:47:08 sysrescue kernel:         Tracing variant of Tasks RCU enabled.
+Nov 28 04:47:08 sysrescue kernel: rcu: RCU calculated value of scheduler-enlistment delay is 30 jiffies.
+Nov 28 04:47:08 sysrescue kernel: rcu: Adjusting geometry for rcu_fanout_leaf=16, nr_cpu_ids=8
+Nov 28 04:47:08 sysrescue kernel: RCU Tasks: Setting shift to 3 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=8.
+Nov 28 04:47:08 sysrescue kernel: RCU Tasks Rude: Setting shift to 3 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=8.
+Nov 28 04:47:08 sysrescue kernel: RCU Tasks Trace: Setting shift to 3 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=8.
+Nov 28 04:47:08 sysrescue kernel: NR_IRQS: 524544, nr_irqs: 2048, preallocated irqs: 16
+Nov 28 04:47:08 sysrescue kernel: rcu: srcu_init: Setting srcu_struct sizes based on contention.
+Nov 28 04:47:08 sysrescue kernel: clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 6370867519511994 ns
+Nov 28 04:47:08 sysrescue kernel: kfence: initialized - using 2097152 bytes for 255 objects at 0x(____ptrval____)-0x(____ptrval____)
+Nov 28 04:47:08 sysrescue kernel: Console: colour dummy device 80x25
+Nov 28 04:47:08 sysrescue kernel: printk: legacy console [tty0] enabled
+Nov 28 04:47:08 sysrescue kernel: ACPI: Core revision 20250807
+Nov 28 04:47:08 sysrescue kernel: hpet: HPET dysfunctional in PC10. Force disabled.
+Nov 28 04:47:08 sysrescue kernel: APIC: Switch to symmetric I/O mode setup
+Nov 28 04:47:08 sysrescue kernel: DMAR: Host address width 39
+Nov 28 04:47:08 sysrescue kernel: DMAR: DRHD base: 0x000000fed90000 flags: 0x0
+Nov 28 04:47:08 sysrescue kernel: DMAR: dmar0: reg_base_addr fed90000 ver 4:0 cap 1c0000c40660462 ecap 29a00f0505e
+Nov 28 04:47:08 sysrescue kernel: DMAR: DRHD base: 0x000000fed84000 flags: 0x0
+Nov 28 04:47:08 sysrescue kernel: DMAR: dmar1: reg_base_addr fed84000 ver 1:0 cap d2008c40660462 ecap f050da
+Nov 28 04:47:08 sysrescue kernel: DMAR: DRHD base: 0x000000fed85000 flags: 0x0
+Nov 28 04:47:08 sysrescue kernel: DMAR: dmar2: reg_base_addr fed85000 ver 1:0 cap d2008c40660462 ecap f050da
+Nov 28 04:47:08 sysrescue kernel: DMAR: DRHD base: 0x000000fed91000 flags: 0x1
+Nov 28 04:47:08 sysrescue kernel: DMAR: dmar3: reg_base_addr fed91000 ver 1:0 cap d2008c40660462 ecap f050da
+Nov 28 04:47:08 sysrescue kernel: DMAR: RMRR base: 0x00000064000000 end: 0x000000687fffff
+Nov 28 04:47:08 sysrescue kernel: DMAR-IR: IOAPIC id 2 under DRHD base  0xfed91000 IOMMU 3
+Nov 28 04:47:08 sysrescue kernel: DMAR-IR: HPET id 0 under DRHD base 0xfed91000
+Nov 28 04:47:08 sysrescue kernel: DMAR-IR: Queued invalidation will be enabled to support x2apic and Intr-remapping.
+Nov 28 04:47:08 sysrescue kernel: DMAR-IR: Enabled IRQ remapping in x2apic mode
+Nov 28 04:47:08 sysrescue kernel: x2apic enabled
+Nov 28 04:47:08 sysrescue kernel: APIC: Switched APIC routing to: cluster x2apic
+Nov 28 04:47:08 sysrescue kernel: clocksource: tsc-early: mask: 0xffffffffffffffff max_cycles: 0x28680fa287f, max_idle_ns: 440795281151 ns
+Nov 28 04:47:08 sysrescue kernel: Calibrating delay loop (skipped), value calculated using timer frequency.. 5608.00 BogoMIPS (lpj=9344000)
+Nov 28 04:47:08 sysrescue kernel: CPU0: Thermal monitoring enabled (TM1)
+Nov 28 04:47:08 sysrescue kernel: x86/cpu: User Mode Instruction Prevention (UMIP) activated
+Nov 28 04:47:08 sysrescue kernel: CET detected: Indirect Branch Tracking enabled
+Nov 28 04:47:08 sysrescue kernel: Last level iTLB entries: 4KB 0, 2MB 0, 4MB 0
+Nov 28 04:47:08 sysrescue kernel: Last level dTLB entries: 4KB 0, 2MB 0, 4MB 0, 1GB 0
+Nov 28 04:47:08 sysrescue kernel: process: using mwait in idle threads
+Nov 28 04:47:08 sysrescue kernel: mitigations: Enabled attack vectors: user_kernel, user_user, guest_host, guest_guest, SMT mitigations: auto
+Nov 28 04:47:08 sysrescue kernel: Speculative Store Bypass: Mitigation: Speculative Store Bypass disabled via prctl
+Nov 28 04:47:08 sysrescue kernel: Spectre V2 : Mitigation: Enhanced / Automatic IBRS
+Nov 28 04:47:08 sysrescue kernel: ITS: Mitigation: Aligned branch/return thunks
+Nov 28 04:47:08 sysrescue kernel: Spectre V1 : Mitigation: usercopy/swapgs barriers and __user pointer sanitization
+Nov 28 04:47:08 sysrescue kernel: Spectre V2 : Spectre v2 / PBRSB-eIBRS: Retire a single CALL on VMEXIT
+Nov 28 04:47:08 sysrescue kernel: Spectre V2 : Enabling IBPB for BPF
+Nov 28 04:47:08 sysrescue kernel: Spectre V2 : mitigation: Enabling conditional Indirect Branch Prediction Barrier
+Nov 28 04:47:08 sysrescue kernel: GDS: Mitigation: Microcode
+Nov 28 04:47:08 sysrescue kernel: active return thunk: its_return_thunk
+Nov 28 04:47:08 sysrescue kernel: Spectre V2 : Spectre BHI mitigation: SW BHB clearing on syscall and VM exit
+Nov 28 04:47:08 sysrescue kernel: x86/fpu: Supporting XSAVE feature 0x001: 'x87 floating point registers'
+Nov 28 04:47:08 sysrescue kernel: x86/fpu: Supporting XSAVE feature 0x002: 'SSE registers'
+Nov 28 04:47:08 sysrescue kernel: x86/fpu: Supporting XSAVE feature 0x004: 'AVX registers'
+Nov 28 04:47:08 sysrescue kernel: x86/fpu: Supporting XSAVE feature 0x020: 'AVX-512 opmask'
+Nov 28 04:47:08 sysrescue kernel: x86/fpu: Supporting XSAVE feature 0x040: 'AVX-512 Hi256'
+Nov 28 04:47:08 sysrescue kernel: x86/fpu: Supporting XSAVE feature 0x080: 'AVX-512 ZMM_Hi256'
+Nov 28 04:47:08 sysrescue kernel: x86/fpu: Supporting XSAVE feature 0x200: 'Protection Keys User registers'
+Nov 28 04:47:08 sysrescue kernel: x86/fpu: Supporting XSAVE feature 0x800: 'Control-flow User registers'
+Nov 28 04:47:08 sysrescue kernel: x86/fpu: Supporting XSAVE feature 0x1000: 'Control-flow Kernel registers (KVM only)'
+Nov 28 04:47:08 sysrescue kernel: x86/fpu: xstate_offset[2]:  576, xstate_sizes[2]:  256
+Nov 28 04:47:08 sysrescue kernel: x86/fpu: xstate_offset[5]:  832, xstate_sizes[5]:   64
+Nov 28 04:47:08 sysrescue kernel: x86/fpu: xstate_offset[6]:  896, xstate_sizes[6]:  512
+Nov 28 04:47:08 sysrescue kernel: x86/fpu: xstate_offset[7]: 1408, xstate_sizes[7]: 1024
+Nov 28 04:47:08 sysrescue kernel: x86/fpu: xstate_offset[9]: 2432, xstate_sizes[9]:    8
+Nov 28 04:47:08 sysrescue kernel: x86/fpu: xstate_offset[11]: 2440, xstate_sizes[11]:   16
+Nov 28 04:47:08 sysrescue kernel: x86/fpu: xstate_offset[12]: 2456, xstate_sizes[12]:   24
+Nov 28 04:47:08 sysrescue kernel: x86/fpu: Enabled xstate features 0x1ae7, context size is 2480 bytes, using 'compacted' format.
+Nov 28 04:47:08 sysrescue kernel: Freeing SMP alternatives memory: 56K
+Nov 28 04:47:08 sysrescue kernel: pid_max: default: 32768 minimum: 301
+Nov 28 04:47:08 sysrescue kernel: LSM: initializing lsm=capability,landlock,lockdown,yama,bpf
+Nov 28 04:47:08 sysrescue kernel: landlock: Up and running.
+Nov 28 04:47:08 sysrescue kernel: Yama: becoming mindful.
+Nov 28 04:47:08 sysrescue kernel: LSM support for eBPF active
+Nov 28 04:47:08 sysrescue kernel: Mount-cache hash table entries: 32768 (order: 6, 262144 bytes, linear)
+Nov 28 04:47:08 sysrescue kernel: Mountpoint-cache hash table entries: 32768 (order: 6, 262144 bytes, linear)
+Nov 28 04:47:08 sysrescue kernel: smpboot: CPU0: 11th Gen Intel(R) Core(TM) i7-1165G7 @ 2.80GHz (family: 0x6, model: 0x8c, stepping: 0x1)
+Nov 28 04:47:08 sysrescue kernel: Performance Events: PEBS fmt4+-baseline, Icelake events, AnyThread deprecated, 32-deep LBR, full-width counters, Intel PMU driver.
+Nov 28 04:47:08 sysrescue kernel: ... version:                   5
+Nov 28 04:47:08 sysrescue kernel: ... bit width:                 48
+Nov 28 04:47:08 sysrescue kernel: ... generic counters:          8
+Nov 28 04:47:08 sysrescue kernel: ... generic bitmap:            00000000000000ff
+Nov 28 04:47:08 sysrescue kernel: ... fixed-purpose counters:    4
+Nov 28 04:47:08 sysrescue kernel: ... fixed-purpose bitmap:      000000000000000f
+Nov 28 04:47:08 sysrescue kernel: ... value mask:                0000ffffffffffff
+Nov 28 04:47:08 sysrescue kernel: ... max period:                00007fffffffffff
+Nov 28 04:47:08 sysrescue kernel: ... global_ctrl mask:          0001000f000000ff
+Nov 28 04:47:08 sysrescue kernel: signal: max sigframe size: 3632
+Nov 28 04:47:08 sysrescue kernel: Estimated ratio of average max frequency by base frequency (times 1024): 1499
+Nov 28 04:47:08 sysrescue kernel: rcu: Hierarchical SRCU implementation.
+Nov 28 04:47:08 sysrescue kernel: rcu:         Max phase no-delay instances is 1000.
+Nov 28 04:47:08 sysrescue kernel: Timer migration: 1 hierarchy levels; 8 children per group; 1 crossnode level
+Nov 28 04:47:08 sysrescue kernel: NMI watchdog: Enabled. Permanently consumes one hw-PMU counter.
+Nov 28 04:47:08 sysrescue kernel: smp: Bringing up secondary CPUs ...
+Nov 28 04:47:08 sysrescue kernel: smpboot: x86: Booting SMP configuration:
+Nov 28 04:47:08 sysrescue kernel: .... node  #0, CPUs:      #1 #2 #3 #4 #5 #6 #7
+Nov 28 04:47:08 sysrescue kernel: smp: Brought up 1 node, 8 CPUs
+Nov 28 04:47:08 sysrescue kernel: smpboot: Total of 8 processors activated (44869.00 BogoMIPS)
+Nov 28 04:47:08 sysrescue kernel: Memory: 11502024K/12203456K available (21516K kernel code, 2942K rwdata, 16488K rodata, 4772K init, 5544K bss, 674900K reserved, 0K cma-reserved)
+Nov 28 04:47:08 sysrescue kernel: devtmpfs: initialized
+Nov 28 04:47:08 sysrescue kernel: x86/mm: Memory block size: 128MB
+Nov 28 04:47:08 sysrescue kernel: ACPI: PM: Registering ACPI NVS region [mem 0x59aaf000-0x59b6afff] (770048 bytes)
+Nov 28 04:47:08 sysrescue kernel: posixtimers hash table entries: 4096 (order: 4, 65536 bytes, linear)
+Nov 28 04:47:08 sysrescue kernel: futex hash table entries: 2048 (131072 bytes on 1 NUMA nodes, total 128 KiB, linear).
+Nov 28 04:47:08 sysrescue kernel: pinctrl core: initialized pinctrl subsystem
+Nov 28 04:47:08 sysrescue kernel: PM: RTC time: 04:46:55, date: 2026-11-28
+Nov 28 04:47:08 sysrescue kernel: NET: Registered PF_NETLINK/PF_ROUTE protocol family
+Nov 28 04:47:08 sysrescue kernel: DMA: preallocated 2048 KiB GFP_KERNEL pool for atomic allocations
+Nov 28 04:47:08 sysrescue kernel: DMA: preallocated 2048 KiB GFP_KERNEL|GFP_DMA pool for atomic allocations
+Nov 28 04:47:08 sysrescue kernel: DMA: preallocated 2048 KiB GFP_KERNEL|GFP_DMA32 pool for atomic allocations
+Nov 28 04:47:08 sysrescue kernel: audit: initializing netlink subsys (disabled)
+Nov 28 04:47:08 sysrescue kernel: audit: type=2000 audit(1795841215.009:1): state=initialized audit_enabled=0 res=1
+Nov 28 04:47:08 sysrescue kernel: thermal_sys: Registered thermal governor 'fair_share'
+Nov 28 04:47:08 sysrescue kernel: thermal_sys: Registered thermal governor 'bang_bang'
+Nov 28 04:47:08 sysrescue kernel: thermal_sys: Registered thermal governor 'step_wise'
+Nov 28 04:47:08 sysrescue kernel: thermal_sys: Registered thermal governor 'user_space'
+Nov 28 04:47:08 sysrescue kernel: thermal_sys: Registered thermal governor 'power_allocator'
+Nov 28 04:47:08 sysrescue kernel: cpuidle: using governor ladder
+Nov 28 04:47:08 sysrescue kernel: cpuidle: using governor menu
+Nov 28 04:47:08 sysrescue kernel: efi: Freeing EFI boot services memory: 126052K
+Nov 28 04:47:08 sysrescue kernel: acpiphp: ACPI Hot Plug PCI Controller Driver version: 0.5
+Nov 28 04:47:08 sysrescue kernel: PCI: ECAM [mem 0xc0000000-0xc58fffff] (base 0xc0000000) for domain 0000 [bus 00-58]
+Nov 28 04:47:08 sysrescue kernel: PCI: Using configuration type 1 for base access
+Nov 28 04:47:08 sysrescue kernel: kprobes: kprobe jump-optimization is enabled. All kprobes are optimized if possible.
+Nov 28 04:47:08 sysrescue kernel: HugeTLB: registered 1.00 GiB page size, pre-allocated 0 pages
+Nov 28 04:47:08 sysrescue kernel: HugeTLB: 16380 KiB vmemmap can be freed for a 1.00 GiB page
+Nov 28 04:47:08 sysrescue kernel: HugeTLB: registered 2.00 MiB page size, pre-allocated 0 pages
+Nov 28 04:47:08 sysrescue kernel: HugeTLB: 28 KiB vmemmap can be freed for a 2.00 MiB page
+Nov 28 04:47:08 sysrescue kernel: raid6: skipped pq benchmark and selected avx512x4
+Nov 28 04:47:08 sysrescue kernel: raid6: using avx512x2 recovery algorithm
+Nov 28 04:47:08 sysrescue kernel: ACPI: Added _OSI(Module Device)
+Nov 28 04:47:08 sysrescue kernel: ACPI: Added _OSI(Processor Device)
+Nov 28 04:47:08 sysrescue kernel: ACPI: Added _OSI(Processor Aggregator Device)
+Nov 28 04:47:08 sysrescue kernel: ACPI: 12 ACPI AML tables successfully acquired and loaded
+Nov 28 04:47:08 sysrescue kernel: ACPI: Dynamic OEM Table Load:
+Nov 28 04:47:08 sysrescue kernel: ACPI: SSDT 0xFFFF8AC581A4D000 000394 (v02 PmRef  Cpu0Cst  00003001 INTL 20191018)
+Nov 28 04:47:08 sysrescue kernel: ACPI: Dynamic OEM Table Load:
+Nov 28 04:47:08 sysrescue kernel: ACPI: SSDT 0xFFFF8AC581A44000 000647 (v02 PmRef  Cpu0Ist  00003000 INTL 20191018)
+Nov 28 04:47:08 sysrescue kernel: ACPI: Dynamic OEM Table Load:
+Nov 28 04:47:08 sysrescue kernel: ACPI: SSDT 0xFFFF8AC582998E00 0001CB (v02 PmRef  Cpu0Psd  00003000 INTL 20191018)
+Nov 28 04:47:08 sysrescue kernel: ACPI: Dynamic OEM Table Load:
+Nov 28 04:47:08 sysrescue kernel: ACPI: SSDT 0xFFFF8AC5829E4C00 00028B (v02 PmRef  Cpu0Hwp  00003000 INTL 20191018)
+Nov 28 04:47:08 sysrescue kernel: ACPI: Dynamic OEM Table Load:
+Nov 28 04:47:08 sysrescue kernel: ACPI: SSDT 0xFFFF8AC5829EA000 0008E7 (v02 PmRef  ApIst    00003000 INTL 20191018)
+Nov 28 04:47:08 sysrescue kernel: ACPI: Dynamic OEM Table Load:
+Nov 28 04:47:08 sysrescue kernel: ACPI: SSDT 0xFFFF8AC5829DF800 00048A (v02 PmRef  ApHwp    00003000 INTL 20191018)
+Nov 28 04:47:08 sysrescue kernel: ACPI: Dynamic OEM Table Load:
+Nov 28 04:47:08 sysrescue kernel: ACPI: SSDT 0xFFFF8AC5829DA800 0004D4 (v02 PmRef  ApPsd    00003000 INTL 20191018)
+Nov 28 04:47:08 sysrescue kernel: ACPI: Dynamic OEM Table Load:
+Nov 28 04:47:08 sysrescue kernel: ACPI: SSDT 0xFFFF8AC5829DE800 00048A (v02 PmRef  ApCst    00003000 INTL 20191018)
+Nov 28 04:47:08 sysrescue kernel: ACPI: EC: EC started
+Nov 28 04:47:08 sysrescue kernel: ACPI: EC: interrupt blocked
+Nov 28 04:47:08 sysrescue kernel: ACPI: EC: EC_CMD/EC_SC=0x66, EC_DATA=0x62
+Nov 28 04:47:08 sysrescue kernel: ACPI: \_SB_.PC00.LPCB.EC__: Boot DSDT EC used to handle transactions
+Nov 28 04:47:08 sysrescue kernel: ACPI: Interpreter enabled
+Nov 28 04:47:08 sysrescue kernel: ACPI: PM: (supports S0 S3 S4 S5)
+Nov 28 04:47:08 sysrescue kernel: ACPI: Using IOAPIC for interrupt routing
+Nov 28 04:47:08 sysrescue kernel: PCI: Using host bridge windows from ACPI; if necessary, use "pci=nocrs" and report a bug
+Nov 28 04:47:08 sysrescue kernel: PCI: Ignoring E820 reservations for host bridge windows
+Nov 28 04:47:08 sysrescue kernel: ACPI: Enabled 8 GPEs in block 00 to 7F
+Nov 28 04:47:08 sysrescue kernel: ACPI: \_SB_.PC00.PEG0.PXP_: New power resource
+Nov 28 04:47:08 sysrescue kernel: ACPI: \_SB_.PC00.RP04.PXP_: New power resource
+Nov 28 04:47:08 sysrescue kernel: ACPI: \_SB_.PC00.RP05.PXP_: New power resource
+Nov 28 04:47:08 sysrescue kernel: ACPI: \_SB_.PC00.RP08.PXP_: New power resource
+Nov 28 04:47:08 sysrescue kernel: ACPI: \_SB_.PC00.RP09.PXP_: New power resource
+Nov 28 04:47:08 sysrescue kernel: ACPI: \_SB_.PC00.XHCI.RHUB.HS10.BTRT: New power resource
+Nov 28 04:47:08 sysrescue kernel: ACPI: \_SB_.PC00.PAUD: New power resource
+Nov 28 04:47:08 sysrescue kernel: ACPI: \_SB_.PC00.SAT0.VOL0.V0PR: New power resource
+Nov 28 04:47:08 sysrescue kernel: ACPI: \_SB_.PC00.SAT0.VOL1.V1PR: New power resource
+Nov 28 04:47:08 sysrescue kernel: ACPI: \_SB_.PC00.SAT0.VOL2.V2PR: New power resource
+Nov 28 04:47:08 sysrescue kernel: ACPI: \_SB_.PC00.I2C0.PXTC: New power resource
+Nov 28 04:47:08 sysrescue kernel: ACPI: \_SB_.PC00.I2C0.PTPL: New power resource
+Nov 28 04:47:08 sysrescue kernel: ACPI: \_SB_.PC00.I2C1.PXTC: New power resource
+Nov 28 04:47:08 sysrescue kernel: ACPI: \_SB_.PC00.I2C2.PXTC: New power resource
+Nov 28 04:47:08 sysrescue kernel: ACPI: \_SB_.PC00.CNVW.WRST: New power resource
+Nov 28 04:47:08 sysrescue kernel: ACPI: \_SB_.PC00.TBT0: New power resource
+Nov 28 04:47:08 sysrescue kernel: ACPI: \_SB_.PC00.TBT1: New power resource
+Nov 28 04:47:08 sysrescue kernel: ACPI: \_SB_.PC00.D3C_: New power resource
+Nov 28 04:47:08 sysrescue kernel: ACPI: \_TZ_.FN00: New power resource
+Nov 28 04:47:08 sysrescue kernel: ACPI: \_TZ_.FN01: New power resource
+Nov 28 04:47:08 sysrescue kernel: ACPI: \_TZ_.FN02: New power resource
+Nov 28 04:47:08 sysrescue kernel: ACPI: \_TZ_.FN03: New power resource
+Nov 28 04:47:08 sysrescue kernel: ACPI: \_TZ_.FN04: New power resource
+Nov 28 04:47:08 sysrescue kernel: ACPI: \PIN_: New power resource
+Nov 28 04:47:08 sysrescue kernel: ACPI: PCI Root Bridge [PC00] (domain 0000 [bus 00-58])
+Nov 28 04:47:08 sysrescue kernel: acpi PNP0A08:00: _OSC: OS supports [ExtendedConfig ASPM ClockPM Segments MSI EDR HPX-Type3]
+Nov 28 04:47:08 sysrescue kernel: acpi PNP0A08:00: _OSC: platform does not support [AER]
+Nov 28 04:47:08 sysrescue kernel: acpi PNP0A08:00: _OSC: OS now controls [PCIeHotplug SHPCHotplug PME PCIeCapability LTR DPC]
+Nov 28 04:47:08 sysrescue kernel: PCI host bridge to bus 0000:00
+Nov 28 04:47:08 sysrescue kernel: pci_bus 0000:00: root bus resource [io  0x0000-0x0cf7 window]
+Nov 28 04:47:08 sysrescue kernel: pci_bus 0000:00: root bus resource [io  0x0d00-0xffff window]
+Nov 28 04:47:08 sysrescue kernel: pci_bus 0000:00: root bus resource [mem 0x000a0000-0x000bffff window]
+Nov 28 04:47:08 sysrescue kernel: pci_bus 0000:00: root bus resource [mem 0x000e0000-0x000fffff window]
+Nov 28 04:47:08 sysrescue kernel: pci_bus 0000:00: root bus resource [mem 0x68800000-0xbfffffff window]
+Nov 28 04:47:08 sysrescue kernel: pci_bus 0000:00: root bus resource [mem 0x4000000000-0x7fffffffff window]
+Nov 28 04:47:08 sysrescue kernel: pci_bus 0000:00: root bus resource [bus 00-58]
+Nov 28 04:47:08 sysrescue kernel: pci 0000:00:00.0: [8086:9a14] type 00 class 0x060000 conventional PCI endpoint
+Nov 28 04:47:08 sysrescue kernel: pci 0000:00:02.0: [8086:9a49] type 00 class 0x030000 PCIe Root Complex Integrated Endpoint
+Nov 28 04:47:08 sysrescue kernel: pci 0000:00:02.0: BAR 0 [mem 0x603c000000-0x603cffffff 64bit]
+Nov 28 04:47:08 sysrescue kernel: pci 0000:00:02.0: BAR 2 [mem 0x4000000000-0x403fffffff 64bit pref]
+Nov 28 04:47:08 sysrescue kernel: pci 0000:00:02.0: BAR 4 [io  0x3000-0x303f]
+Nov 28 04:47:08 sysrescue kernel: pci 0000:00:02.0: DMAR: Skip IOMMU disabling for graphics
+Nov 28 04:47:08 sysrescue kernel: pci 0000:00:02.0: Video device with shadowed ROM at [mem 0x000c0000-0x000dffff]
+Nov 28 04:47:08 sysrescue kernel: pci 0000:00:02.0: VF BAR 0 [mem 0x00000000-0x00ffffff 64bit]
+Nov 28 04:47:08 sysrescue kernel: pci 0000:00:02.0: VF BAR 0 [mem 0x00000000-0x06ffffff 64bit]: contains BAR 0 for 7 VFs
+Nov 28 04:47:08 sysrescue kernel: pci 0000:00:02.0: VF BAR 2 [mem 0x00000000-0x1fffffff 64bit pref]
+Nov 28 04:47:08 sysrescue kernel: pci 0000:00:02.0: VF BAR 2 [mem 0x00000000-0xdfffffff 64bit pref]: contains BAR 2 for 7 VFs
+Nov 28 04:47:08 sysrescue kernel: pci 0000:00:07.0: [8086:9a23] type 01 class 0x060400 PCIe Root Port
+Nov 28 04:47:08 sysrescue kernel: pci 0000:00:07.0: PCI bridge to [bus 01-2b]
+Nov 28 04:47:08 sysrescue kernel: pci 0000:00:07.0:   bridge window [mem 0x78000000-0x841fffff]
+Nov 28 04:47:08 sysrescue kernel: pci 0000:00:07.0:   bridge window [mem 0x6020000000-0x603bffffff 64bit pref]
+Nov 28 04:47:08 sysrescue kernel: pci 0000:00:07.0: Overriding RP PIO Log Size to 4
+Nov 28 04:47:08 sysrescue kernel: pci 0000:00:07.0: PME# supported from D0 D3hot D3cold
+Nov 28 04:47:08 sysrescue kernel: pci 0000:00:07.1: [8086:9a25] type 01 class 0x060400 PCIe Root Port
+Nov 28 04:47:08 sysrescue kernel: pci 0000:00:07.1: PCI bridge to [bus 2c-56]
+Nov 28 04:47:08 sysrescue kernel: pci 0000:00:07.1:   bridge window [mem 0x6a000000-0x761fffff]
+Nov 28 04:47:08 sysrescue kernel: pci 0000:00:07.1:   bridge window [mem 0x6000000000-0x601bffffff 64bit pref]
+Nov 28 04:47:08 sysrescue kernel: pci 0000:00:07.1: Overriding RP PIO Log Size to 4
+Nov 28 04:47:08 sysrescue kernel: pci 0000:00:07.1: PME# supported from D0 D3hot D3cold
+Nov 28 04:47:08 sysrescue kernel: pci 0000:00:0d.0: [8086:9a13] type 00 class 0x0c0330 conventional PCI endpoint
+Nov 28 04:47:08 sysrescue kernel: pci 0000:00:0d.0: BAR 0 [mem 0x603d150000-0x603d15ffff 64bit]
+Nov 28 04:47:08 sysrescue kernel: pci 0000:00:0d.0: PME# supported from D3hot D3cold
+Nov 28 04:47:08 sysrescue kernel: pci 0000:00:0d.2: [8086:9a1b] type 00 class 0x0c0340 conventional PCI endpoint
+Nov 28 04:47:08 sysrescue kernel: pci 0000:00:0d.2: BAR 0 [mem 0x603d100000-0x603d13ffff 64bit]
+Nov 28 04:47:08 sysrescue kernel: pci 0000:00:0d.2: BAR 2 [mem 0x603d170000-0x603d170fff 64bit]
+Nov 28 04:47:08 sysrescue kernel: pci 0000:00:0d.2: supports D1 D2
+Nov 28 04:47:08 sysrescue kernel: pci 0000:00:0d.2: PME# supported from D0 D1 D2 D3hot D3cold
+Nov 28 04:47:08 sysrescue kernel: pci 0000:00:14.0: [8086:a0ed] type 00 class 0x0c0330 conventional PCI endpoint
+Nov 28 04:47:08 sysrescue kernel: pci 0000:00:14.0: BAR 0 [mem 0x603d140000-0x603d14ffff 64bit]
+Nov 28 04:47:08 sysrescue kernel: pci 0000:00:14.0: PME# supported from D3hot D3cold
+Nov 28 04:47:08 sysrescue kernel: pci 0000:00:14.2: [8086:a0ef] type 00 class 0x050000 conventional PCI endpoint
+Nov 28 04:47:08 sysrescue kernel: pci 0000:00:14.2: BAR 0 [mem 0x603d168000-0x603d16bfff 64bit]
+Nov 28 04:47:08 sysrescue kernel: pci 0000:00:14.2: BAR 2 [mem 0x603d16f000-0x603d16ffff 64bit]
+Nov 28 04:47:08 sysrescue kernel: pci 0000:00:14.3: [8086:a0f0] type 00 class 0x028000 PCIe Root Complex Integrated Endpoint
+Nov 28 04:47:08 sysrescue kernel: pci 0000:00:14.3: BAR 0 [mem 0x603d164000-0x603d167fff 64bit]
+Nov 28 04:47:08 sysrescue kernel: pci 0000:00:14.3: PME# supported from D0 D3hot D3cold
+Nov 28 04:47:08 sysrescue kernel: pci 0000:00:15.0: [8086:a0e8] type 00 class 0x0c8000 conventional PCI endpoint
+Nov 28 04:47:08 sysrescue kernel: pci 0000:00:15.0: BAR 0 [mem 0x00000000-0x00000fff 64bit]
+Nov 28 04:47:08 sysrescue kernel: pci 0000:00:16.0: [8086:a0e0] type 00 class 0x078000 conventional PCI endpoint
+Nov 28 04:47:08 sysrescue kernel: pci 0000:00:16.0: BAR 0 [mem 0x603d16d000-0x603d16dfff 64bit]
+Nov 28 04:47:08 sysrescue kernel: pci 0000:00:16.0: PME# supported from D3hot
+Nov 28 04:47:08 sysrescue kernel: pci 0000:00:1c.0: [8086:a0bf] type 01 class 0x060400 PCIe Root Port
+Nov 28 04:47:08 sysrescue kernel: pci 0000:00:1c.0: PCI bridge to [bus 57]
+Nov 28 04:47:08 sysrescue kernel: pci 0000:00:1c.0:   bridge window [mem 0x84300000-0x843fffff]
+Nov 28 04:47:08 sysrescue kernel: pci 0000:00:1c.0: PME# supported from D0 D3hot D3cold
+Nov 28 04:47:08 sysrescue kernel: pci 0000:00:1d.0: [8086:a0b0] type 01 class 0x060400 PCIe Root Port
+Nov 28 04:47:08 sysrescue kernel: pci 0000:00:1d.0: PCI bridge to [bus 58]
+Nov 28 04:47:08 sysrescue kernel: pci 0000:00:1d.0:   bridge window [mem 0x84200000-0x842fffff]
+Nov 28 04:47:08 sysrescue kernel: pci 0000:00:1d.0: PME# supported from D0 D3hot D3cold
+Nov 28 04:47:08 sysrescue kernel: pci 0000:00:1f.0: [8086:a082] type 00 class 0x060100 conventional PCI endpoint
+Nov 28 04:47:08 sysrescue kernel: pci 0000:00:1f.3: [8086:a0c8] type 00 class 0x040100 conventional PCI endpoint
+Nov 28 04:47:08 sysrescue kernel: pci 0000:00:1f.3: BAR 0 [mem 0x603d160000-0x603d163fff 64bit]
+Nov 28 04:47:08 sysrescue kernel: pci 0000:00:1f.3: BAR 4 [mem 0x603d000000-0x603d0fffff 64bit]
+Nov 28 04:47:08 sysrescue kernel: pci 0000:00:1f.3: PME# supported from D3hot D3cold
+Nov 28 04:47:08 sysrescue kernel: pci 0000:00:1f.4: [8086:a0a3] type 00 class 0x0c0500 conventional PCI endpoint
+Nov 28 04:47:08 sysrescue kernel: pci 0000:00:1f.4: BAR 0 [mem 0x603d16c000-0x603d16c0ff 64bit]
+Nov 28 04:47:08 sysrescue kernel: pci 0000:00:1f.4: BAR 4 [io  0xefa0-0xefbf]
+Nov 28 04:47:08 sysrescue kernel: pci 0000:00:1f.5: [8086:a0a4] type 00 class 0x0c8000 conventional PCI endpoint
+Nov 28 04:47:08 sysrescue kernel: pci 0000:00:1f.5: BAR 0 [mem 0xfe010000-0xfe010fff]
+Nov 28 04:47:08 sysrescue kernel: pci 0000:00:1f.6: [8086:15fc] type 00 class 0x020000 conventional PCI endpoint
+Nov 28 04:47:08 sysrescue kernel: pci 0000:00:1f.6: BAR 0 [mem 0x84400000-0x8441ffff]
+Nov 28 04:47:08 sysrescue kernel: pci 0000:00:1f.6: PME# supported from D0 D3hot D3cold
+Nov 28 04:47:08 sysrescue kernel: pci 0000:00:07.0: PCI bridge to [bus 01-2b]
+Nov 28 04:47:08 sysrescue kernel: pci 0000:00:07.1: PCI bridge to [bus 2c-56]
+Nov 28 04:47:08 sysrescue kernel: pci 0000:57:00.0: [10ec:522a] type 00 class 0xff0000 PCIe Endpoint
+Nov 28 04:47:08 sysrescue kernel: pci 0000:57:00.0: BAR 0 [mem 0x84300000-0x84300fff]
+Nov 28 04:47:08 sysrescue kernel: pci 0000:57:00.0: supports D1 D2
+Nov 28 04:47:08 sysrescue kernel: pci 0000:57:00.0: PME# supported from D1 D2 D3hot D3cold
+Nov 28 04:47:08 sysrescue kernel: pci 0000:00:1c.0: PCI bridge to [bus 57]
+Nov 28 04:47:08 sysrescue kernel: pci 0000:58:00.0: [144d:a809] type 00 class 0x010802 PCIe Endpoint
+Nov 28 04:47:08 sysrescue kernel: pci 0000:58:00.0: BAR 0 [mem 0x84200000-0x84203fff 64bit]
+Nov 28 04:47:08 sysrescue kernel: pci 0000:00:1d.0: PCI bridge to [bus 58]
+Nov 28 04:47:08 sysrescue kernel: ACPI: PCI: Interrupt link LNKA configured for IRQ 0
+Nov 28 04:47:08 sysrescue kernel: ACPI: PCI: Interrupt link LNKB configured for IRQ 1
+Nov 28 04:47:08 sysrescue kernel: ACPI: PCI: Interrupt link LNKC configured for IRQ 0
+Nov 28 04:47:08 sysrescue kernel: ACPI: PCI: Interrupt link LNKD configured for IRQ 0
+Nov 28 04:47:08 sysrescue kernel: ACPI: PCI: Interrupt link LNKE configured for IRQ 0
+Nov 28 04:47:08 sysrescue kernel: ACPI: PCI: Interrupt link LNKF configured for IRQ 0
+Nov 28 04:47:08 sysrescue kernel: ACPI: PCI: Interrupt link LNKG configured for IRQ 0
+Nov 28 04:47:08 sysrescue kernel: ACPI: PCI: Interrupt link LNKH configured for IRQ 0
+Nov 28 04:47:08 sysrescue kernel: Low-power S0 idle used by default for system suspend
+Nov 28 04:47:08 sysrescue kernel: ACPI: EC: interrupt unblocked
+Nov 28 04:47:08 sysrescue kernel: ACPI: EC: event unblocked
+Nov 28 04:47:08 sysrescue kernel: ACPI: EC: EC_CMD/EC_SC=0x66, EC_DATA=0x62
+Nov 28 04:47:08 sysrescue kernel: ACPI: EC: GPE=0x6e
+Nov 28 04:47:08 sysrescue kernel: ACPI: \_SB_.PC00.LPCB.EC__: Boot DSDT EC initialization complete
+Nov 28 04:47:08 sysrescue kernel: ACPI: \_SB_.PC00.LPCB.EC__: EC: Used to handle transactions and events
+Nov 28 04:47:08 sysrescue kernel: iommu: Default domain type: Translated
+Nov 28 04:47:08 sysrescue kernel: iommu: DMA domain TLB invalidation policy: lazy mode
+Nov 28 04:47:08 sysrescue kernel: SCSI subsystem initialized
+Nov 28 04:47:08 sysrescue kernel: libata version 3.00 loaded.
+Nov 28 04:47:08 sysrescue kernel: ACPI: bus type USB registered
+Nov 28 04:47:08 sysrescue kernel: usbcore: registered new interface driver usbfs
+Nov 28 04:47:08 sysrescue kernel: usbcore: registered new interface driver hub
+Nov 28 04:47:08 sysrescue kernel: usbcore: registered new device driver usb
+Nov 28 04:47:08 sysrescue kernel: EDAC MC: Ver: 3.0.0
+Nov 28 04:47:08 sysrescue kernel: efivars: Registered efivars operations
+Nov 28 04:47:08 sysrescue kernel: NetLabel: Initializing
+Nov 28 04:47:08 sysrescue kernel: NetLabel:  domain hash size = 128
+Nov 28 04:47:08 sysrescue kernel: NetLabel:  protocols = UNLABELED CIPSOv4 CALIPSO
+Nov 28 04:47:08 sysrescue kernel: NetLabel:  unlabeled traffic allowed by default
+Nov 28 04:47:08 sysrescue kernel: mctp: management component transport protocol core
+Nov 28 04:47:08 sysrescue kernel: NET: Registered PF_MCTP protocol family
+Nov 28 04:47:08 sysrescue kernel: PCI: Using ACPI for IRQ routing
+Nov 28 04:47:08 sysrescue kernel: PCI: pci_cache_line_size set to 64 bytes
+Nov 28 04:47:08 sysrescue kernel: pci 0000:00:1f.5: BAR 0 [mem 0xfe010000-0xfe010fff]: can't claim; no compatible bridge window
+Nov 28 04:47:08 sysrescue kernel: e820: reserve RAM buffer [mem 0x0009f000-0x0009ffff]
+Nov 28 04:47:08 sysrescue kernel: e820: reserve RAM buffer [mem 0x3be55000-0x3bffffff]
+Nov 28 04:47:08 sysrescue kernel: e820: reserve RAM buffer [mem 0x409df000-0x43ffffff]
+Nov 28 04:47:08 sysrescue kernel: e820: reserve RAM buffer [mem 0x49a27000-0x4bffffff]
+Nov 28 04:47:08 sysrescue kernel: e820: reserve RAM buffer [mem 0x4c58b000-0x4fffffff]
+Nov 28 04:47:08 sysrescue kernel: e820: reserve RAM buffer [mem 0x515d3000-0x53ffffff]
+Nov 28 04:47:08 sysrescue kernel: e820: reserve RAM buffer [mem 0x5a800000-0x5bffffff]
+Nov 28 04:47:08 sysrescue kernel: e820: reserve RAM buffer [mem 0x397800000-0x397ffffff]
+Nov 28 04:47:08 sysrescue kernel: pci 0000:00:02.0: vgaarb: setting as boot VGA device
+Nov 28 04:47:08 sysrescue kernel: pci 0000:00:02.0: vgaarb: bridge control possible
+Nov 28 04:47:08 sysrescue kernel: pci 0000:00:02.0: vgaarb: VGA device added: decodes=io+mem,owns=io+mem,locks=none
+Nov 28 04:47:08 sysrescue kernel: vgaarb: loaded
+Nov 28 04:47:08 sysrescue kernel: Monitor-Mwait will be used to enter C-1 state
+Nov 28 04:47:08 sysrescue kernel: Monitor-Mwait will be used to enter C-2 state
+Nov 28 04:47:08 sysrescue kernel: Monitor-Mwait will be used to enter C-3 state
+Nov 28 04:47:08 sysrescue kernel: clocksource: Switched to clocksource tsc-early
+Nov 28 04:47:08 sysrescue kernel: VFS: Disk quotas dquot_6.6.0
+Nov 28 04:47:08 sysrescue kernel: VFS: Dquot-cache hash table entries: 512 (order 0, 4096 bytes)
+Nov 28 04:47:08 sysrescue kernel: pnp: PnP ACPI init
+Nov 28 04:47:08 sysrescue kernel: system 00:00: [io  0x0680-0x069f] has been reserved
+Nov 28 04:47:08 sysrescue kernel: system 00:00: [io  0x164e-0x164f] has been reserved
+Nov 28 04:47:08 sysrescue kernel: pnp 00:02: disabling [mem 0xc0000000-0xcfffffff] because it overlaps 0000:00:02.0 BAR 9 [mem 0x00000000-0xdfffffff 64bit pref]
+Nov 28 04:47:08 sysrescue kernel: system 00:02: [mem 0xfedc0000-0xfedc7fff] has been reserved
+Nov 28 04:47:08 sysrescue kernel: system 00:02: [mem 0xfeda0000-0xfeda0fff] has been reserved
+Nov 28 04:47:08 sysrescue kernel: system 00:02: [mem 0xfeda1000-0xfeda1fff] has been reserved
+Nov 28 04:47:08 sysrescue kernel: system 00:02: [mem 0xfed20000-0xfed7ffff] could not be reserved
+Nov 28 04:47:08 sysrescue kernel: system 00:02: [mem 0xfed90000-0xfed93fff] could not be reserved
+Nov 28 04:47:08 sysrescue kernel: system 00:02: [mem 0xfed45000-0xfed8ffff] could not be reserved
+Nov 28 04:47:08 sysrescue kernel: system 00:02: [mem 0xfee00000-0xfeefffff] could not be reserved
+Nov 28 04:47:08 sysrescue kernel: system 00:03: [io  0x1800-0x18fe] could not be reserved
+Nov 28 04:47:08 sysrescue kernel: system 00:03: [mem 0xfe000000-0xfe01ffff] could not be reserved
+Nov 28 04:47:08 sysrescue kernel: system 00:03: [mem 0xfe04c000-0xfe04ffff] has been reserved
+Nov 28 04:47:08 sysrescue kernel: system 00:03: [mem 0xfe050000-0xfe0affff] has been reserved
+Nov 28 04:47:08 sysrescue kernel: system 00:03: [mem 0xfe0d0000-0xfe0fffff] has been reserved
+Nov 28 04:47:08 sysrescue kernel: system 00:03: [mem 0xfe200000-0xfe7fffff] has been reserved
+Nov 28 04:47:08 sysrescue kernel: system 00:03: [mem 0xff000000-0xffffffff] has been reserved
+Nov 28 04:47:08 sysrescue kernel: system 00:03: [mem 0xfd000000-0xfd68ffff] has been reserved
+Nov 28 04:47:08 sysrescue kernel: system 00:03: [mem 0xfd6b0000-0xfd6cffff] has been reserved
+Nov 28 04:47:08 sysrescue kernel: system 00:03: [mem 0xfd6f0000-0xfdffffff] has been reserved
+Nov 28 04:47:08 sysrescue kernel: system 00:04: [io  0x2000-0x20fe] has been reserved
+Nov 28 04:47:08 sysrescue kernel: pnp: PnP ACPI: found 6 devices
+Nov 28 04:47:08 sysrescue kernel: clocksource: acpi_pm: mask: 0xffffff max_cycles: 0xffffff, max_idle_ns: 2085701024 ns
+Nov 28 04:47:08 sysrescue kernel: NET: Registered PF_INET protocol family
+Nov 28 04:47:08 sysrescue kernel: IP idents hash table entries: 262144 (order: 9, 2097152 bytes, linear)
+Nov 28 04:47:08 sysrescue kernel: tcp_listen_portaddr_hash hash table entries: 8192 (order: 5, 131072 bytes, linear)
+Nov 28 04:47:08 sysrescue kernel: Table-perturb hash table entries: 65536 (order: 6, 262144 bytes, linear)
+Nov 28 04:47:08 sysrescue kernel: TCP established hash table entries: 131072 (order: 8, 1048576 bytes, linear)
+Nov 28 04:47:08 sysrescue kernel: TCP bind hash table entries: 65536 (order: 9, 2097152 bytes, linear)
+Nov 28 04:47:08 sysrescue kernel: TCP: Hash tables configured (established 131072 bind 65536)
+Nov 28 04:47:08 sysrescue kernel: MPTCP token hash table entries: 16384 (order: 7, 393216 bytes, linear)
+Nov 28 04:47:08 sysrescue kernel: UDP hash table entries: 8192 (order: 7, 524288 bytes, linear)
+Nov 28 04:47:08 sysrescue kernel: UDP-Lite hash table entries: 8192 (order: 7, 524288 bytes, linear)
+Nov 28 04:47:08 sysrescue kernel: NET: Registered PF_UNIX/PF_LOCAL protocol family
+Nov 28 04:47:08 sysrescue kernel: NET: Registered PF_XDP protocol family
+Nov 28 04:47:08 sysrescue kernel: pci 0000:00:07.0: bridge window [io  0x1000-0x0fff] to [bus 01-2b] add_size 1000
+Nov 28 04:47:08 sysrescue kernel: pci 0000:00:07.1: bridge window [io  0x1000-0x0fff] to [bus 2c-56] add_size 1000
+Nov 28 04:47:08 sysrescue kernel: pci 0000:00:02.0: VF BAR 2 [mem 0x4040000000-0x411fffffff 64bit pref]: assigned
+Nov 28 04:47:08 sysrescue kernel: pci 0000:00:02.0: VF BAR 0 [mem 0x4120000000-0x4126ffffff 64bit]: assigned
+Nov 28 04:47:08 sysrescue kernel: pci 0000:00:07.0: bridge window [io  0x4000-0x4fff]: assigned
+Nov 28 04:47:08 sysrescue kernel: pci 0000:00:07.1: bridge window [io  0x5000-0x5fff]: assigned
+Nov 28 04:47:08 sysrescue kernel: pci 0000:00:15.0: BAR 0 [mem 0x4127000000-0x4127000fff 64bit]: assigned
+Nov 28 04:47:08 sysrescue kernel: pci 0000:00:1f.5: BAR 0 [mem 0x68800000-0x68800fff]: assigned
+Nov 28 04:47:08 sysrescue kernel: pci 0000:00:07.0: PCI bridge to [bus 01-2b]
+Nov 28 04:47:08 sysrescue kernel: pci 0000:00:07.0:   bridge window [io  0x4000-0x4fff]
+Nov 28 04:47:08 sysrescue kernel: pci 0000:00:07.0:   bridge window [mem 0x78000000-0x841fffff]
+Nov 28 04:47:08 sysrescue kernel: pci 0000:00:07.0:   bridge window [mem 0x6020000000-0x603bffffff 64bit pref]
+Nov 28 04:47:08 sysrescue kernel: pci 0000:00:07.1: PCI bridge to [bus 2c-56]
+Nov 28 04:47:08 sysrescue kernel: pci 0000:00:07.1:   bridge window [io  0x5000-0x5fff]
+Nov 28 04:47:08 sysrescue kernel: pci 0000:00:07.1:   bridge window [mem 0x6a000000-0x761fffff]
+Nov 28 04:47:08 sysrescue kernel: pci 0000:00:07.1:   bridge window [mem 0x6000000000-0x601bffffff 64bit pref]
+Nov 28 04:47:08 sysrescue kernel: pci 0000:00:1c.0: PCI bridge to [bus 57]
+Nov 28 04:47:08 sysrescue kernel: pci 0000:00:1c.0:   bridge window [mem 0x84300000-0x843fffff]
+Nov 28 04:47:08 sysrescue kernel: pci 0000:00:1d.0: PCI bridge to [bus 58]
+Nov 28 04:47:08 sysrescue kernel: pci 0000:00:1d.0:   bridge window [mem 0x84200000-0x842fffff]
+Nov 28 04:47:08 sysrescue kernel: pci_bus 0000:00: resource 4 [io  0x0000-0x0cf7 window]
+Nov 28 04:47:08 sysrescue kernel: pci_bus 0000:00: resource 5 [io  0x0d00-0xffff window]
+Nov 28 04:47:08 sysrescue kernel: pci_bus 0000:00: resource 6 [mem 0x000a0000-0x000bffff window]
+Nov 28 04:47:08 sysrescue kernel: pci_bus 0000:00: resource 7 [mem 0x000e0000-0x000fffff window]
+Nov 28 04:47:08 sysrescue kernel: pci_bus 0000:00: resource 8 [mem 0x68800000-0xbfffffff window]
+Nov 28 04:47:08 sysrescue kernel: pci_bus 0000:00: resource 9 [mem 0x4000000000-0x7fffffffff window]
+Nov 28 04:47:08 sysrescue kernel: pci_bus 0000:01: resource 0 [io  0x4000-0x4fff]
+Nov 28 04:47:08 sysrescue kernel: pci_bus 0000:01: resource 1 [mem 0x78000000-0x841fffff]
+Nov 28 04:47:08 sysrescue kernel: pci_bus 0000:01: resource 2 [mem 0x6020000000-0x603bffffff 64bit pref]
+Nov 28 04:47:08 sysrescue kernel: pci_bus 0000:2c: resource 0 [io  0x5000-0x5fff]
+Nov 28 04:47:08 sysrescue kernel: pci_bus 0000:2c: resource 1 [mem 0x6a000000-0x761fffff]
+Nov 28 04:47:08 sysrescue kernel: pci_bus 0000:2c: resource 2 [mem 0x6000000000-0x601bffffff 64bit pref]
+Nov 28 04:47:08 sysrescue kernel: pci_bus 0000:57: resource 1 [mem 0x84300000-0x843fffff]
+Nov 28 04:47:08 sysrescue kernel: pci_bus 0000:58: resource 1 [mem 0x84200000-0x842fffff]
+Nov 28 04:47:08 sysrescue kernel: PCI: CLS 64 bytes, default 64
+Nov 28 04:47:08 sysrescue kernel: DMAR: Intel-IOMMU force enabled due to platform opt in
+Nov 28 04:47:08 sysrescue kernel: DMAR: No ATSR found
+Nov 28 04:47:08 sysrescue kernel: DMAR: No SATC found
+Nov 28 04:47:08 sysrescue kernel: DMAR: dmar2: Using Queued invalidation
+Nov 28 04:47:08 sysrescue kernel: DMAR: dmar1: Using Queued invalidation
+Nov 28 04:47:08 sysrescue kernel: DMAR: dmar0: Using Queued invalidation
+Nov 28 04:47:08 sysrescue kernel: DMAR: dmar3: Using Queued invalidation
+Nov 28 04:47:08 sysrescue kernel: Trying to unpack rootfs image as initramfs...
+Nov 28 04:47:08 sysrescue kernel: pci 0000:00:07.1: Adding to iommu group 0
+Nov 28 04:47:08 sysrescue kernel: pci 0000:00:07.0: Adding to iommu group 1
+Nov 28 04:47:08 sysrescue kernel: pci 0000:00:02.0: Adding to iommu group 2
+Nov 28 04:47:08 sysrescue kernel: pci 0000:00:00.0: Adding to iommu group 3
+Nov 28 04:47:08 sysrescue kernel: pci 0000:00:0d.0: Adding to iommu group 4
+Nov 28 04:47:08 sysrescue kernel: pci 0000:00:0d.2: Adding to iommu group 4
+Nov 28 04:47:08 sysrescue kernel: pci 0000:00:14.0: Adding to iommu group 5
+Nov 28 04:47:08 sysrescue kernel: pci 0000:00:14.2: Adding to iommu group 5
+Nov 28 04:47:08 sysrescue kernel: pci 0000:00:14.3: Adding to iommu group 6
+Nov 28 04:47:08 sysrescue kernel: pci 0000:00:15.0: Adding to iommu group 7
+Nov 28 04:47:08 sysrescue kernel: pci 0000:00:16.0: Adding to iommu group 8
+Nov 28 04:47:08 sysrescue kernel: pci 0000:00:1c.0: Adding to iommu group 9
+Nov 28 04:47:08 sysrescue kernel: pci 0000:00:1d.0: Adding to iommu group 10
+Nov 28 04:47:08 sysrescue kernel: pci 0000:00:1f.0: Adding to iommu group 11
+Nov 28 04:47:08 sysrescue kernel: pci 0000:00:1f.3: Adding to iommu group 11
+Nov 28 04:47:08 sysrescue kernel: pci 0000:00:1f.4: Adding to iommu group 11
+Nov 28 04:47:08 sysrescue kernel: pci 0000:00:1f.5: Adding to iommu group 11
+Nov 28 04:47:08 sysrescue kernel: pci 0000:00:1f.6: Adding to iommu group 11
+Nov 28 04:47:08 sysrescue kernel: pci 0000:57:00.0: Adding to iommu group 12
+Nov 28 04:47:08 sysrescue kernel: pci 0000:58:00.0: Adding to iommu group 13
+Nov 28 04:47:08 sysrescue kernel: DMAR: Intel(R) Virtualization Technology for Directed I/O
+Nov 28 04:47:08 sysrescue kernel: PCI-DMA: Using software bounce buffering for IO (SWIOTLB)
+Nov 28 04:47:08 sysrescue kernel: software IO TLB: mapped [mem 0x00000000426c7000-0x00000000466c7000] (64MB)
+Nov 28 04:47:08 sysrescue kernel: clocksource: tsc: mask: 0xffffffffffffffff max_cycles: 0x28680fa287f, max_idle_ns: 440795281151 ns
+Nov 28 04:47:08 sysrescue kernel: clocksource: Switched to clocksource tsc
+Nov 28 04:47:08 sysrescue kernel: Initialise system trusted keyrings
+Nov 28 04:47:08 sysrescue kernel: Key type blacklist registered
+Nov 28 04:47:08 sysrescue kernel: workingset: timestamp_bits=36 max_order=22 bucket_order=0
+Nov 28 04:47:08 sysrescue kernel: fuse: init (API version 7.45)
+Nov 28 04:47:08 sysrescue kernel: integrity: Platform Keyring initialized
+Nov 28 04:47:08 sysrescue kernel: integrity: Machine keyring initialized
+Nov 28 04:47:08 sysrescue kernel: xor: automatically using best checksumming function   avx       
+Nov 28 04:47:08 sysrescue kernel: Key type asymmetric registered
+Nov 28 04:47:08 sysrescue kernel: Asymmetric key parser 'x509' registered
+Nov 28 04:47:08 sysrescue kernel: Block layer SCSI generic (bsg) driver version 0.4 loaded (major 245)
+Nov 28 04:47:08 sysrescue kernel: io scheduler mq-deadline registered
+Nov 28 04:47:08 sysrescue kernel: io scheduler kyber registered
+Nov 28 04:47:08 sysrescue kernel: io scheduler bfq registered
+Nov 28 04:47:08 sysrescue kernel: ledtrig-cpu: registered to indicate activity on CPUs
+Nov 28 04:47:08 sysrescue kernel: pcieport 0000:00:07.0: PME: Signaling with IRQ 124
+Nov 28 04:47:08 sysrescue kernel: pcieport 0000:00:07.0: pciehp: Slot #0 AttnBtn- PwrCtrl- MRL- AttnInd- PwrInd- HotPlug+ Surprise+ Interlock- NoCompl+ IbPresDis- LLActRep+
+Nov 28 04:47:08 sysrescue kernel: pcieport 0000:00:07.1: PME: Signaling with IRQ 125
+Nov 28 04:47:08 sysrescue kernel: pcieport 0000:00:07.1: pciehp: Slot #0 AttnBtn- PwrCtrl- MRL- AttnInd- PwrInd- HotPlug+ Surprise+ Interlock- NoCompl+ IbPresDis- LLActRep+
+Nov 28 04:47:08 sysrescue kernel: pcieport 0000:00:1c.0: PME: Signaling with IRQ 126
+Nov 28 04:47:08 sysrescue kernel: pcieport 0000:00:1d.0: PME: Signaling with IRQ 127
+Nov 28 04:47:08 sysrescue kernel: ACPI: AC: AC Adapter [ADP1] (on-line)
+Nov 28 04:47:08 sysrescue kernel: input: Sleep Button as /devices/platform/PNP0C0E:00/input/input0
+Nov 28 04:47:08 sysrescue kernel: ACPI: button: Sleep Button [SLPB]
+Nov 28 04:47:08 sysrescue kernel: input: Lid Switch as /devices/platform/PNP0C0D:00/input/input1
+Nov 28 04:47:08 sysrescue kernel: ACPI: button: Lid Switch [LID]
+Nov 28 04:47:08 sysrescue kernel: input: Power Button as /devices/platform/PNP0C0C:00/input/input2
+Nov 28 04:47:08 sysrescue kernel: ACPI: button: Power Button [PWRB]
+Nov 28 04:47:08 sysrescue kernel: thermal LNXTHERM:00: registered as thermal_zone0
+Nov 28 04:47:08 sysrescue kernel: ACPI: thermal: Thermal Zone [TZ02] (54 C)
+Nov 28 04:47:08 sysrescue kernel: thermal LNXTHERM:01: registered as thermal_zone1
+Nov 28 04:47:08 sysrescue kernel: ACPI: thermal: Thermal Zone [TZ00] (28 C)
+Nov 28 04:47:08 sysrescue kernel: Serial: 8250/16550 driver, 32 ports, IRQ sharing enabled
+Nov 28 04:47:08 sysrescue kernel: hpet_acpi_add: no address or irqs in _CRS
+Nov 28 04:47:08 sysrescue kernel: Non-volatile memory driver v1.3
+Nov 28 04:47:08 sysrescue kernel: Linux agpgart interface v0.103
+Nov 28 04:47:08 sysrescue kernel: ACPI: battery: Slot [BAT1] (battery present)
+Nov 28 04:47:08 sysrescue kernel: tpm_tis MSFT0101:00: 2.0 TPM (device-id 0x1B, rev-id 22)
+Nov 28 04:47:08 sysrescue kernel: ACPI: bus type drm_connector registered
+Nov 28 04:47:08 sysrescue kernel: xhci_hcd 0000:00:0d.0: xHCI Host Controller
+Nov 28 04:47:08 sysrescue kernel: xhci_hcd 0000:00:0d.0: new USB bus registered, assigned bus number 1
+Nov 28 04:47:08 sysrescue kernel: xhci_hcd 0000:00:0d.0: hcc params 0x20007fc1 hci version 0x120 quirks 0x0000000200009810
+Nov 28 04:47:08 sysrescue kernel: xhci_hcd 0000:00:0d.0: xHCI Host Controller
+Nov 28 04:47:08 sysrescue kernel: xhci_hcd 0000:00:0d.0: new USB bus registered, assigned bus number 2
+Nov 28 04:47:08 sysrescue kernel: xhci_hcd 0000:00:0d.0: Host supports USB 3.1 Enhanced SuperSpeed
+Nov 28 04:47:08 sysrescue kernel: usb usb1: New USB device found, idVendor=1d6b, idProduct=0002, bcdDevice= 6.18
+Nov 28 04:47:08 sysrescue kernel: usb usb1: New USB device strings: Mfr=3, Product=2, SerialNumber=<REDACTED>
+Nov 28 04:47:08 sysrescue kernel: usb usb1: Product: xHCI Host Controller
+Nov 28 04:47:08 sysrescue kernel: usb usb1: Manufacturer: Linux 6.18.60-1-lts xhci-hcd
+Nov 28 04:47:08 sysrescue kernel: usb usb1: SerialNumber: <SERIAL>
+Nov 28 04:47:08 sysrescue kernel: hub 1-0:1.0: USB hub found
+Nov 28 04:47:08 sysrescue kernel: hub 1-0:1.0: 1 port detected
+Nov 28 04:47:08 sysrescue kernel: usb usb2: New USB device found, idVendor=1d6b, idProduct=0003, bcdDevice= 6.18
+Nov 28 04:47:08 sysrescue kernel: usb usb2: New USB device strings: Mfr=3, Product=2, SerialNumber=<REDACTED>
+Nov 28 04:47:08 sysrescue kernel: usb usb2: Product: xHCI Host Controller
+Nov 28 04:47:08 sysrescue kernel: usb usb2: Manufacturer: Linux 6.18.60-1-lts xhci-hcd
+Nov 28 04:47:08 sysrescue kernel: usb usb2: SerialNumber: <SERIAL>
+Nov 28 04:47:08 sysrescue kernel: hub 2-0:1.0: USB hub found
+Nov 28 04:47:08 sysrescue kernel: hub 2-0:1.0: 4 ports detected
+Nov 28 04:47:08 sysrescue kernel: xhci_hcd 0000:00:14.0: xHCI Host Controller
+Nov 28 04:47:08 sysrescue kernel: xhci_hcd 0000:00:14.0: new USB bus registered, assigned bus number 3
+Nov 28 04:47:08 sysrescue kernel: xhci_hcd 0000:00:14.0: hcc params 0x20007fc1 hci version 0x120 quirks 0x0000100200009810
+Nov 28 04:47:08 sysrescue kernel: xhci_hcd 0000:00:14.0: xHCI Host Controller
+Nov 28 04:47:08 sysrescue kernel: xhci_hcd 0000:00:14.0: new USB bus registered, assigned bus number 4
+Nov 28 04:47:08 sysrescue kernel: xhci_hcd 0000:00:14.0: Host supports USB 3.1 Enhanced SuperSpeed
+Nov 28 04:47:08 sysrescue kernel: usb usb3: New USB device found, idVendor=1d6b, idProduct=0002, bcdDevice= 6.18
+Nov 28 04:47:08 sysrescue kernel: usb usb3: New USB device strings: Mfr=3, Product=2, SerialNumber=<REDACTED>
+Nov 28 04:47:08 sysrescue kernel: usb usb3: Product: xHCI Host Controller
+Nov 28 04:47:08 sysrescue kernel: usb usb3: Manufacturer: Linux 6.18.60-1-lts xhci-hcd
+Nov 28 04:47:08 sysrescue kernel: usb usb3: SerialNumber: <SERIAL>
+Nov 28 04:47:08 sysrescue kernel: hub 3-0:1.0: USB hub found
+Nov 28 04:47:08 sysrescue kernel: hub 3-0:1.0: 12 ports detected
+Nov 28 04:47:08 sysrescue kernel: usb usb4: New USB device found, idVendor=1d6b, idProduct=0003, bcdDevice= 6.18
+Nov 28 04:47:08 sysrescue kernel: usb usb4: New USB device strings: Mfr=3, Product=2, SerialNumber=<REDACTED>
+Nov 28 04:47:08 sysrescue kernel: usb usb4: Product: xHCI Host Controller
+Nov 28 04:47:08 sysrescue kernel: usb usb4: Manufacturer: Linux 6.18.60-1-lts xhci-hcd
+Nov 28 04:47:08 sysrescue kernel: usb usb4: SerialNumber: <SERIAL>
+Nov 28 04:47:08 sysrescue kernel: hub 4-0:1.0: USB hub found
+Nov 28 04:47:08 sysrescue kernel: hub 4-0:1.0: 4 ports detected
+Nov 28 04:47:08 sysrescue kernel: usbcore: registered new interface driver usbserial_generic
+Nov 28 04:47:08 sysrescue kernel: usbserial: USB Serial support registered for generic
+Nov 28 04:47:08 sysrescue kernel: i8042: PNP: PS/2 Controller [PNP0303:PS2K] at 0x60,0x64 irq 1
+Nov 28 04:47:08 sysrescue kernel: i8042: PNP: PS/2 appears to have AUX port disabled, if this is incorrect please boot with i8042.nopnp
+Nov 28 04:47:08 sysrescue kernel: serio: i8042 KBD port at 0x60,0x64 irq 1
+Nov 28 04:47:08 sysrescue kernel: rtc_cmos PNP0B00:00: RTC can wake from S4
+Nov 28 04:47:08 sysrescue kernel: rtc_cmos PNP0B00:00: registered as rtc0
+Nov 28 04:47:08 sysrescue kernel: rtc_cmos PNP0B00:00: setting system clock to 2026-11-28T04:46:56 UTC (1795841216)
+Nov 28 04:47:08 sysrescue kernel: rtc_cmos PNP0B00:00: alarms up to one year, y3k, 242 bytes nvram
+Nov 28 04:47:08 sysrescue kernel: intel_pstate: Intel P-state driver initializing
+Nov 28 04:47:08 sysrescue kernel: intel_pstate: HWP enabled
+Nov 28 04:47:08 sysrescue kernel: simple-framebuffer simple-framebuffer.0: [drm] Registered 1 planes with drm panic
+Nov 28 04:47:08 sysrescue kernel: [drm] Initialized simpledrm 1.0.0 for simple-framebuffer.0 on minor 0
+Nov 28 04:47:08 sysrescue kernel: fbcon: Deferring console take-over
+Nov 28 04:47:08 sysrescue kernel: simple-framebuffer simple-framebuffer.0: [drm] fb0: simpledrmdrmfb frame buffer device
+Nov 28 04:47:08 sysrescue kernel: hid: raw HID events driver (C) Jiri Kosina
+Nov 28 04:47:08 sysrescue kernel: usbcore: registered new interface driver usbhid
+Nov 28 04:47:08 sysrescue kernel: usbhid: USB HID core driver
+Nov 28 04:47:08 sysrescue kernel: rust_binder: Loaded Rust Binder.
+Nov 28 04:47:08 sysrescue kernel: drop_monitor: Initializing network drop monitor service
+Nov 28 04:47:08 sysrescue kernel: NET: Registered PF_INET6 protocol family
+Nov 28 04:47:08 sysrescue kernel: Segment Routing with IPv6
+Nov 28 04:47:08 sysrescue kernel: RPL Segment Routing with IPv6
+Nov 28 04:47:08 sysrescue kernel: In-situ OAM (IOAM) with IPv6
+Nov 28 04:47:08 sysrescue kernel: NET: Registered PF_PACKET protocol family
+Nov 28 04:47:08 sysrescue kernel: ENERGY_PERF_BIAS: Set to 'normal', was 'performance'
+Nov 28 04:47:08 sysrescue kernel: microcode: Current revision: 0x000000be
+Nov 28 04:47:08 sysrescue kernel: microcode: Updated early from: 0x000000a6
+Nov 28 04:47:08 sysrescue kernel: resctrl: L2 allocation detected
+Nov 28 04:47:08 sysrescue kernel: IPI shorthand broadcast: enabled
+Nov 28 04:47:08 sysrescue kernel: sched_clock: Marking stable (1180001356, 7132008)->(1213182931, -26049567)
+Nov 28 04:47:08 sysrescue kernel: registered taskstats version 1
+Nov 28 04:47:08 sysrescue kernel: Loading compiled-in X.509 certificates
+Nov 28 04:47:08 sysrescue kernel: input: AT Translated Set 2 keyboard as /devices/platform/i8042/serio0/input/input3
+Nov 28 04:47:08 sysrescue kernel: usb 3-3: new high-speed USB device number 2 using xhci_hcd
+Nov 28 04:47:08 sysrescue kernel: Freeing initrd memory: 196536K
+Nov 28 04:47:08 sysrescue kernel: Loaded X.509 cert 'Build time autogenerated kernel key: 2636588eaac6de2918cfd7be0b0eca4bd83546ad'
+Nov 28 04:47:08 sysrescue kernel: zswap: loaded using pool zstd
+Nov 28 04:47:08 sysrescue kernel: Demotion targets for Node 0: null
+Nov 28 04:47:08 sysrescue kernel: Key type .fscrypt registered
+Nov 28 04:47:08 sysrescue kernel: Key type fscrypt-provisioning registered
+Nov 28 04:47:08 sysrescue kernel: Btrfs loaded, zoned=yes, fsverity=yes
+Nov 28 04:47:08 sysrescue kernel: Key type big_key registered
+Nov 28 04:47:08 sysrescue kernel: integrity: Loading X.509 certificate: UEFI:db
+Nov 28 04:47:08 sysrescue kernel: integrity: Loaded X.509 cert 'Microsoft Windows Production PCA 2011: a92902398e16c49778cd90f99e4f9ae17c55af53'
+Nov 28 04:47:08 sysrescue kernel: integrity: Loading X.509 certificate: UEFI:db
+Nov 28 04:47:08 sysrescue kernel: integrity: Loaded X.509 cert 'Dynabook Inc. Utility CA 2019: 6cab1b7b1c066ea9423493a8c65dcd1e'
+Nov 28 04:47:08 sysrescue kernel: integrity: Loading X.509 certificate: UEFI:db
+Nov 28 04:47:08 sysrescue kernel: integrity: Loaded X.509 cert 'Microsoft Corporation: Windows UEFI CA 2023: aefc5fbbbe055d8f8daa585473499417ab5a5272'
+Nov 28 04:47:08 sysrescue kernel: PM:   Magic number: 2:793:768
+Nov 28 04:47:08 sysrescue kernel: RAS: Correctable Errors collector initialized.
+Nov 28 04:47:08 sysrescue kernel: clk: Disabling unused clocks
+Nov 28 04:47:08 sysrescue kernel: PM: genpd: Disabling unused power domains
+Nov 28 04:47:08 sysrescue kernel: Freeing unused decrypted memory: 2028K
+Nov 28 04:47:08 sysrescue kernel: Freeing unused kernel image (initmem) memory: 4772K
+Nov 28 04:47:08 sysrescue kernel: Write protecting the kernel read-only data: 40960k
+Nov 28 04:47:08 sysrescue kernel: Freeing unused kernel image (text/rodata gap) memory: 1008K
+Nov 28 04:47:08 sysrescue kernel: Freeing unused kernel image (rodata/data gap) memory: 1944K
+Nov 28 04:47:08 sysrescue kernel: x86/mm: Checked W+X mappings: passed, no W+X pages found.
+Nov 28 04:47:08 sysrescue kernel: rodata_test: all tests were successful
+Nov 28 04:47:08 sysrescue kernel: Run /init as init process
+Nov 28 04:47:08 sysrescue kernel:   with arguments:
+Nov 28 04:47:08 sysrescue kernel:     /init
+Nov 28 04:47:08 sysrescue kernel:   with environment:
+Nov 28 04:47:08 sysrescue kernel:     HOME=/
+Nov 28 04:47:08 sysrescue kernel:     TERM=linux
+Nov 28 04:47:08 sysrescue kernel:     archisobasedir=sysresccd
+Nov 28 04:47:08 sysrescue kernel:     archisolabel=RESCUE1303
+Nov 28 04:47:08 sysrescue kernel: fbcon: Taking over console
+Nov 28 04:47:08 sysrescue kernel: Console: switching to colour frame buffer device 80x30
+Nov 28 04:47:08 sysrescue kernel: pps_core: LinuxPPS API ver. 1 registered
+Nov 28 04:47:08 sysrescue kernel: pps_core: Software ver. 5.3.6 - Copyright 2005-2007 Rodolfo Giometti <<EMAIL>>
+Nov 28 04:47:08 sysrescue kernel: PTP clock support registered
+Nov 28 04:47:08 sysrescue kernel: ACPI: bus type thunderbolt registered
+Nov 28 04:47:08 sysrescue kernel: thunderbolt 0000:00:0d.2: enabling device (0000 -> 0002)
+Nov 28 04:47:08 sysrescue kernel: rtsx_pci 0000:57:00.0: enabling device (0000 -> 0002)
+Nov 28 04:47:08 sysrescue kernel: intel-lpss 0000:00:15.0: enabling device (0004 -> 0006)
+Nov 28 04:47:08 sysrescue kernel: idma64 idma64.0: Found Intel integrated DMA 64-bit
+Nov 28 04:47:08 sysrescue kernel: Key type psk registered
+Nov 28 04:47:08 sysrescue kernel: e1000e: Intel(R) PRO/1000 Network Driver
+Nov 28 04:47:08 sysrescue kernel: e1000e: Copyright(c) 1999 - 2015 Intel Corporation.
+Nov 28 04:47:08 sysrescue kernel: e1000e 0000:00:1f.6: Interrupt Throttling Rate (ints/sec) set to dynamic conservative mode
+Nov 28 04:47:08 sysrescue kernel: nvme 0000:58:00.0: platform quirk: setting simple suspend
+Nov 28 04:47:08 sysrescue kernel: nvme nvme0: pci function 0000:58:00.0
+Nov 28 04:47:08 sysrescue kernel: nvme nvme0: D3 entry latency set to 8 seconds
+Nov 28 04:47:08 sysrescue kernel: nvme nvme0: allocated 64 MiB host memory buffer (16 segments).
+Nov 28 04:47:08 sysrescue kernel: nvme nvme0: 8/0/0 default/read/poll queues
+Nov 28 04:47:08 sysrescue kernel:  nvme0n1: p1 p2
+Nov 28 04:47:08 sysrescue kernel: e1000e 0000:00:1f.6 0000:00:1f.6 (uninitialized): registered PHC clock
+Nov 28 04:47:08 sysrescue kernel: e1000e 0000:00:1f.6 eth0: (PCI Express:2.5GT/s:Width x1) <MAC>
+Nov 28 04:47:08 sysrescue kernel: e1000e 0000:00:1f.6 eth0: Intel(R) PRO/1000 Network Connection
+Nov 28 04:47:08 sysrescue kernel: e1000e 0000:00:1f.6 eth0: MAC: 14, PHY: 12, PBA No: FFFFFF-0FF
+Nov 28 04:47:08 sysrescue kernel: i915 0000:00:02.0: [drm] Found tigerlake/uy (device ID 9a49) integrated display version 12.00 stepping C0
+Nov 28 04:47:08 sysrescue kernel: i915 0000:00:02.0: [drm] VT-d active for gfx access
+Nov 28 04:47:08 sysrescue kernel: Console: switching to colour dummy device 80x25
+Nov 28 04:47:08 sysrescue kernel: i915 0000:00:02.0: vgaarb: deactivate vga console
+Nov 28 04:47:08 sysrescue kernel: i915 0000:00:02.0: [drm] Using Transparent Hugepages
+Nov 28 04:47:08 sysrescue kernel: i915 0000:00:02.0: vgaarb: VGA decodes changed: olddecodes=io+mem,decodes=io+mem:owns=io+mem
+Nov 28 04:47:08 sysrescue kernel: i915 0000:00:02.0: [drm] Finished loading DMC firmware i915/tgl_dmc_ver2_12.bin (v2.12)
+Nov 28 04:47:08 sysrescue kernel: i915 0000:00:02.0: [drm] Protected Xe Path (PXP) protected content support initialized
+Nov 28 04:47:08 sysrescue kernel: i915 0000:00:02.0: [drm] Registered 4 planes with drm panic
+Nov 28 04:47:08 sysrescue kernel: [drm] Initialized i915 1.6.0 for 0000:00:02.0 on minor 1
+Nov 28 04:47:08 sysrescue kernel: ACPI: video: Video Device [GFX0] (multi-head: yes  rom: no  post: no)
+Nov 28 04:47:08 sysrescue kernel: input: Video Bus as /devices/LNXSYSTM:00/LNXSYBUS:00/PNP0A08:00/LNXVIDEO:00/input/input4
+Nov 28 04:47:08 sysrescue kernel: fbcon: i915drmfb (fb0) is primary device
+Nov 28 04:47:08 sysrescue kernel: mmc0: new UHS-I speed SDR104 SDHC card at address b368
+Nov 28 04:47:08 sysrescue kernel: mmcblk0: mmc0:b368 SDABC 29.1 GiB
+Nov 28 04:47:08 sysrescue kernel:  mmcblk0: p1
+Nov 28 04:47:08 sysrescue kernel: Console: switching to colour frame buffer device 240x67
+Nov 28 04:47:08 sysrescue kernel: i915 0000:00:02.0: [drm] fb0: i915drmfb frame buffer device
+Nov 28 04:47:08 sysrescue kernel: usb 3-3: device descriptor read/64, error -110
+Nov 28 04:47:08 sysrescue kernel: usb 3-3: New USB device found, idVendor=abcd, idProduct=1234, bcdDevice= 1.00
+Nov 28 04:47:08 sysrescue kernel: usb 3-3: New USB device strings: Mfr=1, Product=2, SerialNumber=<REDACTED>
+Nov 28 04:47:08 sysrescue kernel: usb 3-3: Product: UDisk           
+Nov 28 04:47:08 sysrescue kernel: usb 3-3: Manufacturer: General 
+Nov 28 04:47:08 sysrescue kernel: usb 3-3: SerialNumber: <SERIAL>
+Nov 28 04:47:08 sysrescue kernel: usb 3-4: new high-speed USB device number 3 using xhci_hcd
+Nov 28 04:47:08 sysrescue kernel: usb 3-4: New USB device found, idVendor=18d1, idProduct=4ee7, bcdDevice= 4.14
+Nov 28 04:47:08 sysrescue kernel: usb 3-4: New USB device strings: Mfr=1, Product=2, SerialNumber=<REDACTED>
+Nov 28 04:47:08 sysrescue kernel: usb 3-4: Product: <PHONE>
+Nov 28 04:47:08 sysrescue kernel: usb 3-4: Manufacturer: Xiaomi
+Nov 28 04:47:08 sysrescue kernel: usb 3-4: SerialNumber: <SERIAL>
+Nov 28 04:47:08 sysrescue kernel: usb 3-6: new high-speed USB device number 4 using xhci_hcd
+Nov 28 04:47:08 sysrescue kernel: usb 3-6: New USB device found, idVendor=04f2, idProduct=b6ef, bcdDevice=32.82
+Nov 28 04:47:08 sysrescue kernel: usb 3-6: New USB device strings: Mfr=1, Product=2, SerialNumber=<REDACTED>
+Nov 28 04:47:08 sysrescue kernel: usb 3-6: Product: Web Camera - HD
+Nov 28 04:47:08 sysrescue kernel: usb 3-6: Manufacturer: Chicony
+Nov 28 04:47:08 sysrescue kernel: usb 3-7: new full-speed USB device number 5 using xhci_hcd
+Nov 28 04:47:08 sysrescue kernel: usb 3-7: New USB device found, idVendor=06cb, idProduct=00d4, bcdDevice= 0.00
+Nov 28 04:47:08 sysrescue kernel: usb 3-7: New USB device strings: Mfr=0, Product=0, SerialNumber=<REDACTED>
+Nov 28 04:47:08 sysrescue kernel: usb 3-7: SerialNumber: <SERIAL>
+Nov 28 04:47:08 sysrescue kernel: usb 3-10: new full-speed USB device number 6 using xhci_hcd
+Nov 28 04:47:08 sysrescue kernel: usb 3-10: New USB device found, idVendor=8087, idProduct=0026, bcdDevice= 0.02
+Nov 28 04:47:08 sysrescue kernel: usb 3-10: New USB device strings: Mfr=0, Product=0, SerialNumber=<REDACTED>
+Nov 28 04:47:08 sysrescue kernel: usb-storage 3-3:1.0: USB Mass Storage device detected
+Nov 28 04:47:08 sysrescue kernel: scsi host0: usb-storage 3-3:1.0
+Nov 28 04:47:08 sysrescue kernel: usb-storage 3-4:1.0: USB Mass Storage device detected
+Nov 28 04:47:08 sysrescue kernel: scsi host1: usb-storage 3-4:1.0
+Nov 28 04:47:08 sysrescue kernel: usbcore: registered new interface driver usb-storage
+Nov 28 04:47:08 sysrescue kernel: usbcore: registered new interface driver uas
+Nov 28 04:47:08 sysrescue kernel: Key type trusted registered
+Nov 28 04:47:08 sysrescue kernel: Key type encrypted registered
+Nov 28 04:47:08 sysrescue kernel: device-mapper: uevent: version 1.0.3
+Nov 28 04:47:08 sysrescue kernel: device-mapper: ioctl: 4.50.0-ioctl (2025-04-28) initialised: <EMAIL>
+Nov 28 04:47:08 sysrescue kernel: scsi 0:0:0:0: Direct-Access     General  UDisk            5.00 PQ: 0 ANSI: 2
+Nov 28 04:47:08 sysrescue kernel: scsi 1:0:0:0: Direct-Access     DSH Mobi le UMS                PQ: 0 ANSI: 2
+Nov 28 04:47:08 sysrescue kernel: sd 1:0:0:0: Power-on or device reset occurred
+Nov 28 04:47:08 sysrescue kernel: sd 1:0:0:0: [sdb] 67108864 512-byte logical blocks: (34.4 GB/32.0 GiB)
+Nov 28 04:47:08 sysrescue kernel: sd 1:0:0:0: [sdb] Write Protect is off
+Nov 28 04:47:08 sysrescue kernel: sd 1:0:0:0: [sdb] Mode Sense: 0f 00 00 00
+Nov 28 04:47:08 sysrescue kernel: sd 1:0:0:0: [sdb] Write cache: enabled, read cache: enabled, doesn't support DPO or FUA
+Nov 28 04:47:08 sysrescue kernel: sd 0:0:0:0: [sda] 7864320 512-byte logical blocks: (4.03 GB/3.75 GiB)
+Nov 28 04:47:08 sysrescue kernel: sd 0:0:0:0: [sda] Write Protect is off
+Nov 28 04:47:08 sysrescue kernel: sd 0:0:0:0: [sda] Mode Sense: 0b 00 00 08
+Nov 28 04:47:08 sysrescue kernel: sd 0:0:0:0: [sda] No Caching mode page found
+Nov 28 04:47:08 sysrescue kernel: sd 0:0:0:0: [sda] Assuming drive cache: write through
+Nov 28 04:47:08 sysrescue kernel:  sdb:
+Nov 28 04:47:08 sysrescue kernel: sd 1:0:0:0: [sdb] Attached SCSI removable disk
+Nov 28 04:47:08 sysrescue kernel:  sda: sda1 sda2
+Nov 28 04:47:08 sysrescue kernel: sd 0:0:0:0: [sda] Attached SCSI removable disk
+Nov 28 04:47:08 sysrescue kernel: ISO 9660 Extensions: RRIP_1991A
+Nov 28 04:47:08 sysrescue kernel: loop: module loaded
+Nov 28 04:47:08 sysrescue kernel: loop0: detected capacity change from 0 to 2352304
+Nov 28 04:47:08 sysrescue kernel: squashfs: version 4.0 (2009/01/31) Phillip Lougher
+Nov 28 04:47:08 sysrescue kernel: overlayfs: "xino" feature enabled using 2 upper inode bits.
+Nov 28 04:47:08 sysrescue systemd[1]: systemd 262.1-1-arch running in system mode (+PAM +AUDIT -SELINUX +APPARMOR -IMA +IPE +SMACK +SECCOMP +GNUTLS +OPENSSL +ACL +BLKID +CURL +ELFUTILS +FIDO2 +IDN2 +KMOD +LIBCRYPTSETUP +LIBCRYPTSETUP_PLUGINS +LIBFDISK +PCRE2 +PWQUALITY +P11KIT +QRENCODE +TPM2 +BZIP2 +LZ4 +XZ +ZLIB +ZSTD +BPF_FRAMEWORK +BTF +XKBCOMMON +UTMP +LIBARCHIVE)
+Nov 28 04:47:08 sysrescue systemd[1]: Detected architecture x86-64.
+Nov 28 04:47:08 sysrescue systemd[1]: Initializing machine ID from random generator.
+Nov 28 04:47:08 sysrescue systemd[1]: Hostname set to <sysrescue>.
+Nov 28 04:47:08 sysrescue systemd[1]: bpf-restrict-fs: LSM BPF program attached
+Nov 28 04:47:08 sysrescue systemd[1]: Queued start job for default target Multi-User System.
+Nov 28 04:47:08 sysrescue systemd[1]: Created slice Slice /system/dirmngr.
+Nov 28 04:47:08 sysrescue systemd[1]: Created slice Slice /system/getty.
+Nov 28 04:47:08 sysrescue systemd[1]: Created slice Slice /system/gpg-agent.
+Nov 28 04:47:08 sysrescue systemd[1]: Created slice Slice /system/gpg-agent-browser.
+Nov 28 04:47:08 sysrescue systemd[1]: Created slice Slice /system/gpg-agent-extra.
+Nov 28 04:47:08 sysrescue systemd[1]: Created slice Slice /system/gpg-agent-ssh.
+Nov 28 04:47:08 sysrescue systemd[1]: Created slice Slice /system/keyboxd.
+Nov 28 04:47:08 sysrescue systemd[1]: Created slice Slice /system/modprobe.
+Nov 28 04:47:08 sysrescue systemd[1]: Created slice User and Session Slice.
+Nov 28 04:47:08 sysrescue systemd[1]: Started Dispatch Password Requests to Console Directory Watch.
+Nov 28 04:47:08 sysrescue systemd[1]: Started Forward Password Requests to Wall Directory Watch.
+Nov 28 04:47:08 sysrescue systemd[1]: Set up automount Arbitrary Executable File Formats File System Automount Point.
+Nov 28 04:47:08 sysrescue systemd[1]: Reached target Local dm-clone Devices.
+Nov 28 04:47:08 sysrescue systemd[1]: Reached target Image Downloads.
+Nov 28 04:47:08 sysrescue systemd[1]: Reached target Local Integrity Protected Volumes.
+Nov 28 04:47:08 sysrescue systemd[1]: Reached target Path Units.
+Nov 28 04:47:08 sysrescue systemd[1]: Reached target Remote File Systems.
+Nov 28 04:47:08 sysrescue systemd[1]: Reached target Slice Units.
+Nov 28 04:47:08 sysrescue systemd[1]: Reached target Swaps.
+Nov 28 04:47:08 sysrescue systemd[1]: Reached target Local Verity Protected Volumes.
+Nov 28 04:47:08 sysrescue systemd[1]: Listening on Device-mapper event daemon FIFOs.
+Nov 28 04:47:08 sysrescue systemd[1]: Listening on LVM2 poll daemon socket.
+Nov 28 04:47:08 sysrescue systemd[1]: Listening on Query the User Interactively for a Password.
+Nov 28 04:47:08 sysrescue systemd[1]: Listening on Process Core Dump Socket.
+Nov 28 04:47:08 sysrescue systemd[1]: Listening on Credential Encryption/Decryption.
+Nov 28 04:47:08 sysrescue systemd[1]: Listening on Disk Encryption Enrollment Service Socket.
+Nov 28 04:47:08 sysrescue systemd[1]: Listening on Factory Reset Management.
+Nov 28 04:47:08 sysrescue systemd[1]: Listening on Hostname Service Socket.
+Nov 28 04:47:08 sysrescue systemd[1]: Listening on Journal Socket (/dev/log).
+Nov 28 04:47:08 sysrescue systemd[1]: Listening on Journal Sockets.
+Nov 28 04:47:08 sysrescue systemd[1]: Listening on Console Output Muting Service Socket.
+Nov 28 04:47:08 sysrescue systemd[1]: TPM PCR Measurements skipped, unmet condition check ConditionSecurity=measured-os
+Nov 28 04:47:08 sysrescue systemd[1]: Make TPM PCR Policy skipped, unmet condition check ConditionSecurity=measured-uki
+Nov 28 04:47:08 sysrescue systemd[1]: Listening on Disk Repartitioning Service Socket.
+Nov 28 04:47:08 sysrescue systemd[1]: Listening on Simple Block Device Backed Storage Provider.
+Nov 28 04:47:08 sysrescue systemd[1]: Listening on Simple File System Backed Storage Provider.
+Nov 28 04:47:08 sysrescue systemd[1]: Listening on System Install Tool.
+Nov 28 04:47:08 sysrescue systemd[1]: Listening on System Updates.
+Nov 28 04:47:08 sysrescue systemd[1]: Listening on udev Kernel Socket.
+Nov 28 04:47:08 sysrescue systemd[1]: Listening on udev Varlink Socket.
+Nov 28 04:47:08 sysrescue systemd[1]: Listening on User Database Manager Socket.
+Nov 28 04:47:08 sysrescue systemd[1]: Mounting Huge Pages File System...
+Nov 28 04:47:08 sysrescue systemd[1]: Mounting POSIX Message Queue File System...
+Nov 28 04:47:08 sysrescue systemd[1]: Mounting Kernel Debug File System...
+Nov 28 04:47:08 sysrescue systemd[1]: Mounting Kernel Trace File System...
+Nov 28 04:47:08 sysrescue systemd[1]: Mounting Temporary Directory /tmp...
+Nov 28 04:47:08 sysrescue systemd[1]: Starting Create List of Static Device Nodes...
+Nov 28 04:47:08 sysrescue systemd[1]: Starting Monitoring of LVM2 mirrors, snapshots etc. using dmeventd or progress polling...
+Nov 28 04:47:08 sysrescue systemd[1]: Load Kernel Module configfs skipped, unmet condition check ConditionKernelModuleLoaded=!configfs
+Nov 28 04:47:08 sysrescue systemd[1]: Mounting Kernel Configuration File System...
+Nov 28 04:47:08 sysrescue systemd[1]: Load Kernel Module drm skipped, unmet condition check ConditionKernelModuleLoaded=!drm
+Nov 28 04:47:08 sysrescue systemd[1]: Load Kernel Module fuse skipped, unmet condition check ConditionKernelModuleLoaded=!fuse
+Nov 28 04:47:08 sysrescue systemd[1]: Mounting FUSE Control File System...
+Nov 28 04:47:08 sysrescue systemd[1]: Clear Stale Hibernate Storage Info skipped, unmet condition check ConditionPathExists=/sys/firmware/efi/efivars/HibernateLocation-<UUID>
+Nov 28 04:47:08 sysrescue systemd[1]: Starting Journal Service...
+Nov 28 04:47:08 sysrescue systemd[1]: Starting Load Kernel Modules...
+Nov 28 04:47:08 sysrescue systemd[1]: TPM PCR Machine ID Measurement skipped, unmet condition check ConditionSecurity=measured-os
+Nov 28 04:47:08 sysrescue systemd[1]: TPM PCR OS Separator skipped, unmet condition check ConditionSecurity=measured-os
+Nov 28 04:47:08 sysrescue systemd[1]: Starting Remount Root and Kernel File Systems...
+Nov 28 04:47:08 sysrescue systemd[1]: Early TPM SRK Setup skipped, unmet condition check ConditionSecurity=measured-os
+Nov 28 04:47:08 sysrescue systemd[1]: TPM PCR NvPCR Initialization Separator skipped, unmet condition check ConditionPathExists=/etc/initrd-release
+Nov 28 04:47:08 sysrescue systemd[1]: Reached target Local Encrypted Volumes.
+Nov 28 04:47:08 sysrescue systemd[1]: TPM NvPCR Product ID Measurement skipped, unmet condition check ConditionSecurity=measured-os
+Nov 28 04:47:08 sysrescue systemd[1]: Starting Load udev Rules from Credentials...
+Nov 28 04:47:08 sysrescue systemd[1]: Starting Coldplug All udev Devices...
+Nov 28 04:47:08 sysrescue systemd[1]: Finished Create List of Static Device Nodes.
+Nov 28 04:47:08 sysrescue systemd-journald[397]: Collecting audit messages is disabled.
+Nov 28 04:47:08 sysrescue systemd[1]: Started Journal Service.
+Nov 28 04:47:08 sysrescue kernel: sd 0:0:0:0: Attached scsi generic sg0 type 0
+Nov 28 04:47:08 sysrescue kernel: sd 1:0:0:0: Attached scsi generic sg1 type 0
+Nov 28 04:47:08 sysrescue systemd-journald[397]: Received client request to flush runtime journal.
+Nov 28 04:47:08 sysrescue kernel: e1000e 0000:00:1f.6 eno2: renamed from eth0
+Nov 28 04:47:09 sysrescue kernel: EDAC igen6: v2.5.1
+Nov 28 04:47:09 sysrescue kernel: input: PC Speaker as /devices/platform/pcspkr/input/input5
+Nov 28 04:47:09 sysrescue kernel: input: 3030303142534F54:00 06CB:CE46 Mouse as /devices/pci0000:00/0000:00:15.0/i2c_designware.0/i2c-0/i2c-3030303142534F54:00/0018:06CB:CE46.0001/input/input6
+Nov 28 04:47:09 sysrescue kernel: input: 3030303142534F54:00 06CB:CE46 Touchpad as /devices/pci0000:00/0000:00:15.0/i2c_designware.0/i2c-0/i2c-3030303142534F54:00/0018:06CB:CE46.0001/input/input7
+Nov 28 04:47:09 sysrescue kernel: hid-generic 0018:06CB:CE46.0001: input,hidraw0: I2C HID v1.00 Mouse [3030303142534F54:00 06CB:CE46] on i2c-3030303142534F54:00
+Nov 28 04:47:09 sysrescue kernel: mei_me 0000:00:16.0: enabling device (0000 -> 0002)
+Nov 28 04:47:09 sysrescue kernel: spi-nor spi0.0: supply vcc not found, using dummy regulator
+Nov 28 04:47:09 sysrescue kernel: intel_pmc_core INT33A1:00:  initialized
+Nov 28 04:47:09 sysrescue kernel: cfg80211: Loading compiled-in X.509 certificates for regulatory database
+Nov 28 04:47:09 sysrescue kernel: Loaded X.509 cert 'sforshee: 00b28ddf47aef9cea7'
+Nov 28 04:47:09 sysrescue kernel: Loaded X.509 cert 'wens: 61c038651aabdcf94bd0ac7ff06c7248db18c600'
+Nov 28 04:47:09 sysrescue kernel: toshiba_acpi: Toshiba Laptop ACPI Extras version 0.24
+Nov 28 04:47:09 sysrescue kernel: toshiba_acpi: Unable to query Hotkey Event Type
+Nov 28 04:47:09 sysrescue kernel: input: Toshiba input device as /devices/LNXSYSTM:00/LNXSYBUS:00/TOS6208:00/input/input9
+Nov 28 04:47:09 sysrescue kernel: Bluetooth: Core ver 2.22
+Nov 28 04:47:09 sysrescue kernel: NET: Registered PF_BLUETOOTH protocol family
+Nov 28 04:47:09 sysrescue kernel: Bluetooth: HCI device and connection manager initialized
+Nov 28 04:47:09 sysrescue kernel: Bluetooth: HCI socket layer initialized
+Nov 28 04:47:09 sysrescue kernel: Bluetooth: L2CAP socket layer initialized
+Nov 28 04:47:09 sysrescue kernel: Bluetooth: SCO socket layer initialized
+Nov 28 04:47:09 sysrescue kernel: i801_smbus 0000:00:1f.4: SPD Write Disable is set
+Nov 28 04:47:09 sysrescue kernel: i801_smbus 0000:00:1f.4: SMBus using PCI interrupt
+Nov 28 04:47:09 sysrescue kernel: resource: resource sanity check: requesting [mem 0x00000000fedc0000-0x00000000fedcdfff], which spans more than pnp 00:02 [mem 0xfedc0000-0xfedc7fff]
+Nov 28 04:47:09 sysrescue kernel: caller uncore_get_box_mmio_addr+0xe6/0x150 [intel_uncore] mapping multiple BARs
+Nov 28 04:47:09 sysrescue kernel: Creating 1 MTD partitions on "0000:00:1f.5":
+Nov 28 04:47:09 sysrescue kernel: 0x000000000000-0x000002000000 : "BIOS"
+Nov 28 04:47:09 sysrescue kernel: mc: Linux media interface: v0.10
+Nov 28 04:47:09 sysrescue kernel: toshiba_acpi: Supported laptop features: hotkeys fan usb-sleep-charge usb-rapid-charge panel-power-on cooling-method battery-charge-mode
+Nov 28 04:47:09 sysrescue kernel: ACPI: battery: new hook: Toshiba Battery Extension
+Nov 28 04:47:09 sysrescue kernel: videodev: Linux video capture interface: v2.00
+Nov 28 04:47:09 sysrescue kernel: input: 3030303142534F54:00 06CB:CE46 Mouse as /devices/pci0000:00/0000:00:15.0/i2c_designware.0/i2c-0/i2c-3030303142534F54:00/0018:06CB:CE46.0001/input/input10
+Nov 28 04:47:09 sysrescue kernel: input: 3030303142534F54:00 06CB:CE46 Touchpad as /devices/pci0000:00/0000:00:15.0/i2c_designware.0/i2c-0/i2c-3030303142534F54:00/0018:06CB:CE46.0001/input/input11
+Nov 28 04:47:09 sysrescue kernel: hid-multitouch 0018:06CB:CE46.0001: input,hidraw0: I2C HID v1.00 Mouse [3030303142534F54:00 06CB:CE46] on i2c-3030303142534F54:00
+Nov 28 04:47:09 sysrescue kernel: mei_hdcp 0000:00:16.0-<UUID>: bound 0000:00:02.0 (ops i915_hdcp_ops [i915])
+Nov 28 04:47:09 sysrescue kernel: mei_pxp 0000:00:16.0-<UUID>: bound 0000:00:02.0 (ops i915_pxp_tee_component_ops [i915])
+Nov 28 04:47:09 sysrescue kernel: RAPL PMU: API unit is 2^-32 Joules, 4 fixed counters, 655360 ms ovfl timer
+Nov 28 04:47:09 sysrescue kernel: RAPL PMU: hw unit of domain pp0-core 2^-14 Joules
+Nov 28 04:47:09 sysrescue kernel: RAPL PMU: hw unit of domain package 2^-14 Joules
+Nov 28 04:47:09 sysrescue kernel: RAPL PMU: hw unit of domain pp1-gpu 2^-14 Joules
+Nov 28 04:47:09 sysrescue kernel: RAPL PMU: hw unit of domain psys 2^-14 Joules
+Nov 28 04:47:09 sysrescue kernel: mousedev: PS/2 mouse device common for all mice
+Nov 28 04:47:09 sysrescue kernel: iwlwifi 0000:00:14.3: enabling device (0000 -> 0002)
+Nov 28 04:47:09 sysrescue kernel: usbcore: registered new interface driver btusb
+Nov 28 04:47:09 sysrescue kernel: iwlwifi 0000:00:14.3: Detected crf-id 0x3617, cnv-id 0x20000302 wfpm id 0x80000000
+Nov 28 04:47:09 sysrescue kernel: iwlwifi 0000:00:14.3: PCI dev a0f0/0074, rev=0x351, rfid=0x10a100
+Nov 28 04:47:09 sysrescue kernel: iwlwifi 0000:00:14.3: Detected Intel(R) Wi-Fi 6 AX201 160MHz
+Nov 28 04:47:09 sysrescue kernel: Bluetooth: hci0: Bootloader revision 0.4 build 0 week 30 2018
+Nov 28 04:47:09 sysrescue kernel: Bluetooth: hci0: Device revision is 2
+Nov 28 04:47:09 sysrescue kernel: Bluetooth: hci0: Secure boot is enabled
+Nov 28 04:47:09 sysrescue kernel: Bluetooth: hci0: OTP lock is enabled
+Nov 28 04:47:09 sysrescue kernel: Bluetooth: hci0: API lock is enabled
+Nov 28 04:47:09 sysrescue kernel: Bluetooth: hci0: Debug lock is disabled
+Nov 28 04:47:09 sysrescue kernel: Bluetooth: hci0: Minimum firmware build 1 week 10 2014
+Nov 28 04:47:09 sysrescue kernel: uvcvideo 3-6:1.0: Found UVC 1.00 device Web Camera - HD (04f2:b6ef)
+Nov 28 04:47:09 sysrescue kernel: usbcore: registered new interface driver uvcvideo
+Nov 28 04:47:09 sysrescue kernel: typec port0: bound usb3-port1 (ops connector_ops)
+Nov 28 04:47:09 sysrescue kernel: typec port0: bound usb2-port1 (ops connector_ops)
+Nov 28 04:47:09 sysrescue kernel: Bluetooth: hci0: Found device firmware: intel/ibt-19-0-4.sfi
+Nov 28 04:47:09 sysrescue kernel: Bluetooth: hci0: Boot Address: 0x24800
+Nov 28 04:47:09 sysrescue kernel: Bluetooth: hci0: Firmware Version: 83-7.26
+Nov 28 04:47:10 sysrescue kernel: iTCO_vendor_support: vendor-support=0
+Nov 28 04:47:10 sysrescue kernel: iTCO_wdt iTCO_wdt: Found a Intel PCH TCO device (Version=6, TCOBASE=0x0400)
+Nov 28 04:47:10 sysrescue kernel: iTCO_wdt iTCO_wdt: initialized. heartbeat=30 sec (nowayout=0)
+Nov 28 04:47:10 sysrescue kernel: iwlwifi 0000:00:14.3: loaded firmware version 77.563a6e92.0 QuZ-a0-hr-b0-77.ucode op_mode iwlmvm
+Nov 28 04:47:10 sysrescue kernel: typec port1: bound usb3-port2 (ops connector_ops)
+Nov 28 04:47:10 sysrescue kernel: typec port1: bound usb2-port2 (ops connector_ops)
+Nov 28 04:47:11 sysrescue kernel: snd_soc_avs 0000:00:1f.3: Digital mics found on Skylake+ platform, using SOF driver
+Nov 28 04:47:11 sysrescue kernel: intel_tcc_cooling: TCC Offset locked
+Nov 28 04:47:11 sysrescue kernel: intel_rapl_msr: PL4 support detected.
+Nov 28 04:47:11 sysrescue kernel: intel_rapl_common: Found RAPL domain package
+Nov 28 04:47:11 sysrescue kernel: intel_rapl_common: Found RAPL domain core
+Nov 28 04:47:11 sysrescue kernel: intel_rapl_common: Found RAPL domain uncore
+Nov 28 04:47:11 sysrescue kernel: intel_rapl_common: Found RAPL domain psys
+Nov 28 04:47:11 sysrescue kernel: iwlwifi 0000:00:14.3: Detected RF HR B3, rfid=0x10a100
+Nov 28 04:47:11 sysrescue kernel: iwlwifi 0000:00:14.3: base HW address: <MAC>
+Nov 28 04:47:11 sysrescue kernel: iwlwifi 0000:00:14.3 wlo1: renamed from wlan0
+Nov 28 04:47:11 sysrescue kernel: sof-audio-pci-intel-tgl 0000:00:1f.3: enabling device (0000 -> 0002)
+Nov 28 04:47:11 sysrescue kernel: sof-audio-pci-intel-tgl 0000:00:1f.3: DSP detected with PCI class/subclass/prog-if 0x040100
+Nov 28 04:47:11 sysrescue kernel: sof-audio-pci-intel-tgl 0000:00:1f.3: bound 0000:00:02.0 (ops intel_audio_component_bind_ops [i915])
+Nov 28 04:47:11 sysrescue kernel: sof-audio-pci-intel-tgl 0000:00:1f.3: use msi interrupt mode
+Nov 28 04:47:11 sysrescue kernel: sof-audio-pci-intel-tgl 0000:00:1f.3: hda codecs found, mask 5
+Nov 28 04:47:11 sysrescue kernel: sof-audio-pci-intel-tgl 0000:00:1f.3: using HDA machine driver skl_hda_dsp_generic now
+Nov 28 04:47:11 sysrescue kernel: sof-audio-pci-intel-tgl 0000:00:1f.3: BT link detected in NHLT tables: 0x0
+Nov 28 04:47:11 sysrescue kernel: sof-audio-pci-intel-tgl 0000:00:1f.3: DMICs detected in NHLT tables: 2
+Nov 28 04:47:11 sysrescue kernel: sof-audio-pci-intel-tgl 0000:00:1f.3: SOF firmware and/or topology file not found.
+Nov 28 04:47:11 sysrescue kernel: sof-audio-pci-intel-tgl 0000:00:1f.3: Supported default profiles
+Nov 28 04:47:11 sysrescue kernel: sof-audio-pci-intel-tgl 0000:00:1f.3: - ipc type 0 (Requested):
+Nov 28 04:47:11 sysrescue kernel: sof-audio-pci-intel-tgl 0000:00:1f.3:  Firmware file: intel/sof/sof-tgl.ri
+Nov 28 04:47:11 sysrescue kernel: sof-audio-pci-intel-tgl 0000:00:1f.3:  Topology file: intel/sof-tplg/sof-hda-generic-2ch.tplg
+Nov 28 04:47:11 sysrescue kernel: sof-audio-pci-intel-tgl 0000:00:1f.3: Check if you have 'sof-firmware' package installed.
+Nov 28 04:47:11 sysrescue kernel: sof-audio-pci-intel-tgl 0000:00:1f.3: Optionally it can be manually downloaded from:
+Nov 28 04:47:11 sysrescue kernel: sof-audio-pci-intel-tgl 0000:00:1f.3:    https://github.com/thesofproject/sof-bin/
+Nov 28 04:47:11 sysrescue kernel: sof-audio-pci-intel-tgl 0000:00:1f.3: error: sof_probe_work failed err: -2
+Nov 28 04:47:11 sysrescue kernel: Bluetooth: hci0: Waiting for firmware download to complete
+Nov 28 04:47:11 sysrescue kernel: Bluetooth: hci0: Firmware loaded in 1786702 usecs
+Nov 28 04:47:11 sysrescue kernel: Bluetooth: hci0: Waiting for device to boot
+Nov 28 04:47:11 sysrescue kernel: Bluetooth: hci0: Device booted in 14729 usecs
+Nov 28 04:47:11 sysrescue kernel: Bluetooth: hci0: Found Intel DDC parameters: intel/ibt-19-0-4.ddc
+Nov 28 04:47:11 sysrescue kernel: Bluetooth: hci0: Applying Intel DDC parameters completed
+Nov 28 04:47:11 sysrescue kernel: Bluetooth: hci0: Firmware revision 0.4 build 83 week 7 2026
+Nov 28 04:47:11 sysrescue kernel: Bluetooth: hci0: HCI LE Coded PHY feature bit is set, but its usage is not supported.
+Nov 28 04:47:17 sysrescue kernel: e1000e 0000:00:1f.6 eno2: NIC Link is Up 1000 Mbps Full Duplex, Flow Control: Rx/Tx
+Nov 28 04:47:35 sysrescue kernel: iptables-dropped: IN=eno2 OUT= MAC=<MAC>:<MAC>:08:00 SRC=<LAN-IP> DST=224.0.0.1 LEN=36 TOS=0x00 PREC=0x00 TTL=1 ID=0 DF PROTO=2 
+Nov 28 04:49:40 sysrescue kernel: iptables-dropped: IN=eno2 OUT= MAC=<MAC>:<MAC>:08:00 SRC=<LAN-IP> DST=224.0.0.1 LEN=36 TOS=0x00 PREC=0x00 TTL=1 ID=0 DF PROTO=2 
+Nov 28 04:51:26 sysrescue kernel: iptables-dropped: IN=eno2 OUT= MAC=<MAC>:<MAC>:08:00 SRC=<LAN-IP> DST=<LAN-IP> LEN=229 TOS=0x00 PREC=0x00 TTL=128 ID=54255 PROTO=UDP SPT=138 DPT=138 LEN=209 
+Nov 28 04:51:45 sysrescue kernel: iptables-dropped: IN=eno2 OUT= MAC=<MAC>:<MAC>:08:00 SRC=<LAN-IP> DST=224.0.0.1 LEN=36 TOS=0x00 PREC=0x00 TTL=1 ID=0 DF PROTO=2 
