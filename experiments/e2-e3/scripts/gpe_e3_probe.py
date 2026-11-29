@@ -24,6 +24,7 @@ import argparse
 import json
 import mmap
 import os
+import re
 import struct
 import sys
 import time
@@ -332,11 +333,14 @@ def hexdump(reader, base, start, length):
 def main():
     ap = argparse.ArgumentParser(description="Read-only E3 GNVS/GPIO probe")
     ap.add_argument("--label", required=True)
-    ap.add_argument("--outdir", default="<LINUX_OUT>")
+    ap.add_argument("--outdir", default="./gpe-results")
     ap.add_argument("--monitor-seconds", type=int, default=0,
                     help="sample the 8 candidate pads once per second for N seconds")
     ap.add_argument("--no-scan", action="store_true", help="skip the all-group STS/GEN scan")
     args = ap.parse_args()
+
+    if not re.fullmatch(r"[A-Za-z0-9._-]+", args.label):
+        ap.error("--label must match [A-Za-z0-9._-]+")
 
     outdir = os.path.join(args.outdir, args.label)
     os.makedirs(outdir, exist_ok=True)

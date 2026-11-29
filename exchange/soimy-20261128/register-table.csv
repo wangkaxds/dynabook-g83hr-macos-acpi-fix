@@ -1,0 +1,25 @@
+block,item,address_or_field,value,evidence,note
+platform,LPCB,ACPI PM base,0xFD000000,L1,PNVA/PCHS; same on G83/HS guard
+gpio,PADBAR,LPCB+0x006A000C low16,0x0700,L1,community window
+gpio,MISCCFG,LPCB+0x006A0010,0x0E0432FB,L1,GPE0_DW0/1/2=2/3/4; GPP_E not 0xC
+gpio,E4 PADCFG0,LPCB+0x006A0AB0,0x00080102,L1,PMODE=GPIO TXDIS=1 RXEVCFG=level ROUTE_SCI=1 RXSTATE=1
+gpio,E4 PADCFG1,LPCB+0x006A0AB4,0x00000030,L1,INTSEL=48; not pull
+gpio,E4 HOSTSW_OWN,LPCB+0x006A00BC,0x00002080,L1,bit4=0 ACPI/firmware owns
+gpio,E4 PAD_OWN,LPCB+0x006A0040/44/48,0x00000000,L1,host domain; width interpretation noted
+gpio,E4 PADCFGLOCK,LPCB+0x006A0098,bit4=0,L1,GEN not locked by this bit
+gpio,E4 GPI_GPE_STS,LPCB+0x006A014C,0x00000014,L1,bit4=E4 bit2=status-only
+gpio,E4 GPI_GPE_EN,LPCB+0x006A016C,0x00010010,L1,bit4=E4 bit16=E16
+gpio,E16 PADCFG0,group14 pin16 (ACPI GPP_E_16),0x02080100,L1,edge ROUTE_SCI=1; native name ISH_GP_7
+gpio,E16 PADCFG1,group14 pin16,0x0000003C,L1,IRQ 60
+gpio,E16 HOSTSW_OWN,group14 pin16,bit16=0,L1,ACPI owns
+gpio,E16 PAD_OWN,group14 pin16,0x00000000,L1,host domain
+gpio,E16 PADCFGLOCKTX,group14 pin16,bit16=1,L1,TX lock only; GEN lock separate
+gpio,E16 GPI_GPE_STS,group14 pin16,bit16=0,L1,not asserted this boot; sticky W1C
+gpio,E16 GPI_GPE_EN,group14 pin16,bit16=1,L1,armed but unasserted
+acpi,GGPE(0x000E0004),AML method,0x6F,L1,fallback constant; not a route
+acpi,CPRT,SSDT2/SANV,0,L1,P0L6..P3L6 unreachable
+acpi,GEI0/1/2,PNVA,2/3/5,L1,GPP_E group14 not in direct set
+acpi,ISME,PNVA,1,L1,E4's status/enable OR relevant
+pch,GPE0_STS.0x6F,I/O 0x186D bit7,1 (during storm),L1,byte read; PCH 2-tier master
+pch,GPE0_EN.0x6F,I/O 0x187D bit7,0 during 5.499 s pause; 1 otherwise observed,L1,channel gated during pause
+ec,EC GPE 0x6E,ACPI GPE number 0x6E,~21/s,L1,power-button/EC wake; armed by -s0ixecwake

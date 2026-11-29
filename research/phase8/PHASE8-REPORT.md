@@ -15,7 +15,7 @@ test that can show whether the mask suppresses the shared GPE 0x6F storm:
 ## 2. Recovery medium
 
 - The internal ESP was fully backed up (files + SHA256) before any change.
-- A verified phone-C OpenCore medium was available for recovery.
+- A phone-C OpenCore medium was available and **user-confirmed** booted (F12); the OS cannot independently distinguish it from the internal ESP because both use config `469ccc87…`, and the phone file set is not byte-identical to C. Sleep was not tested on that boot.
 - No SD-card boot route was used.
 - The internal ESP was the test location; the phone C was not modified.
 
@@ -40,7 +40,7 @@ Config: C + `SSDT-G83HR-E4INI.aml` (1071 B, with `E4R0..E4R4` readers).
 
 | Device | `_STA` | Meaning |
 |---|---:|---|
-| `E4MK` | 15 | setter present; `_INI` executed |
+| `E4MK` | 15 | setter present; the reader pattern proves `_INI` ran and `E4RS=0` |
 | `E4R0..E4R4` | 11/11/11/11/11 | **`E4RS = 0x00`** |
 
 Result: bit4 cleared, whole-dword readback matched, no other bit changed.
@@ -64,8 +64,8 @@ and the `L6FHPME`/`L6FMASK`/`GPEMASK` SSDTs disabled. Config `78ed7bda…`.
 | Functions | Wi-Fi/BT/SDXC/USB normal |
 
 Interpretation: restoring OEM `_L6F` did not reproduce the storm in this
-window; the E4 mask is the likely reason. This is the first efficacy evidence,
-but it is single-unit and short-window.
+window; the E4 mask is the likely reason. This is a first **consistency observation**, not a causal test (PCH `EN7`/
+`GPE0_STS` was not read). It is single-unit and short-window.
 
 The 10-minute sample (`evidence/phase8/layer2a-gpe-sample.csv`) has 386 points
 over 649 s: `GpeLastDispatched=110` in all 386, average 21.3 GPE/s, per-sample

@@ -7,7 +7,7 @@ body:
     attributes:
       value: |
         **Do not use this form for hardware deployment or register writes.**
-        The candidate is EXPERIMENTAL — NOT DEPLOYED. See SECURITY.md.
+        The candidate is EXPERIMENTAL — single-unit hardware-validated; not for other units. See SECURITY.md.
   - type: checkboxes
     id: safety
     attributes:
@@ -15,7 +15,7 @@ body:
       options:
         - label: I did not write any hardware register, install an SSDT/kext, or change EFI/config/NVRAM/BIOS/EC.
           required: true
-        - label: I understand the candidate is not validated and must not be installed.
+        - label: I understand the candidate is single-unit only and must not be installed on another unit.
           required: true
   - type: textarea
     id: what

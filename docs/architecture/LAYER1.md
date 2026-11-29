@@ -13,8 +13,8 @@ One SSDT (`src/acpi/SSDT-G83HR-E4INI.dsl`, compiled to
 - `E4MK` — setter device whose `_INI` calls `E4G0` only when `_OSI("Darwin")`;
 - `E4R0..E4R4` — read-only oracle readers. Each `_STA` returns `0x0F` when the
   matching `E4RS` bit is set and `0x0B` otherwise. All five `0x0B` means
-  `E4RS=0x00`; all five `0x0F` means `E4RS` is still `0xFFFF` (`_INI` did not
-  run before the readers).
+  `E4RS=0x00`; all five `0x0F` means `E4RS` is still `0xFFFF` (`_INI` did not run before the
+  readers, or was skipped on a non-Darwin OS).
 
 It **does not** define `_L6F`, `_PRW`, `_WAK`, `_PTS`; it does not write PCH
 `GPE0_EN`; it does not touch E16.
@@ -35,7 +35,7 @@ GPI_GPE_EN @ LPCB + 0x006A016C
 
 | Device | `_STA` | Meaning |
 |---|---:|---|
-| `P8A0` | 15 | SSDT loaded; `_INI` executed |
+| `P8A0` | 15 | table loaded; `P8A0` present. `P8B0/2/4=15` proves `_INI` ran. |
 | `P8B0..P8B4` | 15/11/15/11/15 | `P8RS` = 0x15 |
 | `P8C0` | 9 | arbitrary `_STA` 0x09 published |
 | `P8C1` | 10 | arbitrary `_STA` 0x0A published |
@@ -47,7 +47,7 @@ This established that an OpenCore-added SSDT loads, `_INI` runs before sibling
 
 | Device | `_STA` | Meaning |
 |---|---:|---|
-| `E4MK` | 15 | setter present; `_INI` executed |
+| `E4MK` | 15 | setter present; the all-0x0B reader pattern proves `_INI` ran and `E4RS=0` (0xFFFF would be all 0x0F) |
 | `E4R0..E4R4` | 11/11/11/11/11 | **`E4RS = 0x00`** |
 
 `E4G0` returned success: bit4 cleared, whole-dword readback equals
@@ -123,9 +123,11 @@ instead, which are independent of the AML route.
 - **Firmware may re-set the bit.** The `_INI` write is one-shot; firmware, SMM,
   or the OS may rewrite `GPI_GPE_EN` at boot, on resume, or later. A `bit4=0`
   observation is point-in-time only.
-- **Whole-dword readback detects a change, but cannot prove non-target bits were
-  never affected.** It compares one post-write sample; it cannot exclude a
-  transient, a reverted change, a concurrent writer, or prove bit16 was 1 before.
+- **Whole-dword readback compares against the pre-read snapshot, not the live
+  register.** A concurrent firmware/SMM/OS change to another bit between the
+  read and the write can be overwritten by this RMW, and the post-write readback
+  still equals the masked snapshot (`0x00`). It cannot exclude a transient, a
+  reverted change, a concurrent writer, or prove bit16 was 1 before.
 - **Only execution evidence counts.** Compilation, disassembly, static checks,
   and the logic model prove syntax/masks/ordering, not that macOS loads the
   table, runs `_INI`, accepts the store, preserves bit16, or survives resume.

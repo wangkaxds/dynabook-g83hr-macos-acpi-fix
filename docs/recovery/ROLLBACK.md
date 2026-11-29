@@ -13,7 +13,7 @@ unit. Do not change the config unless a rollback is needed.
 | Layer 1 config backup (ESP) | `EFI/OC/config.plist.pre-layer2-20261128-203757` (`00edee32…`) |
 | C config backup (ESP) | `EFI/OC/config.plist.pre-p8probe-20261128-201342` (`469ccc87…`) |
 | Candidate AML | `EFI/OC/ACPI/SSDT-G83HR-E4INI.aml` (`d3529f01…`, 1071 B) |
-| Recovery boot | phone C: F12 → `MI9UMS32` (verified) |
+| Recovery boot | phone C: F12 → `<PHONE_UEFI>` (user-confirmed; not machine-verified) |
 | Internal ESP backup | `Backups/phase8-internal-efi-20261128-2004/ESP` (492 files, SHA256 verified) |
 
 ### L2a → Layer 1 (keep the E4 mask, disable OEM `_L6F`)
@@ -21,8 +21,8 @@ unit. Do not change the config unless a rollback is needed.
 Boot the internal SSD, mount the internal ESP, then:
 
 ```sh
-cp /Volumes/EFI/EFI/OC/config.plist.pre-layer2-20261128-203757 \
-   /Volumes/EFI/EFI/OC/config.plist
+cp <ESP>/EFI/OC/config.plist.pre-layer2-20261128-203757 \
+   <ESP>/EFI/OC/config.plist
 # unmount, reboot internal SSD
 ```
 
@@ -34,9 +34,9 @@ Boot the internal SSD (or phone C if the internal is unstable), mount the
 internal ESP, then:
 
 ```sh
-cp /Volumes/EFI/EFI/OC/config.plist.pre-p8probe-20261128-201342 \
-   /Volumes/EFI/EFI/OC/config.plist
-rm -f /Volumes/EFI/EFI/OC/ACPI/SSDT-G83HR-E4INI.aml
+cp <ESP>/EFI/OC/config.plist.pre-p8probe-20261128-201342 \
+   <ESP>/EFI/OC/config.plist
+rm -f <ESP>/EFI/OC/ACPI/SSDT-G83HR-E4INI.aml
 # unmount, reboot internal SSD
 ```
 
@@ -45,9 +45,9 @@ Expected: `config` `469ccc87…`; C behavior; no E4INI table.
 ### If the internal SSD cannot boot
 
 1. Power off (long press).
-2. Boot with F12 → `MI9UMS32` (phone C, verified).
+2. Boot with F12 → `<PHONE_UEFI>` (phone C, user-confirmed; not machine-verified).
 3. Mount the internal ESP read-write:
-   `sudo mount -t msdos -o rw /dev/disk0s1 /Volumes/EFI`
+   `sudo mount -t msdos -o rw /dev/disk0s1 <ESP>`
    (or `diskutil mount /dev/disk0s1` after the msdosfs kext is loaded).
 4. Apply one of the two rollback paths above.
 5. Reboot the internal SSD.
@@ -75,9 +75,9 @@ Expected: `config` `469ccc87…`; C behavior; no E4INI table.
 | Result | Meaning |
 |---|---|
 | `E4RS=0x00`, readback matches, no regression, 0x6F not dispatched | Layer 1 executed; efficacy not proven |
-| `E4RS=0x00`, readback matches, no storm, 0x6F dispatchable (L2a) | Layer 2a efficacy signal (test unit, short window) |
+| `E4RS=0x00`, readback matches, no storm, 0x6F dispatchable (L2a) | Layer 2a consistency observation (not causal; PCH EN7 not read) |
 | `E4RS=0x09` | write did not take; no change; stop |
-| `E4RS=0x0A` | a non-target bit changed; **no restore**, bit4 stays 0; stop, do not retry |
+| `E4RS=0x0A` | a non-target bit changed; **no restore**; bit4 may be 0 or 1 depending on the readback; stop, do not retry |
 | `E4RS=0x07` | locked; no write; stop |
 | storm absent but PCH `EN7=0` | **false positive** (channel gated); discard the window |
 | panic / no boot | boot the recovery medium; do not retry the candidate |

@@ -1,5 +1,10 @@
 # 06 — Root-Cause Audit (final; all agents complete)
 
+> **ERRATA (Phase 6):** the claim that patch #20 (`GGPE 0x6F→0x69`) is
+> “dead code” is superseded. It is dead only for the four `_PRW` renamed by
+> `#16–#19`; other `PPRW` consumers still call `GGPE`. See
+> `errata/ERRATA-20261129.md` E-4.
+
 > Evidence base: E2/E3 bundle (34/34 verified), DSDT `b97a49fa…`, Agent A/B/C/F/G reports, local DSDT/SSDT, Linux 6.18 sources.
 > Status: mechanism **Level 2**; source-pad identity **Level 3**. No hardware write.
 

@@ -1,7 +1,7 @@
 # Recovery-media gap
 
 > **An archive is not a generic recovery medium.** The maintainer's test unit
-> has a verified phone-C medium and a full internal-ESP backup. This repository
+> has a user-confirmed phone-C boot and a full internal-ESP backup. This repository
 > does **not** ship a bootable C USB/SD for another unit.
 
 ## Current facts (2026-11-28)
@@ -11,9 +11,11 @@
 | Internal ESP backup | **`469ccc87…`** | **Yes (C)** | 492 files; SHA256 verified before Phase 8 |
 | Internal ESP current | `78ed7bda…` | No (Layer 2a) | Rollback to C from `config.plist.pre-p8probe-20261128-201342` |
 | Phone C | **`469ccc87…`** | **Yes (C)** | Boot-tested on the unit; not modified |
-| SD `/Volumes/OPENCORE/EFI` | `92ce1a52…` | No (pre-C) | Not used for Phase 8 |
+| SD `<SD_VOLUME>/EFI` | `92ce1a52…` | No (pre-C) | Not used for Phase 8 |
 
-- The phone C is the verified recovery boot for this unit (F12 → phone UEFI).
+- The phone C was **user-confirmed** booted on this unit (F12 → phone UEFI). The OS
+  cannot independently distinguish it from the internal ESP because both use
+  config `469ccc87…`; the phone file set is not byte-identical; sleep was not tested.
 - The internal ESP was mounted read-write for the test; `diskutil mount` can
   fail until the `msdosfs` kext is loaded. `mount -t msdos` works as root.
 - There is no separate USB test ESP, no NVRAM/boot-order snapshot, and no

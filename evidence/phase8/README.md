@@ -11,6 +11,7 @@ included.
 
 - `PROBE-RESULT.md` — zero-write `_STA` oracle validation.
 - `LAYER1-RESULT.md` — Layer 1 execution and 30 s resume.
+- `acpi-oracle-layer1.txt` — filtered raw E4MK/E4R0..4 `_STA` extract.
 - `LAYER2A-RESULT.md` — Layer 2a (OEM `_L6F`) boot, 67 s resume, 10-minute sample.
 - `layer2a-gpe-sample.csv` — 386 ACPI counter samples (20:45:36–20:56:25).
 

@@ -1,17 +1,15 @@
 # Tools
 
-No user-space macOS ACPI namespace reader is included yet.
+## Reading `E4RS` on macOS
 
-The candidate writes its result code to `\_SB.E4RS`. Reading that from macOS is
-an open problem (see `agents/E-TEST-AND-RECOVERY.md` and
-`docs/architecture/LAYER1.md`). Options under consideration:
+`E4RS` is published through the `E4R0..E4R4` `_STA` oracle and read from
+`IOACPIPlane` (Phase 8). It is **cached at enumeration**, not a live MMIO read;
+it cannot show a later rewrite. See `evidence/phase8/PROBE-RESULT.md`,
+`evidence/phase8/LAYER1-RESULT.md`, and `docs/architecture/LAYER1.md`.
 
-- a signed helper that evaluates an ACPI method (not implemented);
-- an OpenCore debug log path;
-- an agreed proxy (e.g. a later readback tool after a separately authorized
-  boot).
+## Build/check tools
 
-The build/check tools live in `scripts/`:
+The offline tools live in `scripts/`:
 
 - `build.sh` — iasl compile, disassemble, static checks, logic model, hashes;
 - `check_candidate.py` — ASL/AML static safety checks;
@@ -19,4 +17,5 @@ The build/check tools live in `scripts/`:
 - `normalize_build.py` — remove absolute home paths from build artifacts;
 - `simulate_guard.py` — logic model (in `tests/`).
 
-Nothing here touches hardware.
+Nothing here touches hardware. The research/diagnostic tools are indexed in
+`docs/TOOLS-INDEX.md`.

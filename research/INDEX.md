@@ -6,8 +6,10 @@ The source archive was read-only; this tree is a selection, not a complete copy.
 
 **Baseline C is the conservative configuration. Layer 1 and Layer 2a were
 executed on the maintainer's unit on 2026-11-28; they are single-unit results,
-not a general authorization.** Nothing here authorizes a register write,
-EFI/ACPI/BIOS/EC change, or a reboot on another unit.
+not a general authorization.** Phase 9 (open-source completeness) added raw
+data, tools, agent reports and a sibling-model exchange pack, but **no new
+hardware validation**. Nothing here authorizes a register write, EFI/ACPI/
+BIOS/EC change, or a reboot on another unit.
 
 English reading guide: [`SUMMARY.en.md`](SUMMARY.en.md).
 
@@ -21,12 +23,24 @@ VOID and NOT EXECUTED labels are preserved. See `evidence/EVIDENCE-LEVELS.md` an
 
 | Public path | Archive source | Action | Level | Note |
 |---|---|---|---|---|
+| `research/phase9/` | (generated) | rewrite | L1–L4 | Phase 9 consolidations: ACPI/GPIO, BIOS/cross-model, open questions, macOS port, tools audit |
+| `research/thunder/` | `snapshot/SD-gpe-diag/thunder-research/` | rewrite | L1–L3 | Early THUNDER notes + redacted Linux captures + `CORRECTIONS.md` |
+| `research/agents/phase1-6/` | `snapshot/Hackintosh-Diagnostics/E3B-INVESTIGATION/agents/` | rewrite | L1–L3 | Raw agent reports (15 files), not independently verified |
+| `research/history/` | `snapshot/Hackintosh-Diagnostics/` | rewrite | L2–L3 | Early plans/audits, superseded; kept for failure history |
+| `research/phase9/phase8-agents/` | local Phase 8 records | rewrite | L3 | Deployment/observability/red-team reasoning |
+| `research/prompts/` | E3B/phase briefs | rewrite | n/a | Historical AI-agent prompts; not instructions |
 | `research/phase8/PHASE8-REPORT.md` | (generated) | rewrite | L3/L4 | Phase 8 single-unit hardware validation: probe, Layer 1, Layer 2a; limits recorded |
 | `evidence/phase8/README.md` | (generated) | rewrite | L3/L4 index | Phase 8 evidence index and hashes |
 | `evidence/phase8/PROBE-RESULT.md` | (generated) | rewrite | L3 | Zero-write `_STA` oracle result |
 | `evidence/phase8/LAYER1-RESULT.md` | (generated) | rewrite | L3/L4 | Layer 1 `E4RS=0x00` and resume |
 | `evidence/phase8/LAYER2A-RESULT.md` | (generated) | rewrite | L3/L4 | Layer 2a (OEM `_L6F`) no-storm result |
 | `evidence/phase8/layer2a-gpe-sample.csv` | (generated) | rewrite | L3 raw | 386-point ACPI counter sample (Layer 2a, 20:45:36–20:56:25) |
+| `evidence/phase8/acpi-devices-*.csv` | (generated) | rewrite | L3 raw | Filtered ACPI device tables (`_STA`/`_UID`/name) |
+| `evidence/macos/` | `snapshot/SD-gpe-diag/phase3/sources/` | rewrite | L1 | macOS runtime/pmset/SD logs, redacted |
+| `evidence/gpio/` | `snapshot/SD-gpe-diag/e3b3-…/capture/` | rewrite | L1 raw | pinctrl/GPIO captures, redacted |
+| `data/linux/` | derived from THUNDER `04_acpi_int`/timelines | rewrite | L1 raw | GPE snapshot, samples, storm/long timelines |
+| `tools/` | self-developed scripts | rewrite | n/a | Read-only probes, sanitizer, ESP template, ACPI helpers |
+| `exchange/soimy-20261128/` | (generated) | rewrite | L1–L3 | Chinese sibling-model exchange pack |
 | `experiments/phase8-zero-write-probe/README.md` | (generated) | rewrite | L3 | Zero-write probe purpose/result |
 | `experiments/phase8-zero-write-probe/SSDT-P8PROBE.dsl` | (generated) | rewrite | L3 | Probe ASL source |
 | `experiments/phase8-zero-write-probe/SSDT-P8PROBE.aml` | (generated) | rewrite | L3 | Probe AML (489 B) |
@@ -221,17 +235,17 @@ VOID and NOT EXECUTED labels are preserved. See `evidence/EVIDENCE-LEVELS.md` an
 |---|---|
 | Full EFI trees (`Backups/`, `Builds/`, `Baseline-Working-Display/`, `Sources/`, `Downloads/`) | Full EFI, binaries, third-party kexts/drivers, machine identity |
 | All `config.plist` copies (`cfg-*.plist`, `Backups/**/config.plist`, sibling `g83hs-config.plist`, phase4 cloned source) | PlatformInfo/serials/MLB/ROM; third-party plist |
-| ioreg / SysReport / macOS runtime dumps (`Captures/`, `phase3/sources/macos-*`, `thunder-research/raw/linux/*`) | Machine serials/UUIDs, USB serials, local paths |
+| Full ioreg / SysReport dumps (`Captures/`) | Machine serials/UUIDs, USB serials, local paths; selected redacted macOS logs are in `evidence/macos/` |
 | BIOS binaries and dumps (`BIOS/`, `*.bin`, DMI `DataV*.bin`) | Binary firmware; not redistributable |
 | ACPI binary tables (`run/acpi/*`, `thunder-research/raw/acpi/tables/*`, dynamic SSDTs) | Binary tables; MSDM contains activation material |
 | `pkg-inspect/` binaries | Third-party/pkg binaries |
 | Third-party source/tools (`Tools/`, `.upstream/`, `phase3/sources/g83hs-efi/`, `phase4/sources/soimy-*`) | License/redistribution; no third-party source is copied |
 | `phase3/sources/PL_G83_Jp_r01.pdf` | Third-party service document |
-| `thunder-research/` (whole early E1 tree) | Superseded early hypothesis set; contains raw identity dumps |
-| `agents/scratch/` | Scratch scripts with absolute home paths; not research output |
-| Early agent drafts not selected (A/B/C/D/E/A2/B2/C2/D2/E3b/G2, `STATUS.md`, round briefs) | Superseded by numbered reports/phase syntheses; avoids duplicate claims |
-| `DSH-GO-PROMPT*`, `E3B-DSH-GO-PROMPT.md`, operational handoffs not selected | Operational prompts, not research records |
-| `FIX-DESIGN-GPE-0X6F.md`, `SSDT-G83-GEN0.dsl`, `MERGE-GPE-AUDIT.md`, `PLAN-GPE-ROOT-FIX.md`, `PROGRESS.md`, `HANDOFF.md`, `RESUME-HERE.md` | Obsolete/operational; design marked SUPERSEDED/do-not-install |
+| `thunder-research/acpi/` and `raw/acpi/tables/` | Full OEM ACPI tables/binaries; notes and redacted Linux captures are in `research/thunder/` |
+| `agents/scratch/` (except C2) | Unselected scratch scripts; C2 helpers are published in `tools/acpi/c2/` |
+| Unselected early agent drafts | 15 substantive reports are published in `research/agents/phase1-6/`; the rest were superseded or duplicate |
+| Unselected operational handoffs | Sanitized briefs/prompts are in `research/prompts/`; operational handoffs are not research records |
+| `PROGRESS.md`, `HANDOFF.md` operational logs | Operational, not research records; plans/designs are in `research/history/` and `research/phase9/failed-asl/` |
 | `gpe-diag-20261128-045218.tar.gz` | Compressed bundle (contains ACPI binaries and raw dumps) |
 | `phase5/raw-data/` | Duplicate of the SD E3b/E3b-3 bundles already published selectively |
 | `e2e3/gpeA.log`, `bc.log`, `e3b3` pinctrl dumps, `run/acpi/*` | Console/sysfs dumps; redundant with CSV/JSON or too raw |

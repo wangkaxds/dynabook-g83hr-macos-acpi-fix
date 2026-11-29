@@ -1,12 +1,19 @@
 # H — Independent red team (Phase 7)
 
+> **Current status (2026-11-28):** the candidate is 1071 B, 41/41 static,
+> 25/25 logic; Layer 1 (`E4RS=0x00`) and Layer 2a were executed on the
+> maintainer's unit. Any NO-GO/stale count below is historical, not the current
+> single-unit status. See `evidence/phase8/` and `research/phase9/`.
+
+
 > **Phase 8 update (2026-11-28):** the candidate was executed on the
 > maintainer's unit (Layer 1: `E4RS=0x00`; Layer 2a: no 0x6F storm). The
 > "NOT DEPLOYED" verdict below is the historical Phase 7 snapshot, not the
 > current test-unit state. See `evidence/phase8/`.
 
 > **Post-audit fix:** H1/H2 and the M1–M4 fail-open issues were fixed after this
-> review. The `0x0A` restore write was removed (bit4 stays 0); the checker now
+> review. The `0x0A` restore write was removed (no retry; bit4 may be 0 or 1
+> depending on the readback); the checker now
 > enforces exactly one `E4ER = Local1`; MISCCFG/PADCFGLOCK/HOSTSW/readback
 > `0`/`0xFFFFFFFF` are rejected (`0x10`/`0x11`/`0x12`/`0x0B`). Current:
 > 768 B, 41/41, 23/23. See `PUBLICATION-MANIFEST.md`.

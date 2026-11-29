@@ -86,9 +86,10 @@ GPP_E_4（GPIO324，level，SCI，RX=1）
 
 ## 6. G83/HR 与 G83/HS
 
-同样的 Tiger Lake-LP 拓扑、同样的 E4/E16 寄存器值；但固件不同（8.60 vs 8.90）、
-DSDT OEM revision 不同（`0x20230620` vs `0x20240103`）、OS 不同（macOS vs Linux）、
-事件速率不同。相似不等于行为相同。完整对照见
+同样的 Tiger Lake-LP 拓扑、同样的 **E4 STS/GEN 与 PADCFG0 身份掩码**值；但固件
+不同（8.60 vs 8.90）、DSDT OEM revision 不同（`0x20230620` vs `0x20240103`）、
+OS 不同（macOS vs Linux）、事件速率不同。HS 的 `PADCFG1`/`HOSTSW_OWN`/`PAD_OWN`/
+lock 值未公开；E16 未定性。相似不等于行为相同。完整对照见
 [`docs/compatibility/HR-VS-HS.md`](docs/compatibility/HR-VS-HS.md)。
 
 ## 7. 上游与署名
@@ -194,17 +195,23 @@ C 移除了 0x6F 派发，不是修好 pad；其代价未证明为零
 
 ## 14. 研究资料导航
 
-- [`research/`](research/) — Phase 1–8 报告、架构、兼容性、ERRATA、冻结记录（已脱敏）。
+- [`docs/INDEX.md`](docs/INDEX.md) — 按目标导航的文档索引。
+- [`research/`](research/) — Phase 1–9 报告、架构、兼容性、THUNDER、raw agents、
+  prompts、历史方案、失败 ASL、ERRATA、冻结记录（已脱敏）。
 - [`experiments/`](experiments/) — E2/E3、E3b、E3b-2、E3b-3 数据与计划，
   以及 Phase 8 零写探针。
-- [`evidence/`](evidence/) — 精选原始 CSV/JSON、时间线与 Phase 8 结果。
+- [`evidence/`](evidence/) — 精选原始 CSV/JSON、macOS/GPIO 采集、时间线与 Phase 8 结果。
+- [`data/`](data/) — 派生的 Linux GPE 快照/采样/时间线。
+- [`tools/`](tools/) — 研究工具（含安全等级与审计状态）。
+- [`exchange/`](exchange/) — 中文兄弟机型交流包。
 - [`audits/`](audits/) — 独立红队与发布审计。
 - [`agents/`](agents/) — 独立子代理报告。
 - [`errata/`](errata/) — VOID / NOT EXECUTED / 已更正结论。
 - [`PUBLICATION-MANIFEST.md`](PUBLICATION-MANIFEST.md) — 公开/未公开清单与原因。
 
 先读 [`docs/architecture/OVERVIEW.md`](docs/architecture/OVERVIEW.md)，再读
-[`RESUME-HERE.md`](RESUME-HERE.md)。
+[`RESUME-HERE.md`](RESUME-HERE.md)。Phase 9 增加了原始数据/工具与交流包，
+**没有新增实机验证**。
 
 ## 15. 构建
 

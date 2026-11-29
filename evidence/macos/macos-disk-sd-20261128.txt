@@ -1,0 +1,74 @@
+# macOS disk arbitration around the SD test, captured 2026-11-28 14:25:16 PST
+
+Timestamp               Ty Process[PID:TID]
+2026-11-28 14:19:49.558 Df diskarbitrationd[129:37e48] [com.apple.DiskArbitration.diskarbitrationd:default] removed disk, id = /dev/disk2.
+2026-11-28 14:19:49.561 Df diskarbitrationd[129:37e48] [com.apple.DiskArbitration.diskarbitrationd:default] removed disk, id = /dev/disk2s1.
+2026-11-28 14:19:49.561 Df diskarbitrationd[129:37e48] [com.apple.DiskArbitration.diskarbitrationd:default]  added volume id = <UUID>  mountpath file://<SD_VOLUME>/ to danglingVolumeList.
+2026-11-28 14:19:49.563 Df diskarbitrationd[129:37e48] [com.apple.DiskArbitration.diskarbitrationd:default] unmounted disk, id = /dev/disk2s1, ongoing.
+2026-11-28 14:19:49.566 Df Finder[468:3e70c] [com.apple.DesktopServices:General] TNode::CFVolumeObserverCallback 8 O{6}E: file://<private> (<VOLUME> disk2s1 (-111)
+2026-11-28 14:19:49.591 Df storagekitd[318:3e75d] [com.apple.storagekit:general] Starting to process: {
+    Disk = "<DADisk 0x7fcb8710abc0 [0x7ff853c798c0]>{id = /dev/disk2s1}";
+    Operation = Disappear;
+}
+2026-11-28 14:19:49.591 Df storagekitd[318:3e75e] [com.apple.storagekit:general] Starting to process: {
+    Disk = "<DADisk 0x7fcb87107210 [0x7ff853c798c0]>{id = /dev/disk2}";
+    Operation = Disappear;
+}
+2026-11-28 14:19:49.591 Df storagekitd[318:3e75e] [com.apple.storagekit:general] -[SKDaemonManager(DiskNotifications) addDisappearedDisk:]: <SKDisk: [3] { BSD Name: disk2, Mounted: No, Role: kSKDiskRolePhysicalDisk, Type: kSKDiskTypeMBRWholeDisk, Valid: Yes, Volume UUID: <REDACTED>
+2026-11-28 14:19:49.591 Df storagekitd[318:3e75d] [com.apple.storagekit:general] -[SKDaemonManager(DiskNotifications) addDisappearedDisk:]: <SKDisk: [15] { BSD Name: disk2s1, Mounted: Yes, Role: kSKDiskRoleWindowsData, Type: kSKDiskTypeFAT, Valid: Yes, Volume UUID: <REDACTED>
+2026-11-28 14:19:49.592 Df storagekitd[318:6de] [com.apple.storagekit:general] <SKDisk: [3] { BSD Name: disk2, Mounted: No, Role: kSKDiskRolePhysicalDisk, Type: kSKDiskTypeMBRWholeDisk, Valid: Yes, Volume UUID: <REDACTED>
+2026-11-28 14:19:49.592 Df storagekitd[318:6de] [com.apple.storagekit:general] <SKDisk: [15] { BSD Name: disk2s1, Mounted: Yes, Role: kSKDiskRoleWindowsData, Type: kSKDiskTypeFAT, Valid: Yes, Volume UUID: <REDACTED>
+2026-11-28 14:19:49.594 Df systemmigrationd[921:37e6d] [com.apple.storagekit:general] <SKDisk: [15] { BSD Name: disk2s1, Mounted: Yes, Role: kSKDiskRoleWindowsData, Type: kSKDiskTypeFAT, Valid: No, Volume UUID: <REDACTED>
+2026-11-28 14:19:49.594 Df systemmigrationd[921:37e6d] [com.apple.storagekit:general] <SKDisk: [3] { BSD Name: disk2, Mounted: No, Role: kSKDiskRolePhysicalDisk, Type: kSKDiskTypeMBRWholeDisk, Valid: No, Volume UUID: <REDACTED>
+2026-11-28 14:19:49.595 Df appstoreagent[657:3e749] [com.apple.storagekit:general] <SKDisk: [15] { BSD Name: disk2s1, Mounted: Yes, Role: kSKDiskRoleWindowsData, Type: kSKDiskTypeFAT, Valid: No, Volume UUID: <REDACTED>
+2026-11-28 14:19:49.595 Df appstoreagent[657:3e749] [com.apple.storagekit:general] <SKDisk: [3] { BSD Name: disk2, Mounted: No, Role: kSKDiskRolePhysicalDisk, Type: kSKDiskTypeMBRWholeDisk, Valid: No, Volume UUID: <REDACTED>
+2026-11-28 14:19:49.637 Df kernel[0:3e72d] (IOStorageFamily) disk2s1: media is not present.
+2026-11-28 14:19:49.637 Df kernel[0:3e72d] (lifs) methodWriteMeta: write_meta failed with err 6 (device: disk2s1 buffer: 0x7f93c6810000 offset: 0x172800 length: 0x3000)
+2026-11-28 14:19:49.637 Df kernel[0:3e72d] (IOStorageFamily) disk2s1: media is not present.
+2026-11-28 14:19:49.637 Df kernel[0:3e72d] (lifs) methodWriteMeta: write_meta failed with err 6 (device: disk2s1 buffer: 0x7f93c6810000 offset: 0x8b9400 length: 0x3000)
+2026-11-28 14:19:49.637 Df kernel[0:3e72d] (lifs) lifs_destroy_iouc_volume: remove volume <private> client <private> container <private> (fd: 3 device: disk2s1 fmode: 0x3)
+2026-11-28 14:19:49.638 Df fskitd[211:3e623] [com.apple.LiveFS:default] Unmounting <SD_VOLUME> how 02
+2026-11-28 14:19:49.646 Df diskarbitrationd[129:37e48] [com.apple.DiskArbitration.diskarbitrationd:default] unmounted disk, id = /dev/disk2s1, success.
+2026-11-28 14:21:05.624 Df diskarbitrationd[129:3e737] [com.apple.DiskArbitration.diskarbitrationd:default] created disk, id = /dev/disk2.
+2026-11-28 14:21:05.631 Df diskarbitrationd[129:3e737] [com.apple.DiskArbitration.diskarbitrationd:default] created disk, id = /dev/disk2s1.
+2026-11-28 14:21:05.632 Df diskarbitrationd[129:3e737] [com.apple.DiskArbitration.diskarbitrationd:default] encryption status changed, id = /dev/disk2.
+2026-11-28 14:21:05.636 Df diskarbitrationd[129:3e737] [com.apple.DiskArbitration.diskarbitrationd:default] encryption status changed, id = /dev/disk2s1.
+2026-11-28 14:21:05.819 Df diskarbitrationd[129:3eadf] [com.apple.DiskArbitration.diskarbitrationd:default] probed disk, id = /dev/disk2s1, with msdos_fskit, ongoing.
+2026-11-28 14:21:05.867 Df diskarbitrationd[129:3eadf] [com.apple.DiskArbitration.diskarbitrationd:default]   fskitd [211]:33027 queued solicitation, id = 000000000000000B:000000000000000B, kind = disk fskit additions changed, disk = /dev/disk2s1, options = 0x00000000.
+2026-11-28 14:21:05.904 Df diskarbitrationd[129:3eadf] [com.apple.DiskArbitration.diskarbitrationd:default]   fskitd [211]:33027 queued solicitation, id = 000000000000000C:000000000000000C, kind = disk fskit additions changed, disk = /dev/disk2s1, options = 0x00000000.
+2026-11-28 14:21:07.260 Df diskarbitrationd[129:3e737] [com.apple.DiskArbitration.diskarbitrationd:default] ** /dev/rdisk2s1
+2026-11-28 14:21:07.276 Df diskarbitrationd[129:3e737] [com.apple.DiskArbitration.diskarbitrationd:default] probed disk, id = /dev/disk2s1, with msdos_fskit, success.
+2026-11-28 14:21:07.276 Df diskarbitrationd[129:3e737] [com.apple.DiskArbitration.diskarbitrationd:default] staged fsmodule, id = /dev/disk2s1, with msdos_fskit, success.
+2026-11-28 14:21:07.373 Df SystemUIServer[467:3e6dd] [com.apple.systemuiserver:digihub] received premount disk2s1 <private> returned: 0x0
+2026-11-28 14:21:08.481 Df diskarbitrationd[129:3e737] [com.apple.DiskArbitration.diskarbitrationd:default] repaired disk, id = /dev/disk2s1, ongoing.
+2026-11-28 14:21:10.497 Df diskarbitrationd[129:3eadf] [com.apple.DiskArbitration.diskarbitrationd:default] ** /dev/rdisk2s1
+2026-11-28 14:21:12.521 Df diskarbitrationd[129:3e737] [com.apple.DiskArbitration.diskarbitrationd:default] repaired disk, id = /dev/disk2s1, success.
+2026-11-28 14:21:12.521 Df diskarbitrationd[129:3e737] [com.apple.DiskArbitration.diskarbitrationd:default] mounted disk, id = /dev/disk2s1, ongoing.
+2026-11-28 14:21:12.640 Df diskarbitrationd[129:3e737] [com.apple.DiskArbitration.diskarbitrationd:default]   fskitd [211]:33027 queued solicitation, id = 000000000000000C:000000000000000C, kind = disk fskit additions changed, disk = /dev/disk2s1, options = 0x00000000.
+2026-11-28 14:21:13.084 Df kernel[0:3ec3c] (lifs) methodOpenKernelFD: add volume <private> client <private> container <private> (fd: 3 device: disk2s1 fmode: 0x3 blocksize: 0x200)
+2026-11-28 14:21:13.085 Df diskarbitrationd[129:3e737] [com.apple.DiskArbitration.diskarbitrationd:default]   fskitd [211]:33027 queued solicitation, id = 000000000000000D:000000000000000D, kind = disk fskit additions changed, disk = /dev/disk2s1, options = 0x00000000.
+2026-11-28 14:21:13.091 Df kernel[0:3e979] (lifs) lifs_attach_mount_to_iouc_volume: mount <private> volume <private> client <private> device: disk2s1
+2026-11-28 14:21:13.092 Df kernel[0:3e979] (lifs) disk2s1: isssd 0 devblksize 512 devreadsize 67108864 devwritesize 67108864 maxreadcnt 67108864 segreadcnt 16384 maxwritecnt 67108864 segwritecnt 16384 mnt_flags 0x10201018
+2026-11-28 14:21:13.092 Df diskarbitrationd[129:3eadf] [com.apple.DiskArbitration.diskarbitrationd:default] mounted disk, id = /dev/disk2s1, success.
+2026-11-28 14:21:13.101 Df Finder[468:3e935] [com.apple.DesktopServices:General] TNode::CFVolumeObserverCallback 1 O{6}E: file://<private> (<VOLUME> disk2s1 (-114)
+2026-11-28 14:21:13.112 Df storagekitd[318:3ec54] [com.apple.storagekit:general] Starting to process: {
+    Disk = "<DADisk 0x7fcb8671dab0 [0x7ff853c798c0]>{id = /dev/disk2}";
+    Operation = Appear;
+}
+2026-11-28 14:21:13.115 Df storagekitd[318:3ec54] [com.apple.storagekit:general] -[SKDisk(DaemonAdditions) _cacheInfoWithDiskDescription:]: Caching disk2, isValid=0
+2026-11-28 14:21:13.132 Df storagekitd[318:3ec54] [com.apple.storagekit:general] -[SKDaemonManager(DiskNotifications) addAppearedDisk:]: <SKDisk: [22] { BSD Name: disk2, Mounted: No, Role: kSKDiskRolePhysicalDisk, Type: kSKDiskTypeMBRWholeDisk, Valid: Yes, Volume UUID: <REDACTED>
+2026-11-28 14:21:13.132 Df storagekitd[318:3ec54] [com.apple.storagekit:general] Starting to process: {
+    Disk = "<DADisk 0x7fcb8701a510 [0x7ff853c798c0]>{id = /dev/disk2s1}";
+    Operation = Change;
+}
+2026-11-28 14:21:13.136 Df storagekitd[318:3ec54] [com.apple.storagekit:general] -[SKDisk(DaemonAdditions) _cacheInfoWithDiskDescription:]: Caching disk2s1, isValid=0
+2026-11-28 14:21:13.631 Df storagekitd[318:3ec54] [com.apple.cache_delete:client] CacheDeleteCopyPurgeableSpaceWithInfo result for unknown!! : {
+    "CACHE_DELETE_ERROR" = "Bad volume: <SD_VOLUME>";
+}
+2026-11-28 14:21:13.631 Df storagekitd[318:3ec54] [com.apple.storagekit:general] -[SKDaemonManager(DiskNotifications) addAppearedDisk:]: <SKDisk: [23] { BSD Name: disk2s1, Mounted: Yes, Role: kSKDiskRoleWindowsData, Type: kSKDiskTypeFAT, Valid: Yes, Volume UUID: <REDACTED>
+2026-11-28 14:21:13.632 Df storagekitd[318:6de] [com.apple.storagekit:general] <SKDisk: [22] { BSD Name: disk2, Mounted: No, Role: kSKDiskRolePhysicalDisk, Type: kSKDiskTypeMBRWholeDisk, Valid: Yes, Volume UUID: <REDACTED>
+2026-11-28 14:21:13.632 Df storagekitd[318:6de] [com.apple.storagekit:general] <SKDisk: [23] { BSD Name: disk2s1, Mounted: Yes, Role: kSKDiskRoleWindowsData, Type: kSKDiskTypeFAT, Valid: Yes, Volume UUID: <REDACTED>
+2026-11-28 14:21:13.633 Df systemmigrationd[921:3eae6] [com.apple.storagekit:general] <SKDisk: [22] { BSD Name: disk2, Mounted: No, Role: kSKDiskRolePhysicalDisk, Type: kSKDiskTypeMBRWholeDisk, Valid: Yes, Volume UUID: <REDACTED>
+2026-11-28 14:21:13.633 Df systemmigrationd[921:3eae6] [com.apple.storagekit:general] <SKDisk: [23] { BSD Name: disk2s1, Mounted: Yes, Role: kSKDiskRoleWindowsData, Type: kSKDiskTypeFAT, Valid: Yes, Volume UUID: <REDACTED>
+2026-11-28 14:21:13.635 Df appstoreagent[657:3e931] [com.apple.storagekit:general] <SKDisk: [22] { BSD Name: disk2, Mounted: No, Role: kSKDiskRolePhysicalDisk, Type: kSKDiskTypeMBRWholeDisk, Valid: Yes, Volume UUID: <REDACTED>
+2026-11-28 14:21:13.635 Df appstoreagent[657:3e931] [com.apple.storagekit:general] <SKDisk: [23] { BSD Name: disk2s1, Mounted: Yes, Role: kSKDiskRoleWindowsData, Type: kSKDiskTypeFAT, Valid: Yes, Volume UUID: <REDACTED>

@@ -1,5 +1,11 @@
 # A — Archive recovery: Phase 1–6 fact base
 
+> **Current status (2026-11-28):** the candidate is 1071 B, 41/41 static,
+> 25/25 logic; Layer 1 (`E4RS=0x00`) and Layer 2a were executed on the
+> maintainer's unit. Any NO-GO/stale count below is historical, not the current
+> single-unit status. See `evidence/phase8/` and `research/phase9/`.
+
+
 > 只读恢复。归档根：`20261129T004558Z/`（下称 `ARCH`）。
 > 证据级别：**L1** 原始文件/寄存器/行；**L2** 源码/规格 + 多源；**L3** 本机推断；**L4** 已排除/不支持。
 > 路径简写（展开即精确的 archive-relative 路径）：

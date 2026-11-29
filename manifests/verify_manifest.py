@@ -12,7 +12,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 PATTERNS = {
-    "home_path": re.compile(r"/Users/(?!<)[^/\s`]+"),
+    "home_path": re.compile(r"(?:/Users/(?!<)[^/\s`]+|~/(?!<)[^\s`]+)"),
+    "volume_path": re.compile(r"/Volumes/(?!<)[^/\s`]+"),
+    "serial_label": re.compile(r"(?i)\b(Serial Number|Device Serial Number)\b\s*[:=]\s*(?!<)[^\s,}\"]+"),
     "mac": re.compile(r"\b(?:[0-9A-Fa-f]{2}:){5}[0-9A-Fa-f]{2}\b"),
     "email": re.compile(r"[\w.+-]+@[\w.-]+\.\w+"),
     "uuid": re.compile(r"\b[0-9A-Fa-f]{8}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{12}\b"),
@@ -40,7 +42,8 @@ def main():
             bad.append(f"hash {rel}")
     targets = [ROOT / x for x in
                ("research", "experiments", "evidence", "audits", "errata",
-                "agents", "docs", "src", "build")]
+                "agents", "docs", "src", "build", "data", "tools", "exchange",
+                "manifests", ".github")]
     files = []
     for d in targets:
         if d.is_dir():
@@ -48,10 +51,10 @@ def main():
     files.extend(ROOT / x for x in
                  ("README.md", "README.zh-CN.md", "RESUME-HERE.md", "UPSTREAM.md",
                   "NOTICE.md", "CHANGELOG.md", "CONTRIBUTING.md", "SECURITY.md",
-                  "PUBLICATION-MANIFEST.md", "LICENSE", "LICENSE-DOCS.md"))
+                  "PUBLICATION-MANIFEST.md", "RELEASE-NOTES-ERRATA.md", "LICENSE", "LICENSE-DOCS.md"))
     skip_suffix = {".png", ".jpg", ".jpeg", ".pdf", ".gz", ".zip", ".aml",
                    ".bin", ".rom", ".dmg", ".iso"}
-    regex_files = {"redact.py", "verify_manifest.py", "normalize_build.py"}
+    regex_files = {"redact.py", "verify_manifest.py", "normalize_build.py", "sanitize-gpe-bundle.py"}
     for p in files:
         if p.suffix.lower() in skip_suffix:
             continue
@@ -60,7 +63,7 @@ def main():
         except (UnicodeDecodeError, OSError):
             continue
         for name, pat in PATTERNS.items():
-            if name == "home_path" and p.name in regex_files:
+            if name in ("home_path", "volume_path", "serial_label") and p.name in regex_files:
                 continue
             for m in pat.finditer(text):
                 s = m.group(0)

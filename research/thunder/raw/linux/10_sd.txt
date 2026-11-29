@@ -1,0 +1,8 @@
+TARGET  SOURCE         FSTYPE OPTIONS
+/mnt/sd /dev/mmcblk0p1 vfat   rw,relatime,fmask=0022,dmask=0022,codepage=437,iocharset=ascii,shortname=mixed,utf8,errors=remount-ro
+total 80
+drwxr-xr-x 4 root root 16384 Nov 26 23:48 Backups
+drwxr-xr-x 2 root root 16384 Nov 26 22:39 com.apple.recovery.boot
+drwxr-xr-x 4 root root 16384 Nov 26 22:20 EFI
+drwxr-xr-x 2 root root 16384 Nov 28 05:14 gpe-diag
+drwxr-xr-x 2 root root 16384 Nov 26 22:20 System Volume Information

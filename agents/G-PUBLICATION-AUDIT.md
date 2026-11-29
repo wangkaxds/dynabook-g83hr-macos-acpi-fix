@@ -1,5 +1,11 @@
 # G — 发布审计（隐私 / 版权 / 可发布性）
 
+> **Current status (2026-11-28):** the candidate is 1071 B, 41/41 static,
+> 25/25 logic; Layer 1 (`E4RS=0x00`) and Layer 2a were executed on the
+> maintainer's unit. Any NO-GO/stale count below is historical, not the current
+> single-unit status. See `evidence/phase8/` and `research/phase9/`.
+
+
 > **Phase 8 update (2026-11-28):** 候选已在维护者机器上执行（Layer 1
 > `E4RS=0x00`；Layer 2a 无 0x6F storm）。下文的“NOT DEPLOYED”是 Phase 7
 > 快照，不是当前测试机状态。见 `evidence/phase8/`。

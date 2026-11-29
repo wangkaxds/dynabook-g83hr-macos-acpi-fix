@@ -28,8 +28,8 @@ Output: `build/static-check.json`.
 - wrong pad, bad LPCB, bad PADBAR, PCH mismatch, MISCCFG direct, E16 identity,
   locked, host-owned, already masked;
 - write did not take (`0x09`, no change);
-- other-bit/bit16/readback glitch (`0x0A`, original restored);
-- all-ones/zero reads (`0x0B`), readback all-ones (`0x09`);
+- other-bit/bit16/readback glitch (`0x0A`, no restore; bit4 may be 0 or 1);
+- all-ones/zero reads and all-ones readback (`0x0B`);
 - other bits preserved (`0xFFFF0010 → 0xFFFF0000`).
 
 Output: `build/logic-sim.json`.

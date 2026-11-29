@@ -26,7 +26,7 @@ values are **not** proof of identical behaviour.
 | `_L6F` | exists; no E4 path | author reports the same gap | L1 / L2 |
 | Sleep | S0ix / S0ixStandby | s2idle | L1 / L2 |
 | Event rate | ~350–363/s (macOS), 360.8/s (Linux) | ~129–131/s | L1 / L2 |
-| Causal mask test | **NOT DONE** | author reports success | L3 / L2 (self-report) |
+| Causal mask test | **L2a single-unit attempt (2026-11-28); no independent replication; PCH EN7 not read** | author reports success | L3 / L2 (self-report) |
 
 ## What may be inherited
 

@@ -931,7 +931,7 @@
         "/usr/bin/lsusb"
       ],
       "rc": 0,
-      "out": "Bus 001 Device 001: ID 1d6b:0002 Linux Foundation 2.0 root hub\nBus 002 Device 001: ID 1d6b:0003 Linux Foundation 3.0 root hub\nBus 003 Device 001: ID 1d6b:0002 Linux Foundation 2.0 root hub\nBus 003 Device 002: ID abcd:1234 LogiLink UDisk flash drive\nBus 003 Device 004: ID 04f2:b6ef Chicony Electronics Co., Ltd Web Camera - HD\nBus 003 Device 005: ID 06cb:00d4 Synaptics, Inc. \nBus 003 Device 006: ID 8087:0026 Intel Corp. AX201 Bluetooth\nBus 003 Device 007: ID 2717:ff88 Xiaomi Inc. Mi/Redmi series (RNDIS + ADB)\nBus 004 Device 001: ID 1d6b:0003 Linux Foundation 3.0 root hub\n",
+      "out": "Bus 001 Device 001: ID 1d6b:0002 Linux Foundation 2.0 root hub\nBus 002 Device 001: ID 1d6b:0003 Linux Foundation 3.0 root hub\nBus 003 Device 001: ID 1d6b:0002 Linux Foundation 2.0 root hub\nBus 003 Device 002: ID abcd:1234 LogiLink UDisk flash drive\nBus 003 Device 004: ID 04f2:b6ef Chicony Electronics Co., Ltd Web Camera - HD\nBus 003 Device 005: ID 06cb:00d4 Synaptics, Inc. \nBus 003 Device 006: ID 8087:0026 Intel Corp. AX201 Bluetooth\nBus 003 Device 007: ID 2717:ff88 <PHONE_VENDOR> Mi/Redmi series (RNDIS + ADB)\nBus 004 Device 001: ID 1d6b:0003 Linux Foundation 3.0 root hub\n",
       "err": ""
     },
     "lsusb_tree": {
@@ -991,8 +991,8 @@
         "path": "/sys/bus/usb/devices/3-4",
         "idVendor": "2717",
         "idProduct": "ff88",
-        "manufacturer": "Xiaomi",
-        "product": "MI 9",
+        "manufacturer": "<PHONE>",
+        "product": "<PHONE>",
         "bDeviceClass": "00",
         "bDeviceSubClass": "00",
         "bDeviceProtocol": "00",
@@ -1332,13 +1332,13 @@
       {
         "path": "/sys/bus/hid/devices/0003:2717:FF88.0003",
         "modalias": "hid:b0003g0001v00002717p0000FF88",
-        "uevent": "DRIVER=hid-generic\nHID_ID=0003:00002717:0000FF88\nHID_NAME=Xiaomi MI 9\nHID_PHYS=usb-0000:00:14.0-4/input1\nHID_UNIQ=e8d667b4\nMODALIAS=hid:b0003g0001v00002717p0000FF88",
+        "uevent": "DRIVER=hid-generic\nHID_ID=0003:00002717:0000FF88\nHID_NAME=<PHONE>\nHID_PHYS=usb-0000:00:14.0-4/input1\nHID_UNIQ=<HID_UNIQ>",
         "driver": "hid-generic"
       },
       {
         "path": "/sys/bus/hid/devices/0018:06CB:CE46.0002",
         "modalias": "hid:b0018g0004v000006CBp0000CE46",
-        "uevent": "DRIVER=hid-multitouch\nHID_ID=0018:000006CB:0000CE46\nHID_NAME=3030303142534F54:00 06CB:CE46\nHID_PHYS=i2c-3030303142534F54:00\nHID_UNIQ=\nMODALIAS=hid:b0018g0004v000006CBp0000CE46",
+        "uevent": "DRIVER=hid-multitouch\nHID_ID=0018:000006CB:0000CE46\nHID_NAME=3030303142534F54:00 06CB:CE46\nHID_PHYS=i2c-3030303142534F54:00\nHID_UNIQ=<HID_UNIQ>",
         "driver": "hid-multitouch"
       }
     ],
@@ -4418,7 +4418,7 @@
       "spi_intel_pci",
       "spi_nor"
     ],
-    "dmesg_filtered": "[   13.949034] spi-nor spi0.0: supply vcc not found, using dummy regulator\n[   14.188149] NET: Registered PF_BLUETOOTH protocol family\n[   14.305797] usbcore: registered new interface driver btusb\n[   14.447423] input: 3030303142534F54:00 06CB:CE46 Mouse as /devices/pci0000:00/0000:00:15.0/i2c_designware.0/i2c-0/i2c-3030303142534F54:00/0018:06CB:CE46.0002/input/input8\n[   14.447481] input: 3030303142534F54:00 06CB:CE46 Touchpad as /devices/pci0000:00/0000:00:15.0/i2c_designware.0/i2c-0/i2c-3030303142534F54:00/0018:06CB:CE46.0002/input/input9\n[   14.447531] hid-generic 0018:06CB:CE46.0002: input,hidraw1: I2C HID v1.00 Mouse [3030303142534F54:00 06CB:CE46] on i2c-3030303142534F54:00\n[   15.056926] usbcore: registered new interface driver uvcvideo\n[   15.096132] input: 3030303142534F54:00 06CB:CE46 Mouse as /devices/pci0000:00/0000:00:15.0/i2c_designware.0/i2c-0/i2c-3030303142534F54:00/0018:06CB:CE46.0002/input/input11\n[   15.096996] input: 3030303142534F54:00 06CB:CE46 Touchpad as /devices/pci0000:00/0000:00:15.0/i2c_designware.0/i2c-0/i2c-3030303142534F54:00/0018:06CB:CE46.0002/input/input12\n[   15.097064] hid-multitouch 0018:06CB:CE46.0002: input,hidraw1: I2C HID v1.00 Mouse [3030303142534F54:00 06CB:CE46] on i2c-3030303142534F54:00\n[  238.643942] hid-generic 0003:2717:FF88.0003: input,hidraw0: USB HID v1.01 Keyboard [Xiaomi MI 9] on usb-0000:00:14.0-4/input1\n[  238.681740] usbcore: registered new interface driver cdc_ether\n[  238.694631] rndis_host 3-4:1.2 usb0: register 'rndis_host' at usb-0000:00:14.0-4, RNDIS device, <MAC>\n[  238.694649] usbcore: registered new interface driver rndis_host",
+    "dmesg_filtered": "[   13.949034] spi-nor spi0.0: supply vcc not found, using dummy regulator\n[   14.188149] NET: Registered PF_BLUETOOTH protocol family\n[   14.305797] usbcore: registered new interface driver btusb\n[   14.447423] input: 3030303142534F54:00 06CB:CE46 Mouse as /devices/pci0000:00/0000:00:15.0/i2c_designware.0/i2c-0/i2c-3030303142534F54:00/0018:06CB:CE46.0002/input/input8\n[   14.447481] input: 3030303142534F54:00 06CB:CE46 Touchpad as /devices/pci0000:00/0000:00:15.0/i2c_designware.0/i2c-0/i2c-3030303142534F54:00/0018:06CB:CE46.0002/input/input9\n[   14.447531] hid-generic 0018:06CB:CE46.0002: input,hidraw1: I2C HID v1.00 Mouse [3030303142534F54:00 06CB:CE46] on i2c-3030303142534F54:00\n[   15.056926] usbcore: registered new interface driver uvcvideo\n[   15.096132] input: 3030303142534F54:00 06CB:CE46 Mouse as /devices/pci0000:00/0000:00:15.0/i2c_designware.0/i2c-0/i2c-3030303142534F54:00/0018:06CB:CE46.0002/input/input11\n[   15.096996] input: 3030303142534F54:00 06CB:CE46 Touchpad as /devices/pci0000:00/0000:00:15.0/i2c_designware.0/i2c-0/i2c-3030303142534F54:00/0018:06CB:CE46.0002/input/input12\n[   15.097064] hid-multitouch 0018:06CB:CE46.0002: input,hidraw1: I2C HID v1.00 Mouse [3030303142534F54:00 06CB:CE46] on i2c-3030303142534F54:00\n[  238.643942] hid-generic 0003:2717:FF88.0003: input,hidraw0: USB HID v1.01 Keyboard [<PHONE>] on usb-0000:00:14.0-4/input1\n[  238.681740] usbcore: registered new interface driver cdc_ether\n[  238.694631] rndis_host 3-4:1.2 usb0: register 'rndis_host' at usb-0000:00:14.0-4, RNDIS device, <MAC>\n[  238.694649] usbcore: registered new interface driver rndis_host",
     "candidates": {
       "usb": [
         {

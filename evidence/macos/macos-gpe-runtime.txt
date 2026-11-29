@@ -1,0 +1,7 @@
+    | |   "ACPI Statistics" = {"GpeLastDispatched"=110,"MethodCount"=423122,"SciCount"=345394,"GpeCount"=345289,"FixedEventCount"=0}
+    | |       "EC GPE now" = "enabled"
+    | |       "EC GPE at last halt" = "disabled by macOS, armed by -s0ixecwake"
+    | |       "Last wake source" = "GPE 0x6e (EC), GPE 0x6f"
+    | |       "EC wake" = "armed during Deep Idle (-s0ixecwake): EC GPE 0x6e (EC), enable at I/O 0x187d bit 6"
+    | |       "Wake GPEs armed during halt" = "GPE 0x69, GPE 0x6d, GPE 0x6e (EC)"
+    | | |   "acpi-wake-gpe" = 110

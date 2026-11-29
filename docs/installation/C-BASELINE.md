@@ -49,4 +49,5 @@ C is reversible by removing the patches, but **the recovery medium gap means
 
 - Do not remove `#21` to "test" the storm without a full recovery medium.
 - Do not remove `#20` without tracing every `PPRW` consumer.
-- Do not combine C with the Layer-1 candidate in the same first test.
+- Layer 1 is **C + the E4INI SSDT** by definition; do not add any other
+  experimental change in the same first test.

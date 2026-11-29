@@ -7,7 +7,7 @@ name `\_SB.P8RS`.
 
 | Device | `_STA` | Meaning |
 |---|---:|---|
-| `P8A0` | 15 | table loaded; `_INI` executed |
+| `P8A0` | 15 | table loaded; `P8A0` present. `P8B0/2/4=15` proves `_INI` ran (P8RS would stay 0 otherwise). |
 | `P8B0` | 15 | `P8RS` bit0 = 1 |
 | `P8B1` | 11 | bit0 = 0 |
 | `P8B2` | 15 | |

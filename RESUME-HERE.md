@@ -6,10 +6,11 @@ This file is for a new contributor or agent picking up the repository.
 ## 0. What this repository is
 
 - A **research archive** for the Dynabook G83/HR ACPI GPE 0x6F storm
-  (Phase 1–6, redacted for publication).
+  (Phase 1–8, redacted for publication; Phase 9 added raw data/tools).
 - A **Layer 1 candidate** (Darwin-only E4 mask) with offline build/tests and a
   **single-unit hardware result** (2026-11-28).
 - **Not** an installer, **not** a general fix, **not** long-term validated.
+  Phase 9 did **not** add a new hardware validation or change alpha.2 limits.
 
 The conservative baseline is **C** (OpenCore patches). The maintainer's test
 unit currently runs **Layer 2a** (Layer 1 + OEM `_L6F` restored); that state is
@@ -23,13 +24,14 @@ documented, not shipped as an installer.
    2026-11-28 execution result.
 4. `docs/architecture/LAYER2-LAYER3.md` — Layer 2a result and the remaining
    Layer 2b/3 design.
-5. `docs/compatibility/HR-VS-HS.md` and `REGISTERS.md` — hardware facts.
+5. `docs/COMPATIBILITY.md` and `docs/ACPI-GPIO-INDEX.md` — hardware facts.
 6. `evidence/phase8/` — sanitized probe, Layer 1, and Layer 2a results.
 7. `docs/recovery/ROLLBACK.md` — how to return the test unit to Layer 1 or C.
-8. `research/INDEX.md` — the research map (Phase 1–6).
-9. `errata/` — VOID / NOT EXECUTED / corrected claims.
-10. `PUBLICATION-MANIFEST.md` — what is public and what is not.
-11. `agents/H-INDEPENDENT-REDTEAM.md` — unresolved risks.
+8. `docs/INDEX.md` — goal-based navigation (data, tools, reproduce, coverage).
+9. `research/INDEX.md` — the research map (Phase 1–9).
+10. `errata/` — VOID / NOT EXECUTED / corrected claims.
+11. `PUBLICATION-MANIFEST.md` — what is public and what is not.
+12. `agents/H-INDEPENDENT-REDTEAM.md` — unresolved risks.
 
 ## 2. Build and test (offline only)
 
@@ -51,7 +53,7 @@ hardware run was a separate, explicitly authorized test.
 ## 3. Hard rules
 
 The 2026-11-28 probe/Layer 1/Layer 2a boots were a one-off exception on the
-maintainer's unit, with a verified phone-C recovery medium. The rules below
+maintainer's unit, with a phone-C medium that was user-confirmed booted (not machine-verified). The rules below
 apply to any contributor **without a new, explicit hardware authorization**:
 
 - No register/MMIO/PCI/EC write, no B1/T4a/GEN0/CAGS execution.
@@ -70,10 +72,10 @@ apply to any contributor **without a new, explicit hardware authorization**:
 | Candidate ASL/AML | written, compiled, 41/41 static, 25/25 model, 1071 B |
 | macOS execution | **PASS on the maintainer's unit** (2026-11-28): `E4RS=0x00` |
 | Hardware write | performed once on the maintainer's unit (authorized) |
-| Causal efficacy | L2a boot + 67 s resume: no 0x6F storm; long-term open |
+| Efficacy status | **not proven**; L2a no-storm is consistent but no PCH `EN7`/`GPE0_STS` read; long-term open |
 | E16 | armed orphan; uncharacterised; written risk acceptance for the test |
 | GEN persistence | no live read after `_INI`/resume; oracle is cached |
-| Recovery | phone C verified on the unit; internal ESP backup; no general USB |
+| Recovery | phone C user-confirmed booted (not machine-verified); internal ESP backup; no general USB |
 | Test-unit config | Layer 2a `78ed7bda…`; Layer 1 rollback `00edee32…` |
 | GPE 0x6F enable | **not independently read**; "no storm" is inferred |
 | E16 | uncharacterised; do not mask |
@@ -96,6 +98,9 @@ reopens the work.
    current; do not publish raw ioreg/EFI.
 5. Do not call the result a general fix. E16 and live GEN persistence remain
    open; GPE 0x6F enable was not independently confirmed.
+6. Phase 9 (open-source completeness) is complete: it added raw data, tools,
+   prompts/agent records, and the sibling exchange pack. It did **not** add a
+   new hardware validation or relax the alpha.2 limits.
 
 ## 6. Do not repeat
 
@@ -110,8 +115,8 @@ reopens the work.
 The complete Phase 6 v3 archive (7595 files) is **not** in this repository.
 It remains at the research site:
 
-- local: `~/Documents/Hackintosh-Diagnostics-ARCHIVE/20261129T004558Z/`
-- SD: `/Volumes/OPENCORE/gpe-diag/archive/20261129T004558Z/`
+- local: `<HOME>/Documents/Hackintosh-Diagnostics-ARCHIVE/20261129T004558Z/`
+- SD: `<SD_VOLUME>/gpe-diag/archive/20261129T004558Z/`
 - manifest SHA256: `b5a3d6ac7cab38fcfe5b3980648c47fc76488b2f9b85f409b0a41a35dc8947fd`
 
 This repo contains the redacted, publishable subset. The archive is the source

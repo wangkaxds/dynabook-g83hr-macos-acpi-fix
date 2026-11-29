@@ -1,0 +1,14 @@
+== collected_at ==
+Sat Nov 28 05:35:59 AM UTC 2026
+== uptime ==
+2943.73 20713.10
+ 05:35:59 up 49 min,  1 user,  load average: 1.02, 1.03, 1.00
+== cmdline ==
+BOOT_IMAGE=/sysresccd/boot/x86_64/vmlinuz archisobasedir=sysresccd archisolabel=RESCUE1303 iomem=relaxed
+== kernel ==
+Linux sysrescue 6.18.60-1-lts #1 SMP PREEMPT_DYNAMIC Fri, 30 Oct 2026 12:43:14 +0000 x86_64 GNU/Linux
+bios_vendor=Dynabook Inc.
+bios_version=Version 8.60
+bios_date=07/19/2023
+board_name=A010D/0001
+product_name=dynabook G83/HR

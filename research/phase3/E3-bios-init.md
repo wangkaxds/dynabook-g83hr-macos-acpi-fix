@@ -1,5 +1,8 @@
 # E3 — BIOS 8.60/8.90 GPIO 初始化与 GPE 使能来源调查
 
+> **ERRATA:** `SGWP` writes `PADCFG1[13:10]` (TERM), **not** PMODE; `SPMV`
+> writes PMODE. See `errata/ERRATA-20261129.md` E-2 before citing.
+
 > **只读调查声明**：本轮未写任何寄存器/sysfs/EFI/ACPI/BIOS/EC，未重启，未执行任何
 > updater。`bios_v860.exe` / `bios_v890.exe` 只作为 PE 文件静态解析；`CAB` 未解密、
 > 未运行、未刷写。没有 Linux 启动、没有硬件写入。

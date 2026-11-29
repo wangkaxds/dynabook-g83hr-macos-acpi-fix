@@ -232,7 +232,7 @@
 | guard 失败不写结果 | **PASS** | `L452` `return 2`，不调用 `finish` |
 | 拒绝相对 `EFI` / `.` / symlink（上一版绕过） | **PASS（主要路径）/ PARTIAL（挂载点无关键词）** | `EFI` 的最终组件必含 `/efi`，realpath 后仍拒；`.` 若 CWD 是 `/boot/efi` 或 `<EFI_VOLUME>` 也拒。但若 ESP 挂在 `/mnt/esp` 这类不含 `/efi`、`/boot` 的路径，realpath 后仍可能通过——name-based blocklist 无法识别挂载类型。symlink 同理：指向 `<EFI_VOLUME>` 会被拒，指向 `/mnt/esp` 不会 |
 | 拒绝 `<EFI_VOLUME>` | **PASS** | realpath 后含 `/efi` |
-| 拒绝 `/Volumes/Macintosh HD` | **PARTIAL** | 不含 `/system`，不会被拒；这不是 EFI，但仍可写两个结果文件；不要在 macOS 上跑此脚本（它需要 Linux DSDT/`/dev/mem`） |
+| 拒绝 `<VOLUME> HD` | **PARTIAL** | 不含 `/system`，不会被拒；这不是 EFI，但仍可写两个结果文件；不要在 macOS 上跑此脚本（它需要 Linux DSDT/`/dev/mem`） |
 | 非 blocklist 的系统目录（`/etc`、`/proc`、`/sys`） | **PARTIAL** | 不在 blocklist；`/etc` 可写普通文件，`/proc`/`/sys` 通常写入失败；不是硬件写 |
 
 **复现（纯 Python，复刻 `L442–L450`，未执行脚本）：**

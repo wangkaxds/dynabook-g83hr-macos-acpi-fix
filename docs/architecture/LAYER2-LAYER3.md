@@ -26,8 +26,8 @@ Config hash: `78ed7bda…` (Layer 1 was `00edee32…`).
 | Functions | Wi-Fi/BT/SDXC/USB normal |
 
 Interpretation: restoring OEM `_L6F` did **not** reproduce the 0x6F storm in
-this window. The E4 mask is the likely reason; this is the first efficacy
-evidence. It is single-unit and short-window. A 10-minute 1 Hz sample is kept
+this window. The E4 mask is the likely reason; this is a first **consistency observation**, not a causal test (PCH `EN7`/
+`GPE0_STS` not read). It is single-unit and short-window. A 10-minute 1 Hz sample is kept
 in `evidence/phase8/`.
 
 ### Limits (explicit)

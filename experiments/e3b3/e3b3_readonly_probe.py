@@ -1551,7 +1551,7 @@ def main():
     boot_id = read_text("/proc/sys/kernel/random/boot_id", 256).strip()
     boot_short = (boot_id.split("-")[0] or "unknown")[:8]
 
-    outdir = args.outdir or ("<LINUX_OUT>/e3b3-" + boot_short)
+    outdir = args.outdir or ("./gpe-results/e3b3-" + boot_short)
     outdir = os.path.realpath(outdir)
     low = outdir.lower()
     forbidden = ("/dev", "/proc", "/sys", "/efi", "/boot", "/system")

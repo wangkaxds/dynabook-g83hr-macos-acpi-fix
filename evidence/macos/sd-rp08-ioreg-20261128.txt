@@ -1,0 +1,78 @@
+# RP08 / Realtek RTS522A SD reader ioreg, captured 2026-11-28 14:31:55 PST
+
+      |   "IODeviceMemory" = (({"address"=2217738240,"length"=4096}))
+      |   "IOPCIMSIMessageControl" = 128
+      |   "name" = <"pci10ec,522a">
+      |   "subsystem-id" = <01000000>
+      |   "acpi-pmcap-offset" = 64
+      |   "IOPCIL1PMCapabilities" = 3226655
+      |   "compatible" = <"pci3100,1","pci10ec,522a","pciclass,ff0000","PXSX">
+      |   "IOPCIExpressDeviceCapabilities2" = 788496
+      |   "IOPCIExpressDeviceCapabilities" = 93360064
+      |   "IOReportLegendPublic" = Yes
+      |   "reg" = <00005700000000000000000000000000000000001000570200000000000000000000000000100000>
+      |   "IOPCIPowerManagementCapabilities" = 18446744073571356673
+      |   "IOReportLegend" = ({"IOReportGroupName"="Interrupt Statistics (by index)","IOReportChannels"=((5291294645182070784,4295098369,"               First Level Interrupt Handler Count"),(5291294645182070785,4295098369,"              Second Level Interrupt Handler Count"),(5291294645182070786,4295098369,"        First Level Interrupt Handler Time (MATUs)"),(5291294645182070787,4295098369,"   Second Level Interrupt Handler CPU Time (MATUs)"),(5291294645182070788,4295098369,"Second Level Interrupt Handler System Time (MATUs)")),"IOReportChannelInfo"={"IOReportChannelUnit"=0},"IOReportSubGroupName"="PXSX 1"})
+      |   "device-id" = <2a520000>
+      |   "revision-id" = <01000000>
+      |   "IOPCIAERCapabilities" = 160
+      |   "IOPCIExpressLinkCapabilities2" = 0
+      |   "acpi-path" = "IOACPIPlane:/_SB/PC00@0/RP08@1c0000/PXSX@0"
+      | }
+      | 
+      +-o RealtekRTS522AController  <class RealtekRTS522AController, id 0x1000003a4, registered, matched, active, busy 0 (114 ms), retain 9>
+        | {
+        |   "IOProbeScore" = 1000
+        |   "CFBundleIdentifier" = "science.firewolf.rtsx"
+        |   "IOProviderClass" = "IOPCIDevice"
+        |   "IOClass" = "RealtekRTS522AController"
+        |   "IOMatchCategory" = "IODefaultMatchCategory"
+        |   "IOPCIMatch" = "0x522A10EC"
+        |   "CFBundleIdentifierKernel" = "science.firewolf.rtsx"
+        |   "IOMatchedAtBoot" = Yes
+        |   "Protocol Characteristics" = {"Physical Interconnect"="Secure Digital","Physical Interconnect Location"="Internal"}
+        |   "IOPowerManagement" = {"CapabilityFlags"=33026,"MaxPowerState"=1,"CurrentPowerState"=1}
+        | }
+        | 
+        +-o RealtekPCISDXCSlot  <class RealtekPCISDXCSlot, id 0x1000003c0, registered, matched, active, busy 0 (114 ms), retain 8>
+          | {
+          |   "Card Present" = Yes
+          |   "Card Characteristics" = {"Product Name"="SDABC","Product Revision Level"="v1.0","Serial Number"=<SD_SERIAL>,"Manufacturer ID"=159,"Speed Class"=4,"UHS Speed Grade"=1,"Manufacturing Date"="2026-01","Application ID"=21577,"Video Speed Class"=10,"Card Type"="SDHC","Specification Version"="SD 3.00"}
+          | }
+          | 
+          +-o IOSDHostDriver  <class IOSDHostDriver, id 0x1000003c1, registered, matched, active, busy 0 (114 ms), retain 10>
+            | {
+            | }
+            | 
+            +-o IOSDBlockStorageDevice  <class IOSDBlockStorageDevice, id 0x1000003c2, registered, matched, active, busy 0 (114 ms), retain 7>
+            | | {
+            | |   "IOProbeScore" = 1000
+            | |   "CFBundleIdentifier" = "science.firewolf.rtsx"
+            | |   "IOProviderClass" = "IOSDHostDriver"
+            | |   "IOClass" = "IOSDBlockStorageDevice"
+            | |   "IOMatchCategory" = "IODefaultMatchCategory"
+            | |   "IOMediaIcon" = {"IOBundleResourceFile"="SD.icns","CFBundleIdentifier"="com.apple.iokit.IOSCSIArchitectureModelFamily"}
+            | |   "CFBundleIdentifierKernel" = "science.firewolf.rtsx"
+            | |   "IOMatchedAtBoot" = Yes
+            | |   "device-type" = "Generic"
+            | |   "Device Characteristics" = {"Vendor Name"="Realtek","Product Name"="Built In SDXC Reader"}
+            | |   "IOMinimumSegmentAlignmentByteCount" = 4
+            | | }
+            | | 
+            | +-o IOBlockStorageDriver  <class IOBlockStorageDriver, id 0x1000003c3, registered, matched, active, busy 0 (114 ms), retain 8>
+            |   | {
+            |   |   "IOPropertyMatch" = {"device-type"="Generic"}
+            |   |   "CFBundleIdentifier" = "com.apple.iokit.IOStorageFamily"
+            |   |   "IOProviderClass" = "IOBlockStorageDevice"
+            |   |   "IOClass" = "IOBlockStorageDriver"
+            |   |   "IOProbeScore" = 0
+            |   |   "CFBundleIdentifierKernel" = "com.apple.iokit.IOStorageFamily"
+            |   |   "IOMatchedAtBoot" = Yes
+            |   |   "Statistics" = {"Operations (Write)"=4094,"Latency Time (Write)"=0,"Bytes (Read)"=52930048,"Errors (Write)"=1,"Total Time (Read)"=5970407059,"Latency Time (Read)"=0,"Retries (Read)"=0,"Errors (Read)"=0,"Total Time (Write)"=16181874759,"Bytes (Write)"=42446848,"Operations (Read)"=5049,"Retries (Write)"=0}
+            |   |   "IOMatchCategory" = "IODefaultMatchCategory"
+            |   |   "IOPowerManagement" = {"CapabilityFlags"=0,"CurrentPowerState"=0}
+            |   |   "IOGeneralInterest" = "IOCommand is not serializable"
+            |   | }
+            |   | 
+            |   +-o Unknown SDABC Media  <class IOMedia, id 0x100002777, registered, matched, active, busy 0 (26 ms), retain 12>
+            |     | {

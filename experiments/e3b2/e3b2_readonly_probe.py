@@ -437,12 +437,12 @@ def main():
         return 2
 
     outdir = args.outdir or (
-        "<LINUX_OUT>/e3b2-" + datetime.now(timezone.utc).strftime("%Y%m%d-%H%M%S")
+        "./gpe-results/e3b2-" + datetime.now(timezone.utc).strftime("%Y%m%d-%H%M%S")
     )
     outdir = os.path.realpath(outdir)
     low = outdir.lower()
     if (
-        low in ("/", "")
+        low in ("/", "", "/dev")
         or "/efi" in low
         or "/boot" in low
         or "/system" in low

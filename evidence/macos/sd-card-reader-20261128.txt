@@ -1,0 +1,38 @@
+# Card reader / SD card inventory, captured 2026-11-28 14:25:17 PST
+
+Card Reader:
+
+    Built in SD Card Reader:
+
+      Vendor ID: 0x10ec
+      Device ID: 0x522a
+      Subsystem Vendor ID: 0x3100
+      Subsystem ID: 0x0001
+      Revision: 0x0001
+      Link Width: x1
+      Link Speed: 2.5 GT/s
+
+        SDHC Card (Class 10):
+
+          Product Name: TISDABC
+          Manufacturer ID: 0x9f
+          Revision: v1.0
+          Serial Number: <SD_SERIAL>
+          Manufacturing Date: 2026-01
+          Specification Version: SD 3.00
+          Capacity: 31.27 GB (31,268,536,320 bytes)
+          Removable Media: Yes
+          BSD Name: disk2
+          Partition Map Type: MBR (Master Boot Record)
+          S.M.A.R.T. status: Verified
+          Volumes:
+            OPENCORE:
+              Free: 29.84 GB (29,841,326,080 bytes)
+              Capacity: 31.27 GB (31,268,503,552 bytes)
+              Writable: Yes
+              File System: MS-DOS FAT32
+              BSD Name: disk2s1
+              Mount Point: <SD_VOLUME>
+              Content: Windows_FAT_32
+              Volume UUID: <REDACTED>
+

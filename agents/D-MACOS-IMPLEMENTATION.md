@@ -1,5 +1,11 @@
 # D — macOS/OpenCore implementation (Layer 1)
 
+> **Current status (2026-11-28):** the candidate is 1071 B, 41/41 static,
+> 25/25 logic; Layer 1 (`E4RS=0x00`) and Layer 2a were executed on the
+> maintainer's unit. Any NO-GO/stale count below is historical, not the current
+> single-unit status. See `evidence/phase8/` and `research/phase9/`.
+
+
 > **Author:** main agent (Phase 7 implementation). This is the implementation
 > record; it is **not** an independent subagent report. Independent review is
 > in `agents/E-TEST-AND-RECOVERY.md` and `agents/H-INDEPENDENT-REDTEAM.md`.
@@ -23,7 +29,7 @@ for **GPP_E_4**, while:
 
 | File | Role |
 |---|---|
-| `src/acpi/SSDT-G83HR-E4INI.dsl` | ASL source (`6ca091e0…`, with oracle readers) |
+| `src/acpi/SSDT-G83HR-E4INI.dsl` | ASL source (`ee526751…`, with oracle readers) |
 | `build/SSDT-G83HR-E4INI.aml` | compiled AML, 1071 bytes (`d3529f01…`) |
 | `build/disasm.dsl` | iasl disassembly for review |
 | `scripts/build.sh` | compile + disassemble + checks + hashes |
@@ -70,7 +76,7 @@ No `_L6F`, `_PRW`, `_WAK`, `_PTS`, no PCH `GPE0_EN`, no E16 mask.
 | `0x0B` | `GEN` read is `0`/`0xFFFFFFFF` |
 | `0x08` | `GEN.bit4` already 0 |
 | `0x09` | write did not take (readback bit4 still 1) |
-| `0x0A` | any bit outside bit4 changed (incl. bit16); no restore, bit4 stays 0 |
+| `0x0A` | any other dword change (bit4 may be 0 or 1); no restore, no retry |
 
 ## 5. The only write
 
@@ -82,7 +88,7 @@ GPI_GPE_EN (LPCB + 0x006A016C, dword)
 
 - 32-bit `DWordAcc` field; `Serialized` method.
 - Readback is **full-dword equality**, not just bit16; a partial write or a
-  changed neighbour bit triggers `0x0A`; the method stops and leaves bit4=0 (no restore write).
+  changed neighbour bit triggers `0x0A`; the method stops without restoring (bit4 may be 0 or 1 depending on the readback).
 - No path writes bit4=1; no retry; no in-band re-enable.
 - The race with firmware/OS writers is real and is documented, not solved by
   `Serialized` (AML serialization does not lock hardware).

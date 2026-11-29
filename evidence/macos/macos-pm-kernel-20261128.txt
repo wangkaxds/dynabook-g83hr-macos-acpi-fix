@@ -1,0 +1,382 @@
+# kernel PMRD lines around the sleep/SD test, captured 2026-11-28 14:25:17 PST
+
+Timestamp               Ty Process[PID:TID]
+2026-11-28 14:20:07.847 Df kernel[0:3e90e] PMRD: assertionsUser 0x51->0x50
+2026-11-28 14:20:07.848 Df kernel[0:3e90e] PMRD: DarkWake: sleepASAP 1, clamshell closed 0, disabled 0/0, desktopMode 0, ac 1
+2026-11-28 14:20:07.848 Df kernel[0:7a] PMRD: evaluatePolicy( 3, 0x67 )
+2026-11-28 14:20:07.848 Df kernel[0:7a] PMRD: changePowerStateWithOverrideTo(SLEEP_STATE, 14c0067)
+2026-11-28 14:20:07.848 Df kernel[0:7a] PMRD: PowerChangeOverride (ON_STATE->SLEEP_STATE, 9, 0xc2) tag 0x14c0067
+2026-11-28 14:20:07.848 Df kernel[0:7a] PMRD: trace point 0x10
+2026-11-28 14:20:07.849 Df kernel[0:7a] PMRD: sleep reason Software Sleep
+2026-11-28 14:20:07.849 Df kernel[0:7a] PMRD: === START (ON_STATE->SLEEP_STATE, 9->0, 0x40c2) gen 223, msg 5, tag 14c0067
+2026-11-28 14:20:07.849 Df kernel[0:7a] PMRD: askChangeDown ON_STATE->SLEEP_STATE
+2026-11-28 14:20:07.849 Df kernel[0:7a] PMRD: trace point 0x11
+2026-11-28 14:20:07.850 Df kernel[0:7a] PMRD: trace point 0x11 msgType 0xe0000270 detail 0x00007530
+2026-11-28 14:20:07.850 Df kernel[0:7a] PMRD: askChangeDownDone(0x40c2, 0) type 1, cap 9->0
+2026-11-28 14:20:07.850 Df kernel[0:7a] PMRD: tellChangeDown ON_STATE->SLEEP_STATE
+2026-11-28 14:20:07.850 Df kernel[0:7a] PMRD: trace point 0x11
+2026-11-28 14:20:07.850 Df kernel[0:7a] PMRD: tellChangeDown::userActivityAtSleep 0
+2026-11-28 14:20:07.851 Df kernel[0:7a] PMRD: trace point 0x11 msgType 0xe0000280 detail 0x00007530
+2026-11-28 14:20:07.856 Df kernel[0:3e90e] PMRD: phase 0, standby 1 delay 10800 timer 0, poweroff 0 delay 0 timer 0, hibernate 0x3
+2026-11-28 14:20:07.856 Df kernel[0:3e90e] PMRD: sleep factors 0x220296, LidOpen, ACPower, StandbyNoDelay, USBExternalDevice, ExternalMediaMounted, AutoPowerOffDisabled, LocalUserActivity
+2026-11-28 14:20:07.856 Df kernel[0:3e90e] PMRD: sleep params v2, type 7, flags 0x0, wake 0x187dd0f, timer 0, poweroff 0
+2026-11-28 14:20:07.858 Df kernel[0:3e90e] PMRD: setAggressiveness(0) kPMMinutesToSleep = 0
+2026-11-28 14:20:08.893 Df kernel[0:3e939] PMRD: setAggressiveness(0) kPMMinutesToSleep = 0
+2026-11-28 14:20:08.898 Df kernel[0:3e939] PMRD: MaintenanceWakeCalendarDate 2026/11/28 22:22:58
+2026-11-28 14:20:08.898 Df kernel[0:3e939] PMRD: next alarm (MaintenanceWakeCalendarDate) 2026/11/28 22:22:58
+2026-11-28 14:20:08.898 Df kernel[0:3e939] PMRD: scheduled alarm mask 0x4
+2026-11-28 14:20:08.898 Df kernel[0:7a] PMRD: askChangeDownDone(0x40c2, 0) type 1, cap 9->0
+2026-11-28 14:20:08.898 Df kernel[0:7a] PMRD: tellChangeDown ON_STATE->SLEEP_STATE
+2026-11-28 14:20:08.898 Df kernel[0:7a] PMRD: trace point 0x12
+2026-11-28 14:20:08.900 Df kernel[0:7a] PMRD: kIOMessageSystemWillSleep[0] to __kernel__
+2026-11-28 14:20:08.900 Df kernel[0:7a] PMRD: kIOMessageSystemWillSleep[1] to __kernel__
+2026-11-28 14:20:08.900 Df kernel[0:7a] PMRD: sysPowerDownHandler message kIOMessageSystemWillSleep
+2026-11-28 14:20:08.900 Df kernel[0:7a] PMRD: kIOMessageSystemWillSleep[2] to com.apple.iokit.IOPCIFamily
+2026-11-28 14:20:08.901 Df kernel[0:7a] PMRD: kIOMessageSystemWillSleep[3] to com.apple.driver.AppleACPIPlatform
+2026-11-28 14:20:08.901 Df kernel[0:7a] PMRD: kIOMessageSystemWillSleep[4] to com.apple.driver.AppleCredentialManager
+2026-11-28 14:20:08.902 Df kernel[0:7a] PMRD: kIOMessageSystemWillSleep[5] to com.apple.iokit.EndpointSecurity
+2026-11-28 14:20:08.902 Df kernel[0:7a] PMRD: kIOMessageSystemWillSleep[6] to com.apple.driver.AppleSMC
+2026-11-28 14:20:08.903 Df kernel[0:7a] PMRD: kIOMessageSystemWillSleep[7] to com.apple.iokit.IOHIDFamily
+2026-11-28 14:20:08.903 Df kernel[0:7a] PMRD: kIOMessageSystemWillSleep[8] to com.apple.iokit.IONetworkingFamily
+2026-11-28 14:20:08.904 Df kernel[0:7a] PMRD: kIOMessageSystemWillSleep[9] to com.apple.iokit.IONVMeFamily
+2026-11-28 14:20:08.904 Df kernel[0:7a] PMRD: kIOMessageSystemWillSleep[10] to com.apple.driver.X86PlatformPlugin
+2026-11-28 14:20:08.905 Df kernel[0:7a] PMRD: kIOMessageSystemWillSleep[11] to com.apple.driver.AppleRSMChannel
+2026-11-28 14:20:08.905 Df kernel[0:7a] PMRD: kIOMessageSystemWillSleep[12] to com.apple.iokit.IOGraphicsFamily
+2026-11-28 14:20:08.905 Df kernel[0:7a] PMRD: kIOMessageSystemWillSleep[12] response from com.apple.iokit.IOGraphicsFamily took 0 ms (ack in 90000000 us)
+2026-11-28 14:20:08.906 Df kernel[0:7a] PMRD: kIOMessageSystemWillSleep[13] to com.apple.driver.AGPM
+2026-11-28 14:20:08.906 Df kernel[0:7a] PMRD: kIOMessageSystemWillSleep[14] to com.apple.driver.AppleGraphicsDevicePolicy
+2026-11-28 14:20:08.907 Df kernel[0:7a] PMRD: kIOMessageSystemWillSleep[15] to com.apple.iokit.IOUSBMassStorageDriver
+2026-11-28 14:20:08.907 Df kernel[0:7a] PMRD: kIOMessageSystemWillSleep[16] to com.apple.iokit.IOSCSIBlockCommandsDevice
+2026-11-28 14:20:08.908 Df kernel[0:7a] PMRD: kIOMessageSystemCapabilityChange[17] to __kernel__
+2026-11-28 14:20:08.908 Df kernel[0:7a] PMRD: phase 0, standby 1 delay 10800 timer 86400, poweroff 0 delay 0 timer 0, hibernate 0x3
+2026-11-28 14:20:08.908 Df kernel[0:7a] PMRD: sleep factors 0x220a86, LidOpen, ACPower, USBExternalDevice, ExternalMediaMounted, RTCAlarmScheduled, AutoPowerOffDisabled, LocalUserActivity
+2026-11-28 14:20:08.908 Df kernel[0:7a] PMRD: sleep params v2, type 7, flags 0x0, wake 0x187dd0f, timer 0, poweroff 0
+2026-11-28 14:20:08.908 Df kernel[0:7a] PMRD: kIOMessageSystemCapabilityChange[17] response from __kernel__ took 0 ms (ack in 60000000 us)
+2026-11-28 14:20:08.908 Df kernel[0:7a] PMRD: kIOMessageSystemCapabilityChange[18] to __kernel__
+2026-11-28 14:20:08.908 Df kernel[0:7a] PMRD: sysPowerDownHandler message kIOMessageSystemCapabilityChange
+2026-11-28 14:20:08.908 Df kernel[0:7a] PMRD: sysPowerDownHandler cap 9 -> 0 (flags 1)
+2026-11-28 14:20:08.908 Df kernel[0:7a] PMRD: evaluateSystemSleepPolicyEarly
+2026-11-28 14:20:08.908 Df kernel[0:7a] PMRD: phase 1, standby 1 delay 10800 timer 86400, poweroff 0 delay 0 timer 0, hibernate 0x3
+2026-11-28 14:20:08.908 Df kernel[0:7a] PMRD: sleep factors 0x220a86, LidOpen, ACPower, USBExternalDevice, ExternalMediaMounted, RTCAlarmScheduled, AutoPowerOffDisabled, LocalUserActivity
+2026-11-28 14:20:08.908 Df kernel[0:7a] PMRD: sleep params v2, type 7, flags 0x0, wake 0x187dd0f, timer 0, poweroff 0
+2026-11-28 14:20:08.908 Df kernel[0:7a] PMRD: sysPowerDownHandler max wait 20 s
+2026-11-28 14:20:08.908 Df kernel[0:7a] PMRD: kIOMessageSystemCapabilityChange[18] response from __kernel__ took 0 ms (ack in 20000000 us)
+2026-11-28 14:20:08.908 Df kernel[0:361dd] PMRD: disk_sync_callout ps=4
+2026-11-28 14:20:08.909 Df kernel[0:7a] PMRD: kIOMessageSystemCapabilityChange[19] to com.apple.iokit.IOPCIFamily
+2026-11-28 14:20:08.909 Df kernel[0:7a] PMRD: kIOMessageSystemCapabilityChange[20] to com.apple.driver.AppleACPIPlatform
+2026-11-28 14:20:08.909 Df kernel[0:7a] PMRD: kIOMessageSystemCapabilityChange[21] to com.apple.driver.AppleCredentialManager
+2026-11-28 14:20:08.910 Df kernel[0:7a] PMRD: kIOMessageSystemCapabilityChange[22] to com.apple.iokit.EndpointSecurity
+2026-11-28 14:20:08.910 Df kernel[0:7a] PMRD: kIOMessageSystemCapabilityChange[23] to com.apple.driver.AppleSMC
+2026-11-28 14:20:08.910 Df kernel[0:7a] PMRD: kIOMessageSystemCapabilityChange[24] to com.apple.iokit.IOHIDFamily
+2026-11-28 14:20:08.910 Df kernel[0:7a] PMRD: kIOMessageSystemCapabilityChange[25] to com.apple.iokit.IONetworkingFamily
+2026-11-28 14:20:08.910 Df kernel[0:7a] PMRD: kIOMessageSystemCapabilityChange[26] to com.apple.iokit.IONVMeFamily
+2026-11-28 14:20:08.910 Df kernel[0:7a] PMRD: kIOMessageSystemCapabilityChange[27] to com.apple.driver.X86PlatformPlugin
+2026-11-28 14:20:08.911 Df kernel[0:7a] PMRD: kIOMessageSystemCapabilityChange[28] to com.apple.driver.AppleRSMChannel
+2026-11-28 14:20:08.911 Df kernel[0:7a] PMRD: kIOMessageSystemCapabilityChange[29] to com.apple.iokit.IOGraphicsFamily
+2026-11-28 14:20:08.911 Df kernel[0:7a] PMRD: kIOMessageSystemCapabilityChange[30] to com.apple.driver.AGPM
+2026-11-28 14:20:08.911 Df kernel[0:7a] PMRD: kIOMessageSystemCapabilityChange[31] to com.apple.driver.AppleGraphicsDevicePolicy
+2026-11-28 14:20:08.911 Df kernel[0:7a] PMRD: kIOMessageSystemCapabilityChange[32] to com.apple.iokit.IOUSBMassStorageDriver
+2026-11-28 14:20:08.911 Df kernel[0:7a] PMRD: kIOMessageSystemCapabilityChange[33] to com.apple.iokit.IOSCSIBlockCommandsDevice
+2026-11-28 14:20:08.911 Df kernel[0:7a] PMRD: trace point 0x12 msgType 0xe0000340 detail 0x00015f90
+2026-11-28 14:20:08.912 Df kernel[0:7a] PMRD: Clamshell disabled
+2026-11-28 14:20:08.912 Df kernel[0:7a] PMRD: clamshell closed 0, disabled 1/0, desktopMode 0, ac 1
+2026-11-28 14:20:08.912 Df kernel[0:7a] PMRD: clamshell closed 0, disabled 1/0, desktopMode 0, ac 1
+2026-11-28 14:20:08.918 Df kernel[0:7a] PMRD: kIOMessageSystemCapabilityChange[17] ack from __kernel__ took 10 ms
+2026-11-28 14:20:08.950 Df kernel[0:361dd] PMRD: disk_sync_callout finish
+2026-11-28 14:20:08.950 Df kernel[0:7a] PMRD: kIOMessageSystemCapabilityChange[18] ack from __kernel__ took 41 ms
+2026-11-28 14:20:09.061 Df kernel[0:7a] PMRD: kIOMessageSystemCapabilityChange[29] ack from com.apple.iokit.IOGraphicsFamily took 155 ms
+2026-11-28 14:20:09.061 Df kernel[0:7a] PMRD: trace point 0x13
+2026-11-28 14:20:09.062 Df kernel[0:31cd9] PMRD: tasks suspend
+2026-11-28 14:20:09.062 Df kernel[0:31cd9] PMRD: phase 0, standby 1 delay 10800 timer 86400, poweroff 0 delay 0 timer 0, hibernate 0x3
+2026-11-28 14:20:09.062 Df kernel[0:31cd9] PMRD: sleep factors 0x220a86, LidOpen, ACPower, USBExternalDevice, ExternalMediaMounted, RTCAlarmScheduled, AutoPowerOffDisabled, LocalUserActivity
+2026-11-28 14:20:09.062 Df kernel[0:31cd9] PMRD: sleep params v2, type 7, flags 0x0, wake 0x187dd0f, timer 0, poweroff 0
+2026-11-28 14:20:09.062 Df kernel[0:31cd9] PMRD: hibernateMode 0x0
+2026-11-28 14:20:09.062 Df kernel[0:7a] PMRD: trace point 0x14
+2026-11-28 14:20:09.063 Df kernel[0:7a] PMRD: wrangler kIOMessageDeviceWillPowerOff ps 0
+2026-11-28 14:20:09.063 Df kernel[0:7a] PMRD: evaluatePolicy( 0, 0x0 )
+2026-11-28 14:20:09.063 Df kernel[0:7a] PMRD: trace point 0x14 detail 0x00000001
+2026-11-28 14:20:09.064 Df kernel[0:7a] PMRD: trace point 0x14 detail 0x00000003
+2026-11-28 14:20:09.064 Df kernel[0:7a] PMRD: trace point 0x14 detail 0x00000007
+2026-11-28 14:20:09.065 Df kernel[0:7a] PMRD: trace point 0x14 detail 0x0000000f
+2026-11-28 14:20:09.065 Df kernel[0:7a] PMRD: trace point 0x14 detail 0x0000001f
+2026-11-28 14:20:09.066 Df kernel[0:7a] PMRD: trace point 0x14 detail 0x0000003f
+2026-11-28 14:20:09.067 Df kernel[0:7a] PMRD: trace point 0x14 detail 0x0000007f
+2026-11-28 14:20:09.067 Df kernel[0:7a] PMRD: trace point 0x14 detail 0x000000ff
+2026-11-28 14:20:09.068 Df kernel[0:7a] PMRD: trace point 0x14 detail 0x000001ff
+2026-11-28 14:20:09.069 Df kernel[0:7a] PMRD: trace point 0x14 detail 0x000003ff
+2026-11-28 14:20:09.069 Df kernel[0:7a] PMRD: trace point 0x14 detail 0x000007ff
+2026-11-28 14:20:09.070 Df kernel[0:7a] PMRD: trace point 0x14 detail 0x00000fff
+2026-11-28 14:20:09.071 Df kernel[0:7a] PMRD: trace point 0x14 detail 0x00001fff
+2026-11-28 14:20:09.071 Df kernel[0:7a] PMRD: trace point 0x14 detail 0x00003fff
+2026-11-28 14:20:09.072 Df kernel[0:7a] PMRD: trace point 0x14 detail 0x00007fff
+2026-11-28 14:20:09.086 Df kernel[0:7a] PMRD: wrangler DevicePowerState (ps 0, 1->0)
+2026-11-28 14:20:09.086 Df kernel[0:7a] PMRD: evaluatePolicy( 11, 0x0 )
+2026-11-28 14:20:09.086 Df kernel[0:7a] PMRD: evaluatePolicy( 0, 0x0 )
+2026-11-28 14:20:09.086 Df kernel[0:7a] PMRD: power clamp enabled AppleIntelFramebuffer 10000055d, pendingCap 0x0, ps 0, cflags 0x9
+2026-11-28 14:20:09.089 Df kernel[0:7a] PMRD: trace point 0x14 detail 0x000077ff
+2026-11-28 14:20:09.089 Df kernel[0:7a] PMRD: trace point 0x14 detail 0x000057ff
+2026-11-28 14:20:09.089 Df kernel[0:7a] PMRD: trace point 0x14 detail 0x000057ef
+2026-11-28 14:20:09.090 Df kernel[0:7a] PMRD: power clamp enabled AppleIntelFramebuffer 10000055e, pendingCap 0x0, ps 0, cflags 0x9
+2026-11-28 14:20:09.091 Df kernel[0:7a] PMRD: power clamp enabled AppleIntelFramebuffer 10000055f, pendingCap 0x0, ps 0, cflags 0x9
+2026-11-28 14:20:09.096 Df kernel[0:3ea51] PMRD: trace point 0x14 detail 0x000057ed
+2026-11-28 14:20:09.096 Df kernel[0:3ea51] PMRD: trace point 0x14 detail 0x000057e9
+2026-11-28 14:20:09.097 Df kernel[0:3ea51] PMRD: trace point 0x14 detail 0x000055e9
+2026-11-28 14:20:09.100 Df kernel[0:7a] PMRD: trace point 0x14 detail 0x000054e9
+2026-11-28 14:20:09.104 Df kernel[0:3ea51] PMRD: trace point 0x14 detail 0x000054a9
+2026-11-28 14:20:09.106 Df kernel[0:3ea51] PMRD: trace point 0x14 detail 0x000054a1
+2026-11-28 14:20:09.128 Df kernel[0:3e9c7] PMRD: trace point 0x14 detail 0x000044a1
+2026-11-28 14:20:09.138 Df kernel[0:3ea51] PMRD: trace point 0x14 detail 0x00004481
+2026-11-28 14:20:09.138 Df kernel[0:3ea51] PMRD: trace point 0x14 detail 0x00004081
+2026-11-28 14:20:09.215 Df kernel[0:3ea51] PMRD: trace point 0x14 detail 0x00004001
+2026-11-28 14:20:09.571 Df kernel[0:13c] PMRD: trace point 0x14 detail 0x00004000
+2026-11-28 14:20:14.394 Df kernel[0:7a] PMRD: trace point 0x14 detail 0x00000000
+2026-11-28 14:20:14.395 Df kernel[0:7a] PMRD: trace point 0x15
+2026-11-28 14:20:14.397 Df kernel[0:7a] PMRD: trace point 0x16
+2026-11-28 14:20:14.398 Df kernel[0:7a] PMRD: kIOMessageSystemCapabilityChange[0] to __kernel__
+2026-11-28 14:20:14.398 Df kernel[0:7a] PMRD: kIOMessageSystemCapabilityChange[1] to __kernel__
+2026-11-28 14:20:14.398 Df kernel[0:7a] PMRD: sysPowerDownHandler message kIOMessageSystemCapabilityChange
+2026-11-28 14:20:14.398 Df kernel[0:6f] PMRD: sysPowerDownHandler cap 9 -> 0 (flags 2)
+2026-11-28 14:20:14.399 Df kernel[0:6f] PMRD: kIOMessageSystemCapabilityChange[2] to com.apple.iokit.IOPCIFamily
+2026-11-28 14:20:14.399 Df kernel[0:6f] PMRD: kIOMessageSystemCapabilityChange[3] to com.apple.driver.AppleACPIPlatform
+2026-11-28 14:20:14.400 Df kernel[0:6f] PMRD: kIOMessageSystemCapabilityChange[4] to com.apple.driver.AppleCredentialManager
+2026-11-28 14:20:14.400 Df kernel[0:6f] PMRD: kIOMessageSystemCapabilityChange[5] to com.apple.iokit.EndpointSecurity
+2026-11-28 14:20:14.401 Df kernel[0:6f] PMRD: kIOMessageSystemCapabilityChange[6] to com.apple.driver.AppleSMC
+2026-11-28 14:20:14.402 Df kernel[0:6f] PMRD: kIOMessageSystemCapabilityChange[7] to com.apple.iokit.IOHIDFamily
+2026-11-28 14:20:14.402 Df kernel[0:6f] PMRD: kIOMessageSystemCapabilityChange[8] to com.apple.iokit.IONetworkingFamily
+2026-11-28 14:20:14.403 Df kernel[0:6f] PMRD: kIOMessageSystemCapabilityChange[9] to com.apple.iokit.IONVMeFamily
+2026-11-28 14:20:14.403 Df kernel[0:6f] PMRD: kIOMessageSystemCapabilityChange[10] to com.apple.driver.X86PlatformPlugin
+2026-11-28 14:20:14.404 Df kernel[0:6f] PMRD: kIOMessageSystemCapabilityChange[11] to com.apple.driver.AppleRSMChannel
+2026-11-28 14:20:14.404 Df kernel[0:6f] PMRD: kIOMessageSystemCapabilityChange[12] to com.apple.iokit.IOGraphicsFamily
+2026-11-28 14:20:14.405 Df kernel[0:6f] PMRD: kIOMessageSystemCapabilityChange[13] to com.apple.driver.AGPM
+2026-11-28 14:20:14.405 Df kernel[0:6f] PMRD: kIOMessageSystemCapabilityChange[14] to com.apple.driver.AppleGraphicsDevicePolicy
+2026-11-28 14:20:14.406 Df kernel[0:6f] PMRD: kIOMessageSystemCapabilityChange[15] to com.apple.iokit.IOUSBMassStorageDriver
+2026-11-28 14:20:14.407 Df kernel[0:6f] PMRD: kIOMessageSystemCapabilityChange[16] to com.apple.iokit.IOSCSIBlockCommandsDevice
+2026-11-28 14:20:14.407 Df kernel[0:6f] PMRD: === FINISH (ON_STATE->SLEEP_STATE, 9->0, 0x40c2) gen 223, msg 5, tag 14c0067
+2026-11-28 14:20:14.407 Df kernel[0:6f] PMRD: PowerChangeDone: ON_STATE->SLEEP_STATE
+2026-11-28 14:20:14.407 Df kernel[0:6f] PMRD: setClamShellSleepDisable(0->1)
+2026-11-28 14:20:14.407 Df kernel[0:6f] PMRD: clamshell closed 0, disabled 1/1, desktopMode 0, ac 1
+2026-11-28 14:20:14.407 Df kernel[0:6f] PMRD: System Sleep
+2026-11-28 14:20:14.408 Df kernel[0:6f] PMRD: evaluateSystemSleepPolicyFinal
+2026-11-28 14:20:14.408 Df kernel[0:6f] PMRD: phase 2, standby 1 delay 10800 timer 86400, poweroff 0 delay 0 timer 0, hibernate 0x3
+2026-11-28 14:20:14.408 Df kernel[0:6f] PMRD: sleep factors 0x220a86, LidOpen, ACPower, USBExternalDevice, ExternalMediaMounted, RTCAlarmScheduled, AutoPowerOffDisabled, LocalUserActivity
+2026-11-28 14:20:14.408 Df kernel[0:6f] PMRD: sleep params v2, type 7, flags 0x0, wake 0x187dd0f, timer 0, poweroff 0
+2026-11-28 14:20:14.408 Df kernel[0:6f] PMRD: trace point 0x17
+2026-11-28 14:20:14.409 Df kernel[0:6f] IOPlatformSleepAction -> S0ixStandby
+2026-11-28 14:20:14.437 Df kernel[0:3e9c7] PMRD: trace point 0x18
+2026-11-28 14:20:14.438 Df kernel[0:3e9c7] PMRD: trace point 0x19
+2026-11-28 14:20:14.508 Df kernel[0:3e9c7] (AppleACPIPlatform) AppleACPIPlatformPower Wake reason: PWRB (User)
+2026-11-28 14:20:14.508 Df kernel[0:3ea51] (AppleACPIPlatform) AppleACPIPlatformPower Wake reason: PWRB (User)
+2026-11-28 14:20:14.508 Df kernel[0:3ea51] PMRD: trace point 0x23
+2026-11-28 14:20:14.509 Df kernel[0:3ea51] PMRD: trace point 0x22
+2026-11-28 14:20:14.510 Df kernel[0:3ea51] IOPlatformWakeAction -> S0ixStandby
+2026-11-28 14:20:14.530 Df kernel[0:13c] PMRD: display wrangler tickled1 1 lastSleepReason 103
+2026-11-28 14:20:14.530 Df kernel[0:13c] PMRD: display wrangler tickled
+2026-11-28 14:20:14.530 Df kernel[0:3ea51] PMRD: Taking snapshot. bytesRemaining: 163684
+2026-11-28 14:20:14.531 Df kernel[0:3ea51] PMRD: stack_snapshot_from_kernel returned 0x34. pid: 0 bufsize:0x27f64 flags:0x101810108 bytesWritten: 0
+2026-11-28 14:20:14.531 Df kernel[0:3ea51] PMRD: Taking snapshot. bytesRemaining: 163684
+2026-11-28 14:20:14.531 Df kernel[0:3ea51] PMRD: stack_snapshot_from_kernel returned 0x0. pid: 0 bufsize:0x27f64 flags:0x1810108 bytesWritten: 18976
+2026-11-28 14:20:14.531 Df kernel[0:3ea51] PMRD: Alloc in zipping 1 items of size 5944
+2026-11-28 14:20:14.531 Df kernel[0:3ea51] PMRD: Offset 5952
+2026-11-28 14:20:14.531 Df kernel[0:3ea51] PMRD: Alloc in zipping 4096 items of size 2
+2026-11-28 14:20:14.531 Df kernel[0:3ea51] PMRD: Offset 14144
+2026-11-28 14:20:14.531 Df kernel[0:3ea51] PMRD: Alloc in zipping 4096 items of size 2
+2026-11-28 14:20:14.531 Df kernel[0:3ea51] PMRD: Offset 22336
+2026-11-28 14:20:14.531 Df kernel[0:3ea51] PMRD: Alloc in zipping 1024 items of size 2
+2026-11-28 14:20:14.531 Df kernel[0:3ea51] PMRD: Offset 24384
+2026-11-28 14:20:14.531 Df kernel[0:3ea51] PMRD: Alloc in zipping 512 items of size 4
+2026-11-28 14:20:14.531 Df kernel[0:3ea51] PMRD: Offset 26432
+2026-11-28 14:20:14.531 Df kernel[0:3ea51] PMRD: PMRD inited the zlib allocation routines
+2026-11-28 14:21:01.953 Df kernel[0:75d] PMRD: System Wake
+2026-11-28 14:21:01.953 Df kernel[0:75d] PMRD: changePowerStateWithTagToPriv(ON_STATE, 14d0002)
+2026-11-28 14:21:01.953 Df kernel[0:75d] PMRD: evaluatePolicy( 5, 0x1 )
+2026-11-28 14:21:01.953 Df kernel[0:75d] PMRD: wrangler DevicePowerState (ps 0, 0->4)
+2026-11-28 14:21:01.953 Df kernel[0:75d] PMRD: evaluatePolicy( 1, 0x0 )
+2026-11-28 14:21:01.953 Df kernel[0:75d] PMRD: power clamped IODisplayWrangler 100000547, ps 4->0, cflags 0x2)
+2026-11-28 14:21:01.954 Df kernel[0:75d] PMRD: PowerChangeOverride (SLEEP_STATE->ON_STATE, 0, 0x2) tag 0x14d0002
+2026-11-28 14:21:01.954 Df kernel[0:75d] PMRD: trace point 0x24
+2026-11-28 14:21:01.955 Df kernel[0:75d] PMRD: kIOMessageSystemWillPowerOn to __kernel__
+2026-11-28 14:21:01.955 Df kernel[0:75d] PMRD: kIOMessageSystemWillPowerOn to __kernel__
+2026-11-28 14:21:01.955 Df kernel[0:75d] PMRD: sysPowerDownHandler message kIOMessageSystemWillPowerOn
+2026-11-28 14:21:01.955 Df kernel[0:75d] PMRD: kIOMessageSystemWillPowerOn to com.apple.iokit.IOPCIFamily
+2026-11-28 14:21:02.312 Df kernel[0:75d] PMRD: kIOMessageSystemWillPowerOn to com.apple.driver.AppleACPIPlatform
+2026-11-28 14:21:02.313 Df kernel[0:75d] PMRD: kIOMessageSystemWillPowerOn to com.apple.driver.AppleCredentialManager
+2026-11-28 14:21:02.314 Df kernel[0:75d] PMRD: kIOMessageSystemWillPowerOn to com.apple.iokit.EndpointSecurity
+2026-11-28 14:21:02.315 Df kernel[0:75d] PMRD: kIOMessageSystemWillPowerOn to com.apple.driver.AppleSMC
+2026-11-28 14:21:02.656 Df kernel[0:75d] PMRD: kIOMessageSystemWillPowerOn to com.apple.iokit.IOHIDFamily
+2026-11-28 14:21:02.658 Df kernel[0:75d] PMRD: kIOMessageSystemWillPowerOn to com.apple.iokit.IONetworkingFamily
+2026-11-28 14:21:02.658 Df kernel[0:75d] PMRD: kIOMessageSystemWillPowerOn to com.apple.iokit.IONVMeFamily
+2026-11-28 14:21:03.001 Df kernel[0:75d] PMRD: kIOMessageSystemWillPowerOn to com.apple.driver.X86PlatformPlugin
+2026-11-28 14:21:03.002 Df kernel[0:75d] PMRD: kIOMessageSystemWillPowerOn to com.apple.driver.AppleRSMChannel
+2026-11-28 14:21:03.359 Df kernel[0:75d] PMRD: kIOMessageSystemWillPowerOn to com.apple.iokit.IOGraphicsFamily
+2026-11-28 14:21:03.694 Df kernel[0:3ea51] PMRD: Successfully saved stackshot to NVRAM
+2026-11-28 14:21:04.546 Df kernel[0:3ea51] PMRD: Deleting any sleepwake failure data in nvram
+2026-11-28 14:21:04.546 Df kernel[0:75d] PMRD: kIOMessageSystemWillPowerOn to com.apple.driver.AGPM
+2026-11-28 14:21:04.547 Df kernel[0:75d] PMRD: kIOMessageSystemWillPowerOn to com.apple.driver.AppleGraphicsDevicePolicy
+2026-11-28 14:21:04.566 Df kernel[0:75d] PMRD: kIOMessageSystemWillPowerOn to com.apple.iokit.IOUSBMassStorageDriver
+2026-11-28 14:21:04.566 Df kernel[0:75d] PMRD: kIOMessageSystemWillPowerOn to com.apple.iokit.IOSCSIBlockCommandsDevice
+2026-11-28 14:21:04.624 Df kernel[0:75d] PMRD: kIOMessageSystemWillPowerOn to pid 111, powerd
+2026-11-28 14:21:04.624 Df kernel[0:3e353] PMRD: kIOMessageSystemWillPowerOn to pid 140, apsd
+2026-11-28 14:21:04.624 Df kernel[0:3e353] PMRD: kIOMessageSystemWillPowerOn to pid 223, airportd
+2026-11-28 14:21:04.643 Df kernel[0:3e353] PMRD: kIOMessageSystemWillPowerOn to com.apple.plugin.IOgPTPPlugin
+2026-11-28 14:21:04.644 Df kernel[0:3e353] PMRD: kIOMessageSystemWillPowerOn to pid 368, WirelessRadioMan
+2026-11-28 14:21:04.664 Df kernel[0:3ea51] PMRD: kIOMessageSystemWillPowerOn to pid 166, corebrightnessd
+2026-11-28 14:21:04.665 Df kernel[0:3ea51] PMRD: kIOMessageSystemWillPowerOn to pid 155, PerfPowerService
+2026-11-28 14:21:04.665 Df kernel[0:3ea51] PMRD: kIOMessageSystemWillPowerOn to pid 209, loginwindow
+2026-11-28 14:21:04.665 Df kernel[0:3ea51] PMRD: kIOMessageSystemWillPowerOn to pid 209, loginwindow
+2026-11-28 14:21:04.665 Df kernel[0:3ea51] PMRD: kIOMessageSystemWillPowerOn to pid 429, ContinuityCaptur
+2026-11-28 14:21:04.666 Df kernel[0:3ea51] PMRD: kIOMessageSystemWillPowerOn to pid 487, sharingd
+2026-11-28 14:21:04.666 Df kernel[0:3ea51] PMRD: kIOMessageSystemWillPowerOn to pid 540, milod
+2026-11-28 14:21:04.666 Df kernel[0:3ea51] PMRD: kIOMessageSystemWillPowerOn to pid 462, Safari
+2026-11-28 14:21:04.666 Df kernel[0:3ea51] PMRD: === START (SLEEP_STATE->ON_STATE, 0->f, 0x2002) gen 224, msg 7, tag 14d0002
+2026-11-28 14:21:04.666 Df kernel[0:3ea51] PMRD: kIOMessageSystemCapabilityChange[0] to __kernel__
+2026-11-28 14:21:04.668 Df kernel[0:3ea51] PMRD: kIOMessageSystemCapabilityChange[1] to __kernel__
+2026-11-28 14:21:04.668 Df kernel[0:3ea51] PMRD: sysPowerDownHandler message kIOMessageSystemCapabilityChange
+2026-11-28 14:21:04.668 Df kernel[0:3ea51] PMRD: sysPowerDownHandler cap 0 -> f (flags 1)
+2026-11-28 14:21:04.671 Df kernel[0:3ea51] PMRD: kIOMessageSystemCapabilityChange[2] to com.apple.iokit.IOPCIFamily
+2026-11-28 14:21:04.671 Df kernel[0:3ea51] PMRD: kIOMessageSystemCapabilityChange[3] to com.apple.driver.AppleACPIPlatform
+2026-11-28 14:21:04.672 Df kernel[0:6f] PMRD: kIOMessageSystemCapabilityChange[4] to com.apple.driver.AppleCredentialManager
+2026-11-28 14:21:04.673 Df kernel[0:6f] PMRD: kIOMessageSystemCapabilityChange[5] to com.apple.iokit.EndpointSecurity
+2026-11-28 14:21:04.673 Df kernel[0:6f] PMRD: kIOMessageSystemCapabilityChange[6] to com.apple.driver.AppleSMC
+2026-11-28 14:21:04.674 Df kernel[0:6f] PMRD: kIOMessageSystemCapabilityChange[7] to com.apple.iokit.IOHIDFamily
+2026-11-28 14:21:04.675 Df kernel[0:6f] PMRD: kIOMessageSystemCapabilityChange[8] to com.apple.iokit.IONetworkingFamily
+2026-11-28 14:21:04.675 Df kernel[0:6f] PMRD: kIOMessageSystemCapabilityChange[9] to com.apple.iokit.IONVMeFamily
+2026-11-28 14:21:04.676 Df kernel[0:6f] PMRD: kIOMessageSystemCapabilityChange[10] to com.apple.driver.X86PlatformPlugin
+2026-11-28 14:21:04.676 Df kernel[0:6f] PMRD: kIOMessageSystemCapabilityChange[11] to com.apple.driver.AppleRSMChannel
+2026-11-28 14:21:04.677 Df kernel[0:6f] PMRD: kIOMessageSystemCapabilityChange[12] to com.apple.iokit.IOGraphicsFamily
+2026-11-28 14:21:04.678 Df kernel[0:6f] PMRD: kIOMessageSystemCapabilityChange[13] to com.apple.driver.AGPM
+2026-11-28 14:21:04.678 Df kernel[0:6f] PMRD: kIOMessageSystemCapabilityChange[14] to com.apple.driver.AppleGraphicsDevicePolicy
+2026-11-28 14:21:04.679 Df kernel[0:6f] PMRD: kIOMessageSystemCapabilityChange[15] to com.apple.iokit.IOUSBMassStorageDriver
+2026-11-28 14:21:04.679 Df kernel[0:6f] PMRD: kIOMessageSystemCapabilityChange[16] to com.apple.iokit.IOSCSIBlockCommandsDevice
+2026-11-28 14:21:04.679 Df kernel[0:7a] PMRD: trace point 0x25
+2026-11-28 14:21:04.681 Df kernel[0:3e353] PMRD: power clamp removed IODisplayWrangler 100000547, pendingCap 0xf, ps 4, cflags 0x9
+2026-11-28 14:21:04.683 Df kernel[0:3e353] PMRD: trace point 0x26
+2026-11-28 14:21:04.695 Df kernel[0:3ea51] PMRD: trace point 0x27
+2026-11-28 14:21:04.696 Df kernel[0:3ea51] PMRD: Clamshell opened
+2026-11-28 14:21:04.696 Df kernel[0:3ea51] PMRD: clamshell closed 0, disabled 1/1, desktopMode 0, ac 1
+2026-11-28 14:21:04.696 Df kernel[0:3ea51] PMRD: clamshell closed 0, disabled 1/1, desktopMode 0, ac 1
+2026-11-28 14:21:04.696 Df kernel[0:3ea51] PMRD: clamshell tickled 1 lastSleepReason 0
+2026-11-28 14:21:04.727 Df kernel[0:3ea51] PMRD: power clamp removed AppleIntelFramebuffer 10000055d, pendingCap 0xf, ps 2, cflags 0x2
+2026-11-28 14:21:04.727 Df kernel[0:3ea51] PMRD: Added IODisplayWrangler to idle sleep preventers list (Total 1)
+2026-11-28 14:21:04.727 Df kernel[0:3ea51] PMRD: Idle Sleep Preventers: IODisplayWrangler
+2026-11-28 14:21:04.727 Df kernel[0:3ea51] PMRD: changePowerStateWithTagTo(ON_STATE, 14e0003)
+2026-11-28 14:21:04.727 Df kernel[0:3ea51] PMRD: wrangler kIOMessageDeviceHasPoweredOn ps 4
+2026-11-28 14:21:04.727 Df kernel[0:3ea51] PMRD: evaluatePolicy( 1, 0x0 )
+2026-11-28 14:21:04.727 Df kernel[0:3ea51] PMRD: evaluatePolicy( 10, 0x0 )
+2026-11-28 14:21:04.727 Df kernel[0:3ea51] PMRD: idle sleep timer disabled
+2026-11-28 14:21:04.728 Df kernel[0:3ea51] PMRD: changePowerStateWithTagToPriv(ON_STATE, 14f0008)
+2026-11-28 14:21:04.729 Df kernel[0:7a] PMRD: trace point 0x27 detail 0x00000001
+2026-11-28 14:21:04.729 Df kernel[0:3ea51] PMRD: disk spindown restored to 10 min
+2026-11-28 14:21:04.776 Df kernel[0:3e58d] PMRD: trace point 0x27 detail 0x00000003
+2026-11-28 14:21:04.777 Df kernel[0:3e58d] PMRD: trace point 0x27 detail 0x00000007
+2026-11-28 14:21:04.777 Df kernel[0:3e58d] PMRD: trace point 0x27 detail 0x0000000f
+2026-11-28 14:21:04.778 Df kernel[0:3e58d] PMRD: trace point 0x27 detail 0x0000001f
+2026-11-28 14:21:04.779 Df kernel[0:3e58d] PMRD: trace point 0x27 detail 0x0000003f
+2026-11-28 14:21:04.779 Df kernel[0:3e58d] PMRD: trace point 0x27 detail 0x0000007f
+2026-11-28 14:21:04.780 Df kernel[0:3e58d] PMRD: trace point 0x27 detail 0x000000ff
+2026-11-28 14:21:04.781 Df kernel[0:3e58d] PMRD: trace point 0x27 detail 0x000001ff
+2026-11-28 14:21:04.781 Df kernel[0:3e58d] PMRD: trace point 0x27 detail 0x000003ff
+2026-11-28 14:21:04.782 Df kernel[0:3e58d] PMRD: trace point 0x27 detail 0x000007ff
+2026-11-28 14:21:04.783 Df kernel[0:3e58d] PMRD: trace point 0x27 detail 0x00000fff
+2026-11-28 14:21:04.784 Df kernel[0:3e58d] PMRD: trace point 0x27 detail 0x00001fff
+2026-11-28 14:21:04.785 Df kernel[0:3e58d] PMRD: trace point 0x27 detail 0x00003fff
+2026-11-28 14:21:04.786 Df kernel[0:3e58d] PMRD: trace point 0x27 detail 0x00007fff
+2026-11-28 14:21:04.787 Df kernel[0:7a] PMRD: power clamp removed AppleIntelFramebuffer 10000055e, pendingCap 0xf, ps 2, cflags 0x9
+2026-11-28 14:21:04.788 Df kernel[0:7a] PMRD: power clamp removed AppleIntelFramebuffer 10000055f, pendingCap 0xf, ps 2, cflags 0x9
+2026-11-28 14:21:04.812 Df kernel[0:3ea51] PMRD: trace point 0x27 detail 0x000077ff
+2026-11-28 14:21:04.814 Df kernel[0:3ea6b] PMRD: trace point 0x27 detail 0x000057ff
+2026-11-28 14:21:04.817 Df kernel[0:7f] PMRD: power clamp removed AppleHDADriver 1000005a9, pendingCap 0xf, ps 1, cflags 0x9
+2026-11-28 14:21:04.839 Df kernel[0:3ea51] PMRD: trace point 0x27 detail 0x000056ff
+2026-11-28 14:21:04.867 Df kernel[0:3de76] PMRD: trace point 0x27 detail 0x000056bf
+2026-11-28 14:21:04.886 Df kernel[0:3ea6b] PMRD: trace point 0x27 detail 0x000056af
+2026-11-28 14:21:04.917 Df kernel[0:3de76] PMRD: setAggressiveness(0) kPMMinutesToSleep = 0
+2026-11-28 14:21:04.921 Df kernel[0:3ea51] PMRD: assertionsUser 0x50->0x51
+2026-11-28 14:21:04.984 Df kernel[0:7a] PMRD: trace point 0x27 detail 0x000056a7
+2026-11-28 14:21:04.986 Df kernel[0:7a] PMRD: trace point 0x27 detail 0x000056a5
+2026-11-28 14:21:04.989 Df kernel[0:7a] PMRD: trace point 0x27 detail 0x000052a5
+2026-11-28 14:21:04.990 Df kernel[0:7a] PMRD: trace point 0x27 detail 0x000052a1
+2026-11-28 14:21:05.008 Df kernel[0:7a] PMRD: trace point 0x27 detail 0x00005281
+2026-11-28 14:21:05.069 Df kernel[0:3ea45] PMRD: assertionsUser 0x51->0x50
+2026-11-28 14:21:05.156 Df kernel[0:7a] PMRD: trace point 0x27 detail 0x00001281
+2026-11-28 14:21:05.157 Df kernel[0:7a] PMRD: trace point 0x27 detail 0x00001201
+2026-11-28 14:21:05.601 Df kernel[0:7a] PMRD: trace point 0x27 detail 0x00001001
+2026-11-28 14:21:05.643 Df kernel[0:7a] PMRD: trace point 0x27 detail 0x00000001
+2026-11-28 14:21:05.958 Df kernel[0:3ea45] PMRD: setAggressiveness(0) kPMMinutesToSleep = 0
+2026-11-28 14:21:06.103 Df kernel[0:7a] PMRD: trace point 0x27 detail 0x00000000
+2026-11-28 14:21:06.103 Df kernel[0:7a] PMRD: system wake events: PWRB
+2026-11-28 14:21:06.103 Df kernel[0:7a] PMRD: trace point 0x28
+2026-11-28 14:21:06.104 Df kernel[0:7a] PMRD: kIOMessageSystemCapabilityChange[0] to __kernel__
+2026-11-28 14:21:06.104 Df kernel[0:7a] PMRD: kIOMessageSystemCapabilityChange[1] to __kernel__
+2026-11-28 14:21:06.104 Df kernel[0:7a] PMRD: sysPowerDownHandler message kIOMessageSystemCapabilityChange
+2026-11-28 14:21:06.104 Df kernel[0:7a] PMRD: sysPowerDownHandler cap 0 -> f (flags 2)
+2026-11-28 14:21:06.104 Df kernel[0:7a] PMRD: kIOMessageSystemCapabilityChange[1] response from __kernel__ took 0 ms (ack in 110000000 us)
+2026-11-28 14:21:06.104 Df kernel[0:3e97a] PMRD: disk_sync_callout ps=2
+2026-11-28 14:21:06.104 Df kernel[0:380] PMRD: component trace point 0x02 data 0x00000003
+2026-11-28 14:21:06.105 Df kernel[0:7a] PMRD: kIOMessageSystemCapabilityChange[2] to com.apple.iokit.IOPCIFamily
+2026-11-28 14:21:06.105 Df kernel[0:7a] PMRD: kIOMessageSystemCapabilityChange[3] to com.apple.driver.AppleACPIPlatform
+2026-11-28 14:21:06.106 Df kernel[0:3e97a] PMRD: disk_sync_callout finish
+2026-11-28 14:21:06.106 Df kernel[0:7a] PMRD: kIOMessageSystemCapabilityChange[4] to com.apple.driver.AppleCredentialManager
+2026-11-28 14:21:06.107 Df kernel[0:7a] PMRD: kIOMessageSystemCapabilityChange[5] to com.apple.iokit.EndpointSecurity
+2026-11-28 14:21:06.107 Df kernel[0:7a] PMRD: kIOMessageSystemCapabilityChange[6] to com.apple.driver.AppleSMC
+2026-11-28 14:21:06.107 Df kernel[0:7a] PMRD: kIOMessageSystemCapabilityChange[7] to com.apple.iokit.IOHIDFamily
+2026-11-28 14:21:06.107 Df kernel[0:7a] PMRD: kIOMessageSystemCapabilityChange[8] to com.apple.iokit.IONetworkingFamily
+2026-11-28 14:21:06.108 Df kernel[0:7a] PMRD: kIOMessageSystemCapabilityChange[9] to com.apple.iokit.IONVMeFamily
+2026-11-28 14:21:06.108 Df kernel[0:7a] PMRD: kIOMessageSystemCapabilityChange[10] to com.apple.driver.X86PlatformPlugin
+2026-11-28 14:21:06.108 Df kernel[0:7a] PMRD: kIOMessageSystemCapabilityChange[11] to com.apple.driver.AppleRSMChannel
+2026-11-28 14:21:06.109 Df kernel[0:7a] PMRD: kIOMessageSystemCapabilityChange[12] to com.apple.iokit.IOGraphicsFamily
+2026-11-28 14:21:06.109 Df kernel[0:7a] PMRD: kIOMessageSystemCapabilityChange[13] to com.apple.driver.AGPM
+2026-11-28 14:21:06.109 Df kernel[0:7a] PMRD: kIOMessageSystemCapabilityChange[14] to com.apple.driver.AppleGraphicsDevicePolicy
+2026-11-28 14:21:06.109 Df kernel[0:7a] PMRD: kIOMessageSystemCapabilityChange[15] to com.apple.iokit.IOUSBMassStorageDriver
+2026-11-28 14:21:06.110 Df kernel[0:7a] PMRD: kIOMessageSystemCapabilityChange[16] to com.apple.iokit.IOSCSIBlockCommandsDevice
+2026-11-28 14:21:06.110 Df kernel[0:7a] PMRD: trace point 0x28 msgType 0xe0000340 detail 0x0001adb0
+2026-11-28 14:21:06.110 Df kernel[0:7a] PMRD: kIOMessageSystemCapabilityChange[1] ack from __kernel__ took 5 ms
+2026-11-28 14:21:06.110 Df kernel[0:7a] PMRD: trace point 0x28 msgType 0xe0000340 detail 0x00007530
+2026-11-28 14:21:06.150 Df kernel[0:7a] PMRD: tellChangeUp SLEEP_STATE->ON_STATE
+2026-11-28 14:21:06.150 Df kernel[0:7a] PMRD: trace point 0x29
+2026-11-28 14:21:06.151 Df kernel[0:7a] PMRD: kIOMessageSystemHasPoweredOn to __kernel__
+2026-11-28 14:21:06.151 Df kernel[0:7a] PMRD: kIOMessageSystemHasPoweredOn to __kernel__
+2026-11-28 14:21:06.151 Df kernel[0:7a] PMRD: sysPowerDownHandler message kIOMessageSystemHasPoweredOn
+2026-11-28 14:21:06.152 Df kernel[0:7a] PMRD: kIOMessageSystemHasPoweredOn to com.apple.iokit.IOPCIFamily
+2026-11-28 14:21:06.152 Df kernel[0:7a] PMRD: kIOMessageSystemHasPoweredOn to com.apple.driver.AppleACPIPlatform
+2026-11-28 14:21:06.152 Df kernel[0:7a] PMRD: kIOMessageSystemHasPoweredOn to com.apple.driver.AppleCredentialManager
+2026-11-28 14:21:06.153 Df kernel[0:7a] PMRD: kIOMessageSystemHasPoweredOn to com.apple.iokit.EndpointSecurity
+2026-11-28 14:21:06.153 Df kernel[0:7a] PMRD: kIOMessageSystemHasPoweredOn to com.apple.driver.AppleSMC
+2026-11-28 14:21:06.153 Df kernel[0:7a] PMRD: kIOMessageSystemHasPoweredOn to com.apple.iokit.IOHIDFamily
+2026-11-28 14:21:06.153 Df kernel[0:7a] PMRD: kIOMessageSystemHasPoweredOn to com.apple.iokit.IONetworkingFamily
+2026-11-28 14:21:06.154 Df kernel[0:7a] PMRD: kIOMessageSystemHasPoweredOn to com.apple.iokit.IONVMeFamily
+2026-11-28 14:21:06.154 Df kernel[0:7a] PMRD: kIOMessageSystemHasPoweredOn to com.apple.driver.X86PlatformPlugin
+2026-11-28 14:21:06.155 Df kernel[0:7a] PMRD: kIOMessageSystemHasPoweredOn to com.apple.driver.AppleRSMChannel
+2026-11-28 14:21:06.155 Df kernel[0:7a] PMRD: kIOMessageSystemHasPoweredOn to com.apple.iokit.IOGraphicsFamily
+2026-11-28 14:21:06.259 Df kernel[0:7a] PMRD: kIOMessageSystemHasPoweredOn to com.apple.driver.AGPM
+2026-11-28 14:21:06.259 Df kernel[0:7a] PMRD: kIOMessageSystemHasPoweredOn to com.apple.driver.AppleGraphicsDevicePolicy
+2026-11-28 14:21:06.260 Df kernel[0:7a] PMRD: kIOMessageSystemHasPoweredOn to com.apple.iokit.IOUSBMassStorageDriver
+2026-11-28 14:21:06.260 Df kernel[0:7a] PMRD: kIOMessageSystemHasPoweredOn to com.apple.iokit.IOSCSIBlockCommandsDevice
+2026-11-28 14:21:06.262 Df kernel[0:7a] PMRD: kIOMessageSystemHasPoweredOn to pid 111, powerd
+2026-11-28 14:21:06.262 Df kernel[0:7a] PMRD: kIOMessageSystemHasPoweredOn to pid 140, apsd
+2026-11-28 14:21:06.262 Df kernel[0:7a] PMRD: kIOMessageSystemHasPoweredOn to pid 223, airportd
+2026-11-28 14:21:06.263 Df kernel[0:7a] PMRD: kIOMessageSystemHasPoweredOn to com.apple.plugin.IOgPTPPlugin
+2026-11-28 14:21:06.263 Df kernel[0:7a] PMRD: kIOMessageSystemHasPoweredOn to pid 368, WirelessRadioMan
+2026-11-28 14:21:06.263 Df kernel[0:7a] PMRD: kIOMessageSystemHasPoweredOn to pid 166, corebrightnessd
+2026-11-28 14:21:06.263 Df kernel[0:7a] PMRD: kIOMessageSystemHasPoweredOn to pid 155, PerfPowerService
+2026-11-28 14:21:06.263 Df kernel[0:7a] PMRD: kIOMessageSystemHasPoweredOn to pid 209, loginwindow
+2026-11-28 14:21:06.264 Df kernel[0:7a] PMRD: kIOMessageSystemHasPoweredOn to pid 209, loginwindow
+2026-11-28 14:21:06.264 Df kernel[0:7a] PMRD: kIOMessageSystemHasPoweredOn to pid 429, ContinuityCaptur
+2026-11-28 14:21:06.264 Df kernel[0:7a] PMRD: kIOMessageSystemHasPoweredOn to pid 487, sharingd
+2026-11-28 14:21:06.264 Df kernel[0:7a] PMRD: kIOMessageSystemHasPoweredOn to pid 540, milod
+2026-11-28 14:21:06.264 Df kernel[0:7a] PMRD: kIOMessageSystemHasPoweredOn to pid 462, Safari
+2026-11-28 14:21:06.264 Df kernel[0:7a] PMRD: === FINISH (SLEEP_STATE->ON_STATE, 0->f, 0x2002) gen 224, msg 7, tag 14d0002
+2026-11-28 14:21:06.264 Df kernel[0:7a] PMRD: cpu assertion held for 18446718977159 ms by 0x0
+2026-11-28 14:21:06.264 Df kernel[0:7a] PMRD: trace point 0x00
+2026-11-28 14:21:06.264 Df kernel[0:7a] PMRD: PowerChangeDone: SLEEP_STATE->ON_STATE
+2026-11-28 14:21:06.264 Df kernel[0:7a] PMRD: PowerChangeOverride (ON_STATE->ON_STATE, f, 0x2) tag 0x14e0003
+2026-11-28 14:21:06.264 Df kernel[0:7a] PMRD: PowerChangeDone: ON_STATE->ON_STATE
+2026-11-28 14:21:06.264 Df kernel[0:7a] PMRD: PowerChangeOverride (ON_STATE->ON_STATE, f, 0x2) tag 0x14f0008
+2026-11-28 14:21:06.264 Df kernel[0:7a] PMRD: PowerChangeDone: ON_STATE->ON_STATE
+2026-11-28 14:21:06.264 Df kernel[0:3e941] PMRD: assertionsUser 0x50->0x51
+2026-11-28 14:21:06.292 Df kernel[0:3e941] PMRD: setAggressiveness(0) kPMMinutesToSleep = 0
+2026-11-28 14:21:06.315 Df kernel[0:380] PMRD: component trace point 0x02 data 0x00000000
+2026-11-28 14:21:07.567 Df kernel[0:380] PMRD: component trace point 0x02 data 0x00000000
+2026-11-28 14:21:07.624 Df kernel[0:380] PMRD: component trace point 0x02 data 0x00000000
+2026-11-28 14:21:07.721 Df kernel[0:380] PMRD: component trace point 0x02 data 0x00000000
+2026-11-28 14:21:07.742 Df kernel[0:380] PMRD: component trace point 0x02 data 0x00000000
+2026-11-28 14:21:07.828 Df kernel[0:3e939] PMRD: setAggressiveness(0) kPMMinutesToSleep = 0
+2026-11-28 14:21:08.493 Df kernel[0:3e939] PMRD: setAggressiveness(0) kPMMinutesToSleep = 0

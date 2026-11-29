@@ -3,6 +3,60 @@
 All notable changes to this project are documented here.
 The format is based on Keep a Changelog; this project uses pre-release versions.
 
+> Historical count corrections for alpha.1/alpha.2: see
+> [`RELEASE-NOTES-ERRATA.md`](RELEASE-NOTES-ERRATA.md). Published tags are not
+> rewritten.
+
+## [Unreleased] — Phase 9 (2026-11-28)
+
+**Open-source completeness and reproducibility. No new hardware validation;
+alpha.2 limits are unchanged.**
+
+### Added
+
+- `research/thunder/` — early THUNDER notes, redacted Linux captures, and
+  `CORRECTIONS.md` (including the 04:52→05:35 time-to-storm gap).
+- `research/agents/phase1-6/` — raw agent reports not previously synthesized;
+  `research/prompts/` — historical briefs/prompts.
+- `research/history/` — superseded plans/audits; `research/phase9/` — Phase 9
+  consolidations; `research/phase9/phase8-agents/` — Phase 8 reasoning records;
+  `research/phase9/failed-asl/` — abandoned SSDT designs.
+- `evidence/macos/`, `evidence/gpio/`, `data/linux/` — redacted macOS/GPIO
+  captures and derived GPE/timeline CSVs.
+- `tools/` — one-boot diagnostic + sanitizer, ACPI C2 helpers, parameterized
+  ESP template, safety/audit docs.
+- `exchange/soimy-20261128/` — Chinese sibling-model exchange pack.
+- `docs/INDEX.md`, `TIMELINE.md`, `RESEARCH-METHOD.md`, `REPRODUCE.md`,
+  `DATA-INDEX.md`, `TOOLS-INDEX.md`, `ACPI-GPIO-INDEX.md`,
+  `OPEN-QUESTIONS.md`, `COMPATIBILITY.md`, `PUBLICATION-COVERAGE.md`,
+  `SOIMY-EXCHANGE.md`.
+
+### Changed
+
+- Public tool copies: safe `--outdir` defaults, `--label` validation, exact
+  `/dev` rejection, configurable phone label.
+- `experiments/e2-e3/README.md` documents that `compare_A_vs_B/C` are
+  byte-identical (not independent experiments).
+- F3/E3 carry errata banners; `HID_UNIQ`/phone identifiers redacted.
+
+### Safety / privacy
+
+- Excluded `Tools/verify_gpe_fix.sh` because it contains a literal sudo
+  password; the owner must remove and rotate it.
+- No BIOS/OEM firmware, full OEM ACPI tables, full EFI/config, or private
+  communications published.
+
+### Release
+
+- Research release `research-20261128`: full public snapshot and the
+  `soimy-exchange-20261128.zip` pack. It carries no new hardware validation.
+
+### Not changed
+
+- No new register write, reboot, EFI/config change, or hardware experiment.
+- GPE 0x6F enable was not independently read; E16 is uncharacterised; long-term
+  sleep stability is not verified.
+
 ## [0.1.0-alpha.2] — 2026-11-28
 
 **Status: single-unit hardware validation. Experimental; not a general fix
@@ -23,8 +77,9 @@ and not long-term validated.**
 
 ### Changed
 
-- Candidate AML is now **1071 bytes** (was 778); static checks 41/41 and logic
-  model 25/25 are unchanged.
+- Candidate AML is now **1071 bytes** (alpha.1 tag: 768 B; the changelog
+  previously said 778); static checks 41/41; logic model 25/25 (alpha.1 had
+  23 cases). See [`RELEASE-NOTES-ERRATA.md`](RELEASE-NOTES-ERRATA.md).
 - `docs/architecture/LAYER1.md` records the 2026-11-28 execution result and its
   limits; `docs/architecture/LAYER2-LAYER3.md` records Layer 2a and the
   remaining gates.

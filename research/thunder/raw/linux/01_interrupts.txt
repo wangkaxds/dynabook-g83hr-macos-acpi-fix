@@ -1,0 +1,63 @@
+            CPU0       CPU1       CPU2       CPU3       CPU4       CPU5       CPU6       CPU7       
+   1:          0        328          0          0          0          0          0          0 IR-IO-APIC    1-edge      i8042
+   8:          0          0          0          0          0          0          0          0 IR-IO-APIC    8-edge      rtc0
+   9:    1071597          0          0          0          0          0          0          0 IR-IO-APIC    9-fasteoi   acpi
+  14:          0          0          0          0          0          0          0          0 IR-IO-APIC   14-fasteoi   INT34C5:00
+  16:          0          0          0          0          0          2          0          0 IR-IO-APIC   16-fasteoi   i801_smbus
+  27:          0          0          0          0        715          0          0          0 IR-IO-APIC   27-fasteoi   idma64.0, i2c_designware.0
+  44:          0          0          0          1          0          0          0          0 IR-IO-APIC   44-fasteoi   3030303142534F54:00
+ 120:          0          0          0          0          0          0          0          0 DMAR-MSI    2-edge      dmar2
+ 121:          0          0          0          0          0          0          0          0 DMAR-MSI    1-edge      dmar1
+ 122:          0          0          0          0          0          0          0          0 DMAR-MSI    0-edge      dmar0
+ 123:          0          0          0          0          0          0          0          0 DMAR-MSI    3-edge      dmar3
+ 124:          0          0          0          0          0          0          0          0 IR-PCI-MSI-0000:00:07.0    0-edge      PCIe PME, pciehp
+ 125:          0          0          0          0          0          0          0          0 IR-PCI-MSI-0000:00:07.1    0-edge      PCIe PME, pciehp
+ 126:          0          0          0          0          0          0          0          1 IR-PCI-MSI-0000:00:1c.0    0-edge      PCIe PME, PCIe bwctrl
+ 127:          1          0          0          0          0          0          0          0 IR-PCI-MSI-0000:00:1d.0    0-edge      PCIe PME, PCIe bwctrl
+ 128:          0          0          0          0          0          0          0          0 IR-PCI-MSI-0000:00:0d.0    0-edge      xhci_hcd
+ 136:          0      23096          0          0          0          0          0          0 IR-PCI-MSI-0000:00:14.0    0-edge      xhci_hcd
+ 144:          0          0          0          0          0        123          0          0 IR-PCI-MSIX-0000:00:0d.2    0-edge      thunderbolt
+ 145:          0          0          0          0          0          0        131          0 IR-PCI-MSIX-0000:00:0d.2    1-edge      thunderbolt
+ 160:          0          0          0       1799          0          0          0          0 IR-PCI-MSI-0000:57:00.0    0-edge      rtsx_pci
+ 161:          0          0          0          0          0          0          0       2201 IR-PCI-MSI-0000:00:1f.6    0-edge      eno2
+ 162:         22          0          0          0          0          0          0          0 IR-PCI-MSIX-0000:58:00.0    0-edge      nvme0q0
+ 163:         73          0          0          0          0          0          0          0 IR-PCI-MSIX-0000:58:00.0    1-edge      nvme0q1
+ 164:          0          0          0          0          0          0          0          0 IR-PCI-MSIX-0000:58:00.0    2-edge      nvme0q2
+ 165:          0          0          0          0          0          0          0          0 IR-PCI-MSIX-0000:58:00.0    3-edge      nvme0q3
+ 166:          0          0          0          3          0          0          0          0 IR-PCI-MSIX-0000:58:00.0    4-edge      nvme0q4
+ 167:          0          0          0          0         44          0          0          0 IR-PCI-MSIX-0000:58:00.0    5-edge      nvme0q5
+ 168:          0          0          0          0          0         22          0          0 IR-PCI-MSIX-0000:58:00.0    6-edge      nvme0q6
+ 169:          0          0          0          0          0          0         10          0 IR-PCI-MSIX-0000:58:00.0    7-edge      nvme0q7
+ 170:          0          0          0          0          0          0          0          0 IR-PCI-MSIX-0000:58:00.0    8-edge      nvme0q8
+ 171:          0        126          0          0          0          0          0          0 IR-PCI-MSI-0000:00:02.0    0-edge      i915
+ 172:          0          0          0          0         45          0          0          0 IR-PCI-MSI-0000:00:16.0    0-edge      mei_me
+ 173:          0          0          0          0          0          0       1745          0 IR-PCI-MSIX-0000:00:14.3    0-edge      iwlwifi:default_queue
+ 174:          0          0          0          0          0          0          0          0 IR-PCI-MSIX-0000:00:14.3    1-edge      iwlwifi:queue_1
+ 175:          0          0          0          0          0          0          0          0 IR-PCI-MSIX-0000:00:14.3    2-edge      iwlwifi:queue_2
+ 176:          0          0          0          0          0          0          0          0 IR-PCI-MSIX-0000:00:14.3    3-edge      iwlwifi:queue_3
+ 177:          0          0          0          0          0          0          0          0 IR-PCI-MSIX-0000:00:14.3    4-edge      iwlwifi:queue_4
+ 178:          0          0          0          0          0          0          0          0 IR-PCI-MSIX-0000:00:14.3    5-edge      iwlwifi:queue_5
+ 179:          0          0          0          0          0          0          0          0 IR-PCI-MSIX-0000:00:14.3    6-edge      iwlwifi:queue_6
+ 180:          0          0          0          0          0          0          0          0 IR-PCI-MSIX-0000:00:14.3    7-edge      iwlwifi:queue_7
+ 181:          0          0          0          0          0          0          0          0 IR-PCI-MSIX-0000:00:14.3    8-edge      iwlwifi:queue_8
+ 182:          0          0          0          0          0          0          0          3 IR-PCI-MSIX-0000:00:14.3    9-edge      iwlwifi:exception
+ NMI:        464          1          0          0          1          0          0          0   Non-maskable interrupts
+ LOC:     847161      17060      11539      13084      18183      11467      11370      14539   Local timer interrupts
+ SPU:          0          0          0          0          0          0          0          0   Spurious interrupts
+ PMI:        464          1          0          0          1          0          0          0   Performance monitoring interrupts
+ IWI:          0         69          0          0          0          1          0         28   IRQ work interrupts
+ RTR:          0          0          0          0          0          0          0          0   APIC ICR read retries
+ RES:        515        288        346        306        593        364        288        261   Rescheduling interrupts
+ CAL:      19075      18093      21739      22314      21819      19251      18182      20262   Function call interrupts
+ TLB:        149        183        252        174        190        183        171        167   TLB shootdowns
+ TRM:          0          0          0          0          0          0          0          0   Thermal event interrupts
+ THR:          0          0          0          0          0          0          0          0   Threshold APIC interrupts
+ DFR:          0          0          0          0          0          0          0          0   Deferred Error APIC interrupts
+ MCE:          0          0          0          0          0          0          0          0   Machine check exceptions
+ MCP:         10         11         11         11         11         11         11         11   Machine check polls
+ ERR:          0
+ MIS:          0
+ PIN:          0          0          0          0          0          0          0          0   Posted-interrupt notification event
+ NPI:          0          0          0          0          0          0          0          0   Nested posted-interrupt event
+ PIW:          0          0          0          0          0          0          0          0   Posted-interrupt wakeup event
+ PMN:          0          0          0          0          0          0          0          0   Posted MSI notification event

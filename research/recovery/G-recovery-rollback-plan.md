@@ -406,15 +406,15 @@ diskutil mount /dev/diskNs1
 **启动前：**
 
 ```sh
-nvram -xp > /Volumes/OCDATA/nvram-before.plist
+nvram -xp > <VOLUME>/nvram-before.plist
 nvram -p | grep '^Boot' || echo "no Boot#### / BootOrder"
 ```
 
 **启动后：**
 
 ```sh
-nvram -xp > /Volumes/OCDATA/nvram-after.plist
-diff -u /Volumes/OCDATA/nvram-before.plist /Volumes/OCDATA/nvram-after.plist
+nvram -xp > <VOLUME>/nvram-after.plist
+diff -u <VOLUME>/nvram-before.plist <VOLUME>/nvram-after.plist
 ```
 
 - 期望 **零 diff**。任何 diff（尤其 `boot-args`、`csr-active-config`、`efi-boot-device`、`Boot####`）→ **FAIL**，停止测试，先恢复。

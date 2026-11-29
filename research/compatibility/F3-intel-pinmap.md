@@ -1,5 +1,9 @@
 # F3 — Intel TGL-LP GPP_E_4 引脚映射与 GPE 语义
 
+> **ERRATA:** `GEI2=5 = GPP_S` in this report is **not supported**
+> (`GPCL[5]=0x006C0000`, 17 pads; LP GPP_S is `GPCL[6]=0x006D0000`, 8 pads).
+> See `errata/ERRATA-20261129.md` E-2 before citing.
+
 > 只读报告。未写任何寄存器、未改 EFI/ACPI/BIOS、未重启、未进入 Linux、未安装 SSDT。
 > 本机：Dynabook G83/HR，i7-1165G7，BIOS 8.60。
 > 公开资料访问日期：**2026-11-28**。本机数据来自 `E3B-INVESTIGATION/raw-data/e3b-20261128-102154/`

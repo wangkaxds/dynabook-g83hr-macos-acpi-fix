@@ -1,0 +1,16 @@
+-- 05:35:59
+ 1007187     STS disabled     unmasked
+   66451  EN     enabled      unmasked
+-- 05:36:01
+ 1007874     STS enabled      unmasked
+   66493  EN     enabled      unmasked
+-- 05:36:03
+ 1008590     STS enabled      unmasked
+   66534  EN     enabled      unmasked
+-- 05:36:05
+ 1009309     STS enabled      unmasked
+   66576  EN     enabled      unmasked
+-- 05:36:07
+ 1009571     STS disabled     unmasked
+   66618  EN     enabled      unmasked
+DELTA10s gpe6F=+0 gpe6E=+208

@@ -1,5 +1,11 @@
 # C — G83/HR 硬件兼容性与 E4-only guard 设计（Phase 7）
 
+> **Current status (2026-11-28):** the candidate is 1071 B, 41/41 static,
+> 25/25 logic; Layer 1 (`E4RS=0x00`) and Layer 2a were executed on the
+> maintainer's unit. Any NO-GO/stale count below is historical, not the current
+> single-unit status. See `evidence/phase8/` and `research/phase9/`.
+
+
 > 只读产出。未执行任何寄存器/MMIO/PCI/EC 写，未加载/执行 AML，未改 EFI/ACPI/BIOS/EC。
 > 板级物理网络（net）一律 L3；本文不新增板级搜索。证据级别：L1 本机 raw/寄存器/行号；
 > L2 公开源码/规格+多源；L3 本机推断；L4 已排除/不成立。

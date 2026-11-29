@@ -1,0 +1,49 @@
+== PME status (lspci -vv) ==
+   		Status: D0 NoSoftRst- PME-Enable- DSel=0 DScale=0 PME-
+00:07.0 PCI bridge: Intel Corporation Tiger Lake-LP Thunderbolt 4 PCI Express Root Port #0 (rev 01) (prog-if 00 [Normal decode])
+   		Status: D0 NoSoftRst- PME-Enable- DSel=0 DScale=0 PME-
+00:07.1 PCI bridge: Intel Corporation Tiger Lake-LP Thunderbolt 4 PCI Express Root Port #1 (rev 01) (prog-if 00 [Normal decode])
+   		Status: D0 NoSoftRst- PME-Enable- DSel=0 DScale=0 PME-
+00:0d.0 USB controller: Intel Corporation Tiger Lake-LP Thunderbolt 4 USB Controller (rev 01) (prog-if 30 [XHCI])
+   		Status: D0 NoSoftRst+ PME-Enable- DSel=0 DScale=0 PME-
+00:0d.2 USB controller: Intel Corporation Tiger Lake-LP Thunderbolt 4 NHI #0 (rev 01) (prog-if 40 [USB4 Host Interface])
+   		Status: D0 NoSoftRst+ PME-Enable- DSel=0 DScale=0 PME-
+00:14.0 USB controller: Intel Corporation 500 Series Chipset Family On-Package USB 3.2 Gen 2x1 (10 Gbs) xHCI Host Controller (rev 20) (prog-if 30 [XHCI])
+   		Status: D0 NoSoftRst+ PME-Enable- DSel=0 DScale=0 PME-
+00:14.2 RAM memory: Intel Corporation 500 Series Chipset Family On-Package Shared SRAM (rev 20)
+   		Status: D0 NoSoftRst+ PME-Enable- DSel=0 DScale=0 PME-
+00:14.3 Network controller: Intel Corporation Wi-Fi 6 AX201 (rev 20)
+   		Status: D0 NoSoftRst+ PME-Enable- DSel=0 DScale=0 PME-
+00:15.0 Serial bus controller: Intel Corporation 500 Series Chipset Family On-Package I2C Controller #0 (rev 20)
+   		Status: D3 NoSoftRst+ PME-Enable- DSel=0 DScale=0 PME-
+00:16.0 Communication controller: Intel Corporation 500 Series Chipset Family On-Package CSME HECI #1 (rev 20)
+   		Status: D0 NoSoftRst+ PME-Enable- DSel=0 DScale=0 PME-
+00:1c.0 PCI bridge: Intel Corporation 500 Series Chipset Family On-Package PCI Express Root Port #8 (rev 20) (prog-if 00 [Normal decode])
+   		Status: D3 NoSoftRst- PME-Enable+ DSel=0 DScale=0 PME-
+00:1d.0 PCI bridge: Intel Corporation 500 Series Chipset Family On-Package PCI Express Root Port #9 (rev 20) (prog-if 00 [Normal decode])
+   		Status: D0 NoSoftRst- PME-Enable- DSel=0 DScale=0 PME-
+00:1f.3 Multimedia audio controller: Intel Corporation 500 Series Chipset Family On-Package High Definition Audio (HD Audio) (rev 20)
+   		Status: D0 NoSoftRst+ PME-Enable- DSel=0 DScale=0 PME-
+00:1f.6 Ethernet controller: Intel Corporation Ethernet Connection (13) I219-V (rev 20)
+   		Status: D0 NoSoftRst+ PME-Enable- DSel=0 DScale=1 PME-
+57:00.0 Unassigned class [ff00]: Realtek Semiconductor Co., Ltd. RTS522A PCI Express Card Reader (rev 01)
+   		Status: D3 NoSoftRst- PME-Enable+ DSel=0 DScale=0 PME-
+58:00.0 Non-Volatile memory controller: Samsung Electronics Co Ltd NVMe SSD Controller 980 (DRAM-less) (prog-if 02 [NVM Express])
+   		Status: D0 NoSoftRst+ PME-Enable- DSel=0 DScale=0 PME-
+== PME-Enable- 计数 ==
+14
+		Status: D3 NoSoftRst- PME-Enable+ DSel=0 DScale=0 PME-
+		Status: D3 NoSoftRst- PME-Enable+ DSel=0 DScale=0 PME-
+== interrupt gpio/pinctrl ==
+ 124:          0          0          0          0          0          0          0          0 IR-PCI-MSI-0000:00:07.0    0-edge      PCIe PME, pciehp
+ 125:          0          0          0          0          0          0          0          0 IR-PCI-MSI-0000:00:07.1    0-edge      PCIe PME, pciehp
+ 126:          0          0          0          0          0          0          0          1 IR-PCI-MSI-0000:00:1c.0    0-edge      PCIe PME, PCIe bwctrl
+ 127:          1          0          0          0          0          0          0          0 IR-PCI-MSI-0000:00:1d.0    0-edge      PCIe PME, PCIe bwctrl
+== pinctrl drivers ==
+i8042 aux
+i8042 kbd
+rtc_cmos
+pinctrl_tigerlake      28672  0
+== debugfs gpio ==
+/sys/kernel/debug/gpio
+== ISME gpio MMIO base hints ==

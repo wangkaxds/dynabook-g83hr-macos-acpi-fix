@@ -1,5 +1,11 @@
 # F — Public research archive (Phase 7)
 
+> **Current status (2026-11-28):** the candidate is 1071 B, 41/41 static,
+> 25/25 logic; Layer 1 (`E4RS=0x00`) and Layer 2a were executed on the
+> maintainer's unit. Any NO-GO/stale count below is historical, not the current
+> single-unit status. See `evidence/phase8/` and `research/phase9/`.
+
+
 > **Result:** a redacted, publishable selection of the frozen Phase 1–6 material is now under
 > `research/`, `experiments/`, `evidence/`, `audits/`, `errata/` and `manifests/`.
 > The source archive was read-only. No hardware, EFI, ACPI, BIOS, EC or NVRAM operation was

@@ -19,6 +19,7 @@ Usage:
 import argparse
 import csv
 import os
+import re
 import sys
 import time
 from datetime import datetime, timezone
@@ -131,11 +132,13 @@ def main():
     ap.add_argument("--label", required=True, help="phase label, e.g. A-inserted")
     ap.add_argument("--seconds", type=int, default=120)
     ap.add_argument("--interval", type=float, default=1.0)
-    ap.add_argument("--outdir", default="<LINUX_OUT>")
+    ap.add_argument("--outdir", default="./gpe-results")
     args = ap.parse_args()
 
     if args.seconds < 1:
         ap.error("--seconds must be >= 1")
+    if not re.fullmatch(r"[A-Za-z0-9._-]+", args.label):
+        ap.error("--label must match [A-Za-z0-9._-]+")
 
     outdir = os.path.join(args.outdir, args.label)
     os.makedirs(outdir, exist_ok=True)

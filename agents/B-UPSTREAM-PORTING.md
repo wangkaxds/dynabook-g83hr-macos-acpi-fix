@@ -1,5 +1,11 @@
 # B — 上游移植分析：G83/HS → G83/HR，Linux → macOS/OpenCore
 
+> **Current status (2026-11-28):** the candidate is 1071 B, 41/41 static,
+> 25/25 logic; Layer 1 (`E4RS=0x00`) and Layer 2a were executed on the
+> maintainer's unit. Any NO-GO/stale count below is historical, not the current
+> single-unit status. See `evidence/phase8/` and `research/phase9/`.
+
+
 > **结论**：上游的 **E4 寄存器布局、bit4 掩码、PADCFG0 身份掩码、读回语义**可直接复用；
 > Python 加载器、configfs、systemd、`/dev/kmsg`、`aml_debug_output`、DMI 守卫全部拒绝。
 > 上游的 `GGPE(0x090E0004)==0x6F` 守卫在本机 C 基线**必为假**（patch #20 把 fallback 改成 `0x69`），

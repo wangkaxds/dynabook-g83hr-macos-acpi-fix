@@ -1,0 +1,3926 @@
+{
+ "APIC-1.dsl": [],
+ "DSDT.dsl": [
+  {
+   "helper": "GNUM",
+   "line": 56045,
+   "method": "_CRS",
+   "device": "BTH0",
+   "call": "(GBTI)"
+  },
+  {
+   "helper": "GNUM",
+   "line": 56046,
+   "method": "_CRS",
+   "device": "BTH0",
+   "call": "(GBTK)"
+  },
+  {
+   "helper": "GNUM",
+   "line": 56068,
+   "method": "_CRS",
+   "device": "BTH0",
+   "call": "(GBTK)"
+  },
+  {
+   "helper": "GNUM",
+   "line": 56543,
+   "method": "AGPN",
+   "device": "BTH0",
+   "call": "(Local0)"
+  },
+  {
+   "helper": "GNUM",
+   "line": 63569,
+   "method": "_INI",
+   "device": "TPD0",
+   "call": "(GPDI)"
+  },
+  {
+   "helper": "GNUM",
+   "line": 63723,
+   "method": "_INI",
+   "device": "TPL1",
+   "call": "(GPLI)"
+  },
+  {
+   "helper": "GNUM",
+   "line": 63908,
+   "method": "_INI",
+   "device": "TPD0",
+   "call": "(GPDI)"
+  },
+  {
+   "helper": "GNUM",
+   "line": 64062,
+   "method": "_INI",
+   "device": "TPL1",
+   "call": "(GPLI)"
+  },
+  {
+   "helper": "GNUM",
+   "line": 64247,
+   "method": "_INI",
+   "device": "TPD0",
+   "call": "(GPDI)"
+  },
+  {
+   "helper": "GNUM",
+   "line": 64401,
+   "method": "_INI",
+   "device": "TPL1",
+   "call": "(GPLI)"
+  },
+  {
+   "helper": "GNUM",
+   "line": 64586,
+   "method": "_INI",
+   "device": "TPD0",
+   "call": "(GPDI)"
+  },
+  {
+   "helper": "GNUM",
+   "line": 64740,
+   "method": "_INI",
+   "device": "TPL1",
+   "call": "(GPLI)"
+  },
+  {
+   "helper": "GNUM",
+   "line": 64990,
+   "method": "_CRS",
+   "device": "FPNT",
+   "call": "(GFPS)"
+  },
+  {
+   "helper": "GNUM",
+   "line": 64991,
+   "method": "_CRS",
+   "device": "FPNT",
+   "call": "(GFPI)"
+  },
+  {
+   "helper": "GNUM",
+   "line": 64993,
+   "method": "_CRS",
+   "device": "FPNT",
+   "call": "(GFPI)"
+  },
+  {
+   "helper": "GNUM",
+   "line": 65178,
+   "method": "_CRS",
+   "device": "FPNT",
+   "call": "(GFPS)"
+  },
+  {
+   "helper": "GNUM",
+   "line": 65179,
+   "method": "_CRS",
+   "device": "FPNT",
+   "call": "(GFPI)"
+  },
+  {
+   "helper": "GNUM",
+   "line": 65181,
+   "method": "_CRS",
+   "device": "FPNT",
+   "call": "(GFPI)"
+  },
+  {
+   "helper": "INUM",
+   "line": 8504,
+   "method": "INTB",
+   "device": "GNA0",
+   "call": "(Arg0)"
+  },
+  {
+   "helper": "INUM",
+   "line": 56067,
+   "method": "_CRS",
+   "device": "BTH0",
+   "call": "(GBTI)"
+  },
+  {
+   "helper": "INUM",
+   "line": 63570,
+   "method": "_INI",
+   "device": "TPD0",
+   "call": "(GPDI)"
+  },
+  {
+   "helper": "INUM",
+   "line": 63724,
+   "method": "_INI",
+   "device": "TPL1",
+   "call": "(GPLI)"
+  },
+  {
+   "helper": "INUM",
+   "line": 63909,
+   "method": "_INI",
+   "device": "TPD0",
+   "call": "(GPDI)"
+  },
+  {
+   "helper": "INUM",
+   "line": 64063,
+   "method": "_INI",
+   "device": "TPL1",
+   "call": "(GPLI)"
+  },
+  {
+   "helper": "INUM",
+   "line": 64248,
+   "method": "_INI",
+   "device": "TPD0",
+   "call": "(GPDI)"
+  },
+  {
+   "helper": "INUM",
+   "line": 64402,
+   "method": "_INI",
+   "device": "TPL1",
+   "call": "(GPLI)"
+  },
+  {
+   "helper": "INUM",
+   "line": 64587,
+   "method": "_INI",
+   "device": "TPD0",
+   "call": "(GPDI)"
+  },
+  {
+   "helper": "INUM",
+   "line": 64741,
+   "method": "_INI",
+   "device": "TPL1",
+   "call": "(GPLI)"
+  },
+  {
+   "helper": "INUM",
+   "line": 64992,
+   "method": "_CRS",
+   "device": "FPNT",
+   "call": "(GFPI)"
+  },
+  {
+   "helper": "INUM",
+   "line": 65180,
+   "method": "_CRS",
+   "device": "FPNT",
+   "call": "(GFPI)"
+  },
+  {
+   "helper": "GGPE",
+   "line": 8519,
+   "method": "PPRW",
+   "device": "GNA0",
+   "call": "(PSWP)"
+  },
+  {
+   "helper": "GGPE",
+   "line": 8533,
+   "method": "PPRW",
+   "device": "GNA0",
+   "call": "(PSW2)"
+  },
+  {
+   "helper": "GGPE",
+   "line": 8538,
+   "method": "PPRW",
+   "device": "GNA0",
+   "call": "(WLWK)"
+  },
+  {
+   "helper": "GGPE",
+   "line": 8550,
+   "method": "PPRW",
+   "device": "GNA0",
+   "call": "(WLWK)"
+  },
+  {
+   "helper": "GGPE",
+   "line": 8561,
+   "method": "PPRW",
+   "device": "GNA0",
+   "call": "(WWKP)"
+  },
+  {
+   "helper": "GGPE",
+   "line": 8572,
+   "method": "PPRW",
+   "device": "GNA0",
+   "call": "(WWKP)"
+  },
+  {
+   "helper": "GGPE",
+   "line": 8583,
+   "method": "PPRW",
+   "device": "GNA0",
+   "call": "(PSW2)"
+  },
+  {
+   "helper": "GGPE",
+   "line": 8594,
+   "method": "PPRW",
+   "device": "GNA0",
+   "call": "(PSWP)"
+  },
+  {
+   "helper": "SHPO",
+   "line": 56017,
+   "method": "_INI",
+   "device": "BTH0",
+   "call": "(GBTI, One)"
+  },
+  {
+   "helper": "SHPO",
+   "line": 56018,
+   "method": "_INI",
+   "device": "BTH0",
+   "call": "(GBTK, One)"
+  },
+  {
+   "helper": "SHPO",
+   "line": 63573,
+   "method": "_INI",
+   "device": "TPD0",
+   "call": "(GPDI, One)"
+  },
+  {
+   "helper": "SHPO",
+   "line": 63727,
+   "method": "_INI",
+   "device": "TPL1",
+   "call": "(GPLI, One)"
+  },
+  {
+   "helper": "SHPO",
+   "line": 63912,
+   "method": "_INI",
+   "device": "TPD0",
+   "call": "(GPDI, One)"
+  },
+  {
+   "helper": "SHPO",
+   "line": 64066,
+   "method": "_INI",
+   "device": "TPL1",
+   "call": "(GPLI, One)"
+  },
+  {
+   "helper": "SHPO",
+   "line": 64251,
+   "method": "_INI",
+   "device": "TPD0",
+   "call": "(GPDI, One)"
+  },
+  {
+   "helper": "SHPO",
+   "line": 64405,
+   "method": "_INI",
+   "device": "TPL1",
+   "call": "(GPLI, One)"
+  },
+  {
+   "helper": "SHPO",
+   "line": 64590,
+   "method": "_INI",
+   "device": "TPD0",
+   "call": "(GPDI, One)"
+  },
+  {
+   "helper": "SHPO",
+   "line": 64744,
+   "method": "_INI",
+   "device": "TPL1",
+   "call": "(GPLI, One)"
+  },
+  {
+   "helper": "SHPO",
+   "line": 64932,
+   "method": "_INI",
+   "device": "FPNT",
+   "call": "(GFPI, One)"
+  },
+  {
+   "helper": "SHPO",
+   "line": 64933,
+   "method": "_INI",
+   "device": "FPNT",
+   "call": "(GFPS, One)"
+  },
+  {
+   "helper": "SHPO",
+   "line": 65120,
+   "method": "_INI",
+   "device": "FPNT",
+   "call": "(GFPI, One)"
+  },
+  {
+   "helper": "SHPO",
+   "line": 65121,
+   "method": "_INI",
+   "device": "FPNT",
+   "call": "(GFPS, One)"
+  },
+  {
+   "helper": "SGRA",
+   "line": 63578,
+   "method": "_INI",
+   "device": "TPD0",
+   "call": "(GPDI, One)"
+  },
+  {
+   "helper": "SGRA",
+   "line": 63917,
+   "method": "_INI",
+   "device": "TPD0",
+   "call": "(GPDI, One)"
+  },
+  {
+   "helper": "SGRA",
+   "line": 64256,
+   "method": "_INI",
+   "device": "TPD0",
+   "call": "(GPDI, One)"
+  },
+  {
+   "helper": "SGRA",
+   "line": 64595,
+   "method": "_INI",
+   "device": "TPD0",
+   "call": "(GPDI, One)"
+  },
+  {
+   "helper": "GGIV",
+   "line": 63593,
+   "method": "_INI",
+   "device": "TPD0",
+   "call": "(TPD1)"
+  },
+  {
+   "helper": "GGIV",
+   "line": 63596,
+   "method": "_INI",
+   "device": "TPD0",
+   "call": "(TPD2)"
+  },
+  {
+   "helper": "GGIV",
+   "line": 63612,
+   "method": "_INI",
+   "device": "TPD0",
+   "call": "(TPD2)"
+  },
+  {
+   "helper": "GGIV",
+   "line": 63932,
+   "method": "_INI",
+   "device": "TPD0",
+   "call": "(TPD1)"
+  },
+  {
+   "helper": "GGIV",
+   "line": 63935,
+   "method": "_INI",
+   "device": "TPD0",
+   "call": "(TPD2)"
+  },
+  {
+   "helper": "GGIV",
+   "line": 63951,
+   "method": "_INI",
+   "device": "TPD0",
+   "call": "(TPD2)"
+  },
+  {
+   "helper": "GGIV",
+   "line": 64271,
+   "method": "_INI",
+   "device": "TPD0",
+   "call": "(TPD1)"
+  },
+  {
+   "helper": "GGIV",
+   "line": 64274,
+   "method": "_INI",
+   "device": "TPD0",
+   "call": "(TPD2)"
+  },
+  {
+   "helper": "GGIV",
+   "line": 64290,
+   "method": "_INI",
+   "device": "TPD0",
+   "call": "(TPD2)"
+  },
+  {
+   "helper": "GGIV",
+   "line": 64610,
+   "method": "_INI",
+   "device": "TPD0",
+   "call": "(TPD1)"
+  },
+  {
+   "helper": "GGIV",
+   "line": 64613,
+   "method": "_INI",
+   "device": "TPD0",
+   "call": "(TPD2)"
+  },
+  {
+   "helper": "GGIV",
+   "line": 64629,
+   "method": "_INI",
+   "device": "TPD0",
+   "call": "(TPD2)"
+  },
+  {
+   "helper": "GGOV",
+   "line": 24225,
+   "method": "GBTE",
+   "device": "CNVW",
+   "call": "(Local0)"
+  },
+  {
+   "helper": "GGOV",
+   "line": 29464,
+   "method": "_RST",
+   "device": "PDRC",
+   "call": "(PRST)"
+  },
+  {
+   "helper": "GGOV",
+   "line": 29529,
+   "method": "_RST",
+   "device": "PDRC",
+   "call": "(PRST)"
+  },
+  {
+   "helper": "GGOV",
+   "line": 30358,
+   "method": "_RST",
+   "device": "PDRC",
+   "call": "(PRST)"
+  },
+  {
+   "helper": "GGOV",
+   "line": 30423,
+   "method": "_RST",
+   "device": "PDRC",
+   "call": "(PRST)"
+  },
+  {
+   "helper": "GGOV",
+   "line": 31252,
+   "method": "_RST",
+   "device": "PDRC",
+   "call": "(PRST)"
+  },
+  {
+   "helper": "GGOV",
+   "line": 31317,
+   "method": "_RST",
+   "device": "PDRC",
+   "call": "(PRST)"
+  },
+  {
+   "helper": "GGOV",
+   "line": 32146,
+   "method": "_RST",
+   "device": "PDRC",
+   "call": "(PRST)"
+  },
+  {
+   "helper": "GGOV",
+   "line": 32211,
+   "method": "_RST",
+   "device": "PDRC",
+   "call": "(PRST)"
+  },
+  {
+   "helper": "GGOV",
+   "line": 33040,
+   "method": "_RST",
+   "device": "PDRC",
+   "call": "(PRST)"
+  },
+  {
+   "helper": "GGOV",
+   "line": 33105,
+   "method": "_RST",
+   "device": "PDRC",
+   "call": "(PRST)"
+  },
+  {
+   "helper": "GGOV",
+   "line": 33934,
+   "method": "_RST",
+   "device": "PDRC",
+   "call": "(PRST)"
+  },
+  {
+   "helper": "GGOV",
+   "line": 33999,
+   "method": "_RST",
+   "device": "PDRC",
+   "call": "(PRST)"
+  },
+  {
+   "helper": "GGOV",
+   "line": 34828,
+   "method": "_RST",
+   "device": "PDRC",
+   "call": "(PRST)"
+  },
+  {
+   "helper": "GGOV",
+   "line": 34893,
+   "method": "_RST",
+   "device": "PDRC",
+   "call": "(PRST)"
+  },
+  {
+   "helper": "GGOV",
+   "line": 35722,
+   "method": "_RST",
+   "device": "PDRC",
+   "call": "(PRST)"
+  },
+  {
+   "helper": "GGOV",
+   "line": 35787,
+   "method": "_RST",
+   "device": "PDRC",
+   "call": "(PRST)"
+  },
+  {
+   "helper": "GGOV",
+   "line": 36616,
+   "method": "_RST",
+   "device": "PDRC",
+   "call": "(PRST)"
+  },
+  {
+   "helper": "GGOV",
+   "line": 36681,
+   "method": "_RST",
+   "device": "PDRC",
+   "call": "(PRST)"
+  },
+  {
+   "helper": "GGOV",
+   "line": 37510,
+   "method": "_RST",
+   "device": "PDRC",
+   "call": "(PRST)"
+  },
+  {
+   "helper": "GGOV",
+   "line": 37575,
+   "method": "_RST",
+   "device": "PDRC",
+   "call": "(PRST)"
+  },
+  {
+   "helper": "GGOV",
+   "line": 38404,
+   "method": "_RST",
+   "device": "PDRC",
+   "call": "(PRST)"
+  },
+  {
+   "helper": "GGOV",
+   "line": 38469,
+   "method": "_RST",
+   "device": "PDRC",
+   "call": "(PRST)"
+  },
+  {
+   "helper": "GGOV",
+   "line": 39298,
+   "method": "_RST",
+   "device": "PDRC",
+   "call": "(PRST)"
+  },
+  {
+   "helper": "GGOV",
+   "line": 39363,
+   "method": "_RST",
+   "device": "PDRC",
+   "call": "(PRST)"
+  },
+  {
+   "helper": "GGOV",
+   "line": 40192,
+   "method": "_RST",
+   "device": "PDRC",
+   "call": "(PRST)"
+  },
+  {
+   "helper": "GGOV",
+   "line": 40257,
+   "method": "_RST",
+   "device": "PDRC",
+   "call": "(PRST)"
+  },
+  {
+   "helper": "GGOV",
+   "line": 41086,
+   "method": "_RST",
+   "device": "PDRC",
+   "call": "(PRST)"
+  },
+  {
+   "helper": "GGOV",
+   "line": 41151,
+   "method": "_RST",
+   "device": "PDRC",
+   "call": "(PRST)"
+  },
+  {
+   "helper": "GGOV",
+   "line": 41980,
+   "method": "_RST",
+   "device": "PDRC",
+   "call": "(PRST)"
+  },
+  {
+   "helper": "GGOV",
+   "line": 42045,
+   "method": "_RST",
+   "device": "PDRC",
+   "call": "(PRST)"
+  },
+  {
+   "helper": "GGOV",
+   "line": 42874,
+   "method": "_RST",
+   "device": "PDRC",
+   "call": "(PRST)"
+  },
+  {
+   "helper": "GGOV",
+   "line": 42939,
+   "method": "_RST",
+   "device": "PDRC",
+   "call": "(PRST)"
+  },
+  {
+   "helper": "GGOV",
+   "line": 43768,
+   "method": "_RST",
+   "device": "PDRC",
+   "call": "(PRST)"
+  },
+  {
+   "helper": "GGOV",
+   "line": 43833,
+   "method": "_RST",
+   "device": "PDRC",
+   "call": "(PRST)"
+  },
+  {
+   "helper": "GGOV",
+   "line": 44662,
+   "method": "_RST",
+   "device": "PDRC",
+   "call": "(PRST)"
+  },
+  {
+   "helper": "GGOV",
+   "line": 44727,
+   "method": "_RST",
+   "device": "PDRC",
+   "call": "(PRST)"
+  },
+  {
+   "helper": "GGOV",
+   "line": 45556,
+   "method": "_RST",
+   "device": "PDRC",
+   "call": "(PRST)"
+  },
+  {
+   "helper": "GGOV",
+   "line": 45621,
+   "method": "_RST",
+   "device": "PDRC",
+   "call": "(PRST)"
+  },
+  {
+   "helper": "GGOV",
+   "line": 46450,
+   "method": "_RST",
+   "device": "PDRC",
+   "call": "(PRST)"
+  },
+  {
+   "helper": "GGOV",
+   "line": 46515,
+   "method": "_RST",
+   "device": "PDRC",
+   "call": "(PRST)"
+  },
+  {
+   "helper": "GGOV",
+   "line": 47344,
+   "method": "_RST",
+   "device": "PDRC",
+   "call": "(PRST)"
+  },
+  {
+   "helper": "GGOV",
+   "line": 47409,
+   "method": "_RST",
+   "device": "PDRC",
+   "call": "(PRST)"
+  },
+  {
+   "helper": "GGOV",
+   "line": 48238,
+   "method": "_RST",
+   "device": "PDRC",
+   "call": "(PRST)"
+  },
+  {
+   "helper": "GGOV",
+   "line": 48303,
+   "method": "_RST",
+   "device": "PDRC",
+   "call": "(PRST)"
+  },
+  {
+   "helper": "GGOV",
+   "line": 49132,
+   "method": "_RST",
+   "device": "PDRC",
+   "call": "(PRST)"
+  },
+  {
+   "helper": "GGOV",
+   "line": 49197,
+   "method": "_RST",
+   "device": "PDRC",
+   "call": "(PRST)"
+  },
+  {
+   "helper": "GGOV",
+   "line": 50026,
+   "method": "_RST",
+   "device": "PDRC",
+   "call": "(PRST)"
+  },
+  {
+   "helper": "GGOV",
+   "line": 50091,
+   "method": "_RST",
+   "device": "PDRC",
+   "call": "(PRST)"
+  },
+  {
+   "helper": "GGOV",
+   "line": 55136,
+   "method": "GBTR",
+   "device": "PSM",
+   "call": "(GBTK)"
+  },
+  {
+   "helper": "GGOV",
+   "line": 72825,
+   "method": "STA",
+   "device": "HDAC",
+   "call": "(DerefOf (Index (Arg0, Zero)))"
+  },
+  {
+   "helper": "GGOV",
+   "line": 95226,
+   "method": "INPV",
+   "device": "EC",
+   "call": "(0x090B0013)"
+  },
+  {
+   "helper": "GGOV",
+   "line": 95244,
+   "method": "_Q44",
+   "device": "EC",
+   "call": "(0x090B0013)"
+  },
+  {
+   "helper": "GGOV",
+   "line": 95258,
+   "method": "_Q45",
+   "device": "EC",
+   "call": "(0x090B0013)"
+  },
+  {
+   "helper": "GGOV",
+   "line": 95626,
+   "method": "_Q98",
+   "device": "EC",
+   "call": "(PVSS)"
+  },
+  {
+   "helper": "SGOV",
+   "line": 24206,
+   "method": "SBTE",
+   "device": "CNVW",
+   "call": "(Local0, Arg0)"
+  },
+  {
+   "helper": "SGOV",
+   "line": 29438,
+   "method": "SHRF",
+   "device": "PDRC",
+   "call": "(WFCP, PFCP)"
+  },
+  {
+   "helper": "SGOV",
+   "line": 29440,
+   "method": "SHRF",
+   "device": "PDRC",
+   "call": "(WBRS, And (Not (PBRS), One))"
+  },
+  {
+   "helper": "SGOV",
+   "line": 29442,
+   "method": "SHRF",
+   "device": "PDRC",
+   "call": "(PRST, And (Not (WPRP), One))"
+  },
+  {
+   "helper": "SGOV",
+   "line": 29467,
+   "method": "_RST",
+   "device": "PDRC",
+   "call": "(PRST, WPRP)"
+  },
+  {
+   "helper": "SGOV",
+   "line": 29475,
+   "method": "_RST",
+   "device": "PDRC",
+   "call": "(WBRS, PBRS)"
+  },
+  {
+   "helper": "SGOV",
+   "line": 29485,
+   "method": "_RST",
+   "device": "PDRC",
+   "call": "(WBRS, PBRS)"
+  },
+  {
+   "helper": "SGOV",
+   "line": 29488,
+   "method": "_RST",
+   "device": "PDRC",
+   "call": "(PRST, And (Not (WPRP), One))"
+  },
+  {
+   "helper": "SGOV",
+   "line": 29489,
+   "method": "_RST",
+   "device": "PDRC",
+   "call": "(WBRS, And (Not (PBRS), One))"
+  },
+  {
+   "helper": "SGOV",
+   "line": 29532,
+   "method": "_RST",
+   "device": "PDRC",
+   "call": "(PRST, WPRP)"
+  },
+  {
+   "helper": "SGOV",
+   "line": 29540,
+   "method": "_RST",
+   "device": "PDRC",
+   "call": "(WBRS, PBRS)"
+  },
+  {
+   "helper": "SGOV",
+   "line": 29543,
+   "method": "_RST",
+   "device": "PDRC",
+   "call": "(WFCP, And (Not (PFCP), One))"
+  },
+  {
+   "helper": "SGOV",
+   "line": 30332,
+   "method": "SHRF",
+   "device": "PDRC",
+   "call": "(WFCP, PFCP)"
+  },
+  {
+   "helper": "SGOV",
+   "line": 30334,
+   "method": "SHRF",
+   "device": "PDRC",
+   "call": "(WBRS, And (Not (PBRS), One))"
+  },
+  {
+   "helper": "SGOV",
+   "line": 30336,
+   "method": "SHRF",
+   "device": "PDRC",
+   "call": "(PRST, And (Not (WPRP), One))"
+  },
+  {
+   "helper": "SGOV",
+   "line": 30361,
+   "method": "_RST",
+   "device": "PDRC",
+   "call": "(PRST, WPRP)"
+  },
+  {
+   "helper": "SGOV",
+   "line": 30369,
+   "method": "_RST",
+   "device": "PDRC",
+   "call": "(WBRS, PBRS)"
+  },
+  {
+   "helper": "SGOV",
+   "line": 30379,
+   "method": "_RST",
+   "device": "PDRC",
+   "call": "(WBRS, PBRS)"
+  },
+  {
+   "helper": "SGOV",
+   "line": 30382,
+   "method": "_RST",
+   "device": "PDRC",
+   "call": "(PRST, And (Not (WPRP), One))"
+  },
+  {
+   "helper": "SGOV",
+   "line": 30383,
+   "method": "_RST",
+   "device": "PDRC",
+   "call": "(WBRS, And (Not (PBRS), One))"
+  },
+  {
+   "helper": "SGOV",
+   "line": 30426,
+   "method": "_RST",
+   "device": "PDRC",
+   "call": "(PRST, WPRP)"
+  },
+  {
+   "helper": "SGOV",
+   "line": 30434,
+   "method": "_RST",
+   "device": "PDRC",
+   "call": "(WBRS, PBRS)"
+  },
+  {
+   "helper": "SGOV",
+   "line": 30437,
+   "method": "_RST",
+   "device": "PDRC",
+   "call": "(WFCP, And (Not (PFCP), One))"
+  },
+  {
+   "helper": "SGOV",
+   "line": 31226,
+   "method": "SHRF",
+   "device": "PDRC",
+   "call": "(WFCP, PFCP)"
+  },
+  {
+   "helper": "SGOV",
+   "line": 31228,
+   "method": "SHRF",
+   "device": "PDRC",
+   "call": "(WBRS, And (Not (PBRS), One))"
+  },
+  {
+   "helper": "SGOV",
+   "line": 31230,
+   "method": "SHRF",
+   "device": "PDRC",
+   "call": "(PRST, And (Not (WPRP), One))"
+  },
+  {
+   "helper": "SGOV",
+   "line": 31255,
+   "method": "_RST",
+   "device": "PDRC",
+   "call": "(PRST, WPRP)"
+  },
+  {
+   "helper": "SGOV",
+   "line": 31263,
+   "method": "_RST",
+   "device": "PDRC",
+   "call": "(WBRS, PBRS)"
+  },
+  {
+   "helper": "SGOV",
+   "line": 31273,
+   "method": "_RST",
+   "device": "PDRC",
+   "call": "(WBRS, PBRS)"
+  },
+  {
+   "helper": "SGOV",
+   "line": 31276,
+   "method": "_RST",
+   "device": "PDRC",
+   "call": "(PRST, And (Not (WPRP), One))"
+  },
+  {
+   "helper": "SGOV",
+   "line": 31277,
+   "method": "_RST",
+   "device": "PDRC",
+   "call": "(WBRS, And (Not (PBRS), One))"
+  },
+  {
+   "helper": "SGOV",
+   "line": 31320,
+   "method": "_RST",
+   "device": "PDRC",
+   "call": "(PRST, WPRP)"
+  },
+  {
+   "helper": "SGOV",
+   "line": 31328,
+   "method": "_RST",
+   "device": "PDRC",
+   "call": "(WBRS, PBRS)"
+  },
+  {
+   "helper": "SGOV",
+   "line": 31331,
+   "method": "_RST",
+   "device": "PDRC",
+   "call": "(WFCP, And (Not (PFCP), One))"
+  },
+  {
+   "helper": "SGOV",
+   "line": 32120,
+   "method": "SHRF",
+   "device": "PDRC",
+   "call": "(WFCP, PFCP)"
+  },
+  {
+   "helper": "SGOV",
+   "line": 32122,
+   "method": "SHRF",
+   "device": "PDRC",
+   "call": "(WBRS, And (Not (PBRS), One))"
+  },
+  {
+   "helper": "SGOV",
+   "line": 32124,
+   "method": "SHRF",
+   "device": "PDRC",
+   "call": "(PRST, And (Not (WPRP), One))"
+  },
+  {
+   "helper": "SGOV",
+   "line": 32149,
+   "method": "_RST",
+   "device": "PDRC",
+   "call": "(PRST, WPRP)"
+  },
+  {
+   "helper": "SGOV",
+   "line": 32157,
+   "method": "_RST",
+   "device": "PDRC",
+   "call": "(WBRS, PBRS)"
+  },
+  {
+   "helper": "SGOV",
+   "line": 32167,
+   "method": "_RST",
+   "device": "PDRC",
+   "call": "(WBRS, PBRS)"
+  },
+  {
+   "helper": "SGOV",
+   "line": 32170,
+   "method": "_RST",
+   "device": "PDRC",
+   "call": "(PRST, And (Not (WPRP), One))"
+  },
+  {
+   "helper": "SGOV",
+   "line": 32171,
+   "method": "_RST",
+   "device": "PDRC",
+   "call": "(WBRS, And (Not (PBRS), One))"
+  },
+  {
+   "helper": "SGOV",
+   "line": 32214,
+   "method": "_RST",
+   "device": "PDRC",
+   "call": "(PRST, WPRP)"
+  },
+  {
+   "helper": "SGOV",
+   "line": 32222,
+   "method": "_RST",
+   "device": "PDRC",
+   "call": "(WBRS, PBRS)"
+  },
+  {
+   "helper": "SGOV",
+   "line": 32225,
+   "method": "_RST",
+   "device": "PDRC",
+   "call": "(WFCP, And (Not (PFCP), One))"
+  },
+  {
+   "helper": "SGOV",
+   "line": 33014,
+   "method": "SHRF",
+   "device": "PDRC",
+   "call": "(WFCP, PFCP)"
+  },
+  {
+   "helper": "SGOV",
+   "line": 33016,
+   "method": "SHRF",
+   "device": "PDRC",
+   "call": "(WBRS, And (Not (PBRS), One))"
+  },
+  {
+   "helper": "SGOV",
+   "line": 33018,
+   "method": "SHRF",
+   "device": "PDRC",
+   "call": "(PRST, And (Not (WPRP), One))"
+  },
+  {
+   "helper": "SGOV",
+   "line": 33043,
+   "method": "_RST",
+   "device": "PDRC",
+   "call": "(PRST, WPRP)"
+  },
+  {
+   "helper": "SGOV",
+   "line": 33051,
+   "method": "_RST",
+   "device": "PDRC",
+   "call": "(WBRS, PBRS)"
+  },
+  {
+   "helper": "SGOV",
+   "line": 33061,
+   "method": "_RST",
+   "device": "PDRC",
+   "call": "(WBRS, PBRS)"
+  },
+  {
+   "helper": "SGOV",
+   "line": 33064,
+   "method": "_RST",
+   "device": "PDRC",
+   "call": "(PRST, And (Not (WPRP), One))"
+  },
+  {
+   "helper": "SGOV",
+   "line": 33065,
+   "method": "_RST",
+   "device": "PDRC",
+   "call": "(WBRS, And (Not (PBRS), One))"
+  },
+  {
+   "helper": "SGOV",
+   "line": 33108,
+   "method": "_RST",
+   "device": "PDRC",
+   "call": "(PRST, WPRP)"
+  },
+  {
+   "helper": "SGOV",
+   "line": 33116,
+   "method": "_RST",
+   "device": "PDRC",
+   "call": "(WBRS, PBRS)"
+  },
+  {
+   "helper": "SGOV",
+   "line": 33119,
+   "method": "_RST",
+   "device": "PDRC",
+   "call": "(WFCP, And (Not (PFCP), One))"
+  },
+  {
+   "helper": "SGOV",
+   "line": 33908,
+   "method": "SHRF",
+   "device": "PDRC",
+   "call": "(WFCP, PFCP)"
+  },
+  {
+   "helper": "SGOV",
+   "line": 33910,
+   "method": "SHRF",
+   "device": "PDRC",
+   "call": "(WBRS, And (Not (PBRS), One))"
+  },
+  {
+   "helper": "SGOV",
+   "line": 33912,
+   "method": "SHRF",
+   "device": "PDRC",
+   "call": "(PRST, And (Not (WPRP), One))"
+  },
+  {
+   "helper": "SGOV",
+   "line": 33937,
+   "method": "_RST",
+   "device": "PDRC",
+   "call": "(PRST, WPRP)"
+  },
+  {
+   "helper": "SGOV",
+   "line": 33945,
+   "method": "_RST",
+   "device": "PDRC",
+   "call": "(WBRS, PBRS)"
+  },
+  {
+   "helper": "SGOV",
+   "line": 33955,
+   "method": "_RST",
+   "device": "PDRC",
+   "call": "(WBRS, PBRS)"
+  },
+  {
+   "helper": "SGOV",
+   "line": 33958,
+   "method": "_RST",
+   "device": "PDRC",
+   "call": "(PRST, And (Not (WPRP), One))"
+  },
+  {
+   "helper": "SGOV",
+   "line": 33959,
+   "method": "_RST",
+   "device": "PDRC",
+   "call": "(WBRS, And (Not (PBRS), One))"
+  },
+  {
+   "helper": "SGOV",
+   "line": 34002,
+   "method": "_RST",
+   "device": "PDRC",
+   "call": "(PRST, WPRP)"
+  },
+  {
+   "helper": "SGOV",
+   "line": 34010,
+   "method": "_RST",
+   "device": "PDRC",
+   "call": "(WBRS, PBRS)"
+  },
+  {
+   "helper": "SGOV",
+   "line": 34013,
+   "method": "_RST",
+   "device": "PDRC",
+   "call": "(WFCP, And (Not (PFCP), One))"
+  },
+  {
+   "helper": "SGOV",
+   "line": 34802,
+   "method": "SHRF",
+   "device": "PDRC",
+   "call": "(WFCP, PFCP)"
+  },
+  {
+   "helper": "SGOV",
+   "line": 34804,
+   "method": "SHRF",
+   "device": "PDRC",
+   "call": "(WBRS, And (Not (PBRS), One))"
+  },
+  {
+   "helper": "SGOV",
+   "line": 34806,
+   "method": "SHRF",
+   "device": "PDRC",
+   "call": "(PRST, And (Not (WPRP), One))"
+  },
+  {
+   "helper": "SGOV",
+   "line": 34831,
+   "method": "_RST",
+   "device": "PDRC",
+   "call": "(PRST, WPRP)"
+  },
+  {
+   "helper": "SGOV",
+   "line": 34839,
+   "method": "_RST",
+   "device": "PDRC",
+   "call": "(WBRS, PBRS)"
+  },
+  {
+   "helper": "SGOV",
+   "line": 34849,
+   "method": "_RST",
+   "device": "PDRC",
+   "call": "(WBRS, PBRS)"
+  },
+  {
+   "helper": "SGOV",
+   "line": 34852,
+   "method": "_RST",
+   "device": "PDRC",
+   "call": "(PRST, And (Not (WPRP), One))"
+  },
+  {
+   "helper": "SGOV",
+   "line": 34853,
+   "method": "_RST",
+   "device": "PDRC",
+   "call": "(WBRS, And (Not (PBRS), One))"
+  },
+  {
+   "helper": "SGOV",
+   "line": 34896,
+   "method": "_RST",
+   "device": "PDRC",
+   "call": "(PRST, WPRP)"
+  },
+  {
+   "helper": "SGOV",
+   "line": 34904,
+   "method": "_RST",
+   "device": "PDRC",
+   "call": "(WBRS, PBRS)"
+  },
+  {
+   "helper": "SGOV",
+   "line": 34907,
+   "method": "_RST",
+   "device": "PDRC",
+   "call": "(WFCP, And (Not (PFCP), One))"
+  },
+  {
+   "helper": "SGOV",
+   "line": 35696,
+   "method": "SHRF",
+   "device": "PDRC",
+   "call": "(WFCP, PFCP)"
+  },
+  {
+   "helper": "SGOV",
+   "line": 35698,
+   "method": "SHRF",
+   "device": "PDRC",
+   "call": "(WBRS, And (Not (PBRS), One))"
+  },
+  {
+   "helper": "SGOV",
+   "line": 35700,
+   "method": "SHRF",
+   "device": "PDRC",
+   "call": "(PRST, And (Not (WPRP), One))"
+  },
+  {
+   "helper": "SGOV",
+   "line": 35725,
+   "method": "_RST",
+   "device": "PDRC",
+   "call": "(PRST, WPRP)"
+  },
+  {
+   "helper": "SGOV",
+   "line": 35733,
+   "method": "_RST",
+   "device": "PDRC",
+   "call": "(WBRS, PBRS)"
+  },
+  {
+   "helper": "SGOV",
+   "line": 35743,
+   "method": "_RST",
+   "device": "PDRC",
+   "call": "(WBRS, PBRS)"
+  },
+  {
+   "helper": "SGOV",
+   "line": 35746,
+   "method": "_RST",
+   "device": "PDRC",
+   "call": "(PRST, And (Not (WPRP), One))"
+  },
+  {
+   "helper": "SGOV",
+   "line": 35747,
+   "method": "_RST",
+   "device": "PDRC",
+   "call": "(WBRS, And (Not (PBRS), One))"
+  },
+  {
+   "helper": "SGOV",
+   "line": 35790,
+   "method": "_RST",
+   "device": "PDRC",
+   "call": "(PRST, WPRP)"
+  },
+  {
+   "helper": "SGOV",
+   "line": 35798,
+   "method": "_RST",
+   "device": "PDRC",
+   "call": "(WBRS, PBRS)"
+  },
+  {
+   "helper": "SGOV",
+   "line": 35801,
+   "method": "_RST",
+   "device": "PDRC",
+   "call": "(WFCP, And (Not (PFCP), One))"
+  },
+  {
+   "helper": "SGOV",
+   "line": 36590,
+   "method": "SHRF",
+   "device": "PDRC",
+   "call": "(WFCP, PFCP)"
+  },
+  {
+   "helper": "SGOV",
+   "line": 36592,
+   "method": "SHRF",
+   "device": "PDRC",
+   "call": "(WBRS, And (Not (PBRS), One))"
+  },
+  {
+   "helper": "SGOV",
+   "line": 36594,
+   "method": "SHRF",
+   "device": "PDRC",
+   "call": "(PRST, And (Not (WPRP), One))"
+  },
+  {
+   "helper": "SGOV",
+   "line": 36619,
+   "method": "_RST",
+   "device": "PDRC",
+   "call": "(PRST, WPRP)"
+  },
+  {
+   "helper": "SGOV",
+   "line": 36627,
+   "method": "_RST",
+   "device": "PDRC",
+   "call": "(WBRS, PBRS)"
+  },
+  {
+   "helper": "SGOV",
+   "line": 36637,
+   "method": "_RST",
+   "device": "PDRC",
+   "call": "(WBRS, PBRS)"
+  },
+  {
+   "helper": "SGOV",
+   "line": 36640,
+   "method": "_RST",
+   "device": "PDRC",
+   "call": "(PRST, And (Not (WPRP), One))"
+  },
+  {
+   "helper": "SGOV",
+   "line": 36641,
+   "method": "_RST",
+   "device": "PDRC",
+   "call": "(WBRS, And (Not (PBRS), One))"
+  },
+  {
+   "helper": "SGOV",
+   "line": 36684,
+   "method": "_RST",
+   "device": "PDRC",
+   "call": "(PRST, WPRP)"
+  },
+  {
+   "helper": "SGOV",
+   "line": 36692,
+   "method": "_RST",
+   "device": "PDRC",
+   "call": "(WBRS, PBRS)"
+  },
+  {
+   "helper": "SGOV",
+   "line": 36695,
+   "method": "_RST",
+   "device": "PDRC",
+   "call": "(WFCP, And (Not (PFCP), One))"
+  },
+  {
+   "helper": "SGOV",
+   "line": 37484,
+   "method": "SHRF",
+   "device": "PDRC",
+   "call": "(WFCP, PFCP)"
+  },
+  {
+   "helper": "SGOV",
+   "line": 37486,
+   "method": "SHRF",
+   "device": "PDRC",
+   "call": "(WBRS, And (Not (PBRS), One))"
+  },
+  {
+   "helper": "SGOV",
+   "line": 37488,
+   "method": "SHRF",
+   "device": "PDRC",
+   "call": "(PRST, And (Not (WPRP), One))"
+  },
+  {
+   "helper": "SGOV",
+   "line": 37513,
+   "method": "_RST",
+   "device": "PDRC",
+   "call": "(PRST, WPRP)"
+  },
+  {
+   "helper": "SGOV",
+   "line": 37521,
+   "method": "_RST",
+   "device": "PDRC",
+   "call": "(WBRS, PBRS)"
+  },
+  {
+   "helper": "SGOV",
+   "line": 37531,
+   "method": "_RST",
+   "device": "PDRC",
+   "call": "(WBRS, PBRS)"
+  },
+  {
+   "helper": "SGOV",
+   "line": 37534,
+   "method": "_RST",
+   "device": "PDRC",
+   "call": "(PRST, And (Not (WPRP), One))"
+  },
+  {
+   "helper": "SGOV",
+   "line": 37535,
+   "method": "_RST",
+   "device": "PDRC",
+   "call": "(WBRS, And (Not (PBRS), One))"
+  },
+  {
+   "helper": "SGOV",
+   "line": 37578,
+   "method": "_RST",
+   "device": "PDRC",
+   "call": "(PRST, WPRP)"
+  },
+  {
+   "helper": "SGOV",
+   "line": 37586,
+   "method": "_RST",
+   "device": "PDRC",
+   "call": "(WBRS, PBRS)"
+  },
+  {
+   "helper": "SGOV",
+   "line": 37589,
+   "method": "_RST",
+   "device": "PDRC",
+   "call": "(WFCP, And (Not (PFCP), One))"
+  },
+  {
+   "helper": "SGOV",
+   "line": 38378,
+   "method": "SHRF",
+   "device": "PDRC",
+   "call": "(WFCP, PFCP)"
+  },
+  {
+   "helper": "SGOV",
+   "line": 38380,
+   "method": "SHRF",
+   "device": "PDRC",
+   "call": "(WBRS, And (Not (PBRS), One))"
+  },
+  {
+   "helper": "SGOV",
+   "line": 38382,
+   "method": "SHRF",
+   "device": "PDRC",
+   "call": "(PRST, And (Not (WPRP), One))"
+  },
+  {
+   "helper": "SGOV",
+   "line": 38407,
+   "method": "_RST",
+   "device": "PDRC",
+   "call": "(PRST, WPRP)"
+  },
+  {
+   "helper": "SGOV",
+   "line": 38415,
+   "method": "_RST",
+   "device": "PDRC",
+   "call": "(WBRS, PBRS)"
+  },
+  {
+   "helper": "SGOV",
+   "line": 38425,
+   "method": "_RST",
+   "device": "PDRC",
+   "call": "(WBRS, PBRS)"
+  },
+  {
+   "helper": "SGOV",
+   "line": 38428,
+   "method": "_RST",
+   "device": "PDRC",
+   "call": "(PRST, And (Not (WPRP), One))"
+  },
+  {
+   "helper": "SGOV",
+   "line": 38429,
+   "method": "_RST",
+   "device": "PDRC",
+   "call": "(WBRS, And (Not (PBRS), One))"
+  },
+  {
+   "helper": "SGOV",
+   "line": 38472,
+   "method": "_RST",
+   "device": "PDRC",
+   "call": "(PRST, WPRP)"
+  },
+  {
+   "helper": "SGOV",
+   "line": 38480,
+   "method": "_RST",
+   "device": "PDRC",
+   "call": "(WBRS, PBRS)"
+  },
+  {
+   "helper": "SGOV",
+   "line": 38483,
+   "method": "_RST",
+   "device": "PDRC",
+   "call": "(WFCP, And (Not (PFCP), One))"
+  },
+  {
+   "helper": "SGOV",
+   "line": 39272,
+   "method": "SHRF",
+   "device": "PDRC",
+   "call": "(WFCP, PFCP)"
+  },
+  {
+   "helper": "SGOV",
+   "line": 39274,
+   "method": "SHRF",
+   "device": "PDRC",
+   "call": "(WBRS, And (Not (PBRS), One))"
+  },
+  {
+   "helper": "SGOV",
+   "line": 39276,
+   "method": "SHRF",
+   "device": "PDRC",
+   "call": "(PRST, And (Not (WPRP), One))"
+  },
+  {
+   "helper": "SGOV",
+   "line": 39301,
+   "method": "_RST",
+   "device": "PDRC",
+   "call": "(PRST, WPRP)"
+  },
+  {
+   "helper": "SGOV",
+   "line": 39309,
+   "method": "_RST",
+   "device": "PDRC",
+   "call": "(WBRS, PBRS)"
+  },
+  {
+   "helper": "SGOV",
+   "line": 39319,
+   "method": "_RST",
+   "device": "PDRC",
+   "call": "(WBRS, PBRS)"
+  },
+  {
+   "helper": "SGOV",
+   "line": 39322,
+   "method": "_RST",
+   "device": "PDRC",
+   "call": "(PRST, And (Not (WPRP), One))"
+  },
+  {
+   "helper": "SGOV",
+   "line": 39323,
+   "method": "_RST",
+   "device": "PDRC",
+   "call": "(WBRS, And (Not (PBRS), One))"
+  },
+  {
+   "helper": "SGOV",
+   "line": 39366,
+   "method": "_RST",
+   "device": "PDRC",
+   "call": "(PRST, WPRP)"
+  },
+  {
+   "helper": "SGOV",
+   "line": 39374,
+   "method": "_RST",
+   "device": "PDRC",
+   "call": "(WBRS, PBRS)"
+  },
+  {
+   "helper": "SGOV",
+   "line": 39377,
+   "method": "_RST",
+   "device": "PDRC",
+   "call": "(WFCP, And (Not (PFCP), One))"
+  },
+  {
+   "helper": "SGOV",
+   "line": 40166,
+   "method": "SHRF",
+   "device": "PDRC",
+   "call": "(WFCP, PFCP)"
+  },
+  {
+   "helper": "SGOV",
+   "line": 40168,
+   "method": "SHRF",
+   "device": "PDRC",
+   "call": "(WBRS, And (Not (PBRS), One))"
+  },
+  {
+   "helper": "SGOV",
+   "line": 40170,
+   "method": "SHRF",
+   "device": "PDRC",
+   "call": "(PRST, And (Not (WPRP), One))"
+  },
+  {
+   "helper": "SGOV",
+   "line": 40195,
+   "method": "_RST",
+   "device": "PDRC",
+   "call": "(PRST, WPRP)"
+  },
+  {
+   "helper": "SGOV",
+   "line": 40203,
+   "method": "_RST",
+   "device": "PDRC",
+   "call": "(WBRS, PBRS)"
+  },
+  {
+   "helper": "SGOV",
+   "line": 40213,
+   "method": "_RST",
+   "device": "PDRC",
+   "call": "(WBRS, PBRS)"
+  },
+  {
+   "helper": "SGOV",
+   "line": 40216,
+   "method": "_RST",
+   "device": "PDRC",
+   "call": "(PRST, And (Not (WPRP), One))"
+  },
+  {
+   "helper": "SGOV",
+   "line": 40217,
+   "method": "_RST",
+   "device": "PDRC",
+   "call": "(WBRS, And (Not (PBRS), One))"
+  },
+  {
+   "helper": "SGOV",
+   "line": 40260,
+   "method": "_RST",
+   "device": "PDRC",
+   "call": "(PRST, WPRP)"
+  },
+  {
+   "helper": "SGOV",
+   "line": 40268,
+   "method": "_RST",
+   "device": "PDRC",
+   "call": "(WBRS, PBRS)"
+  },
+  {
+   "helper": "SGOV",
+   "line": 40271,
+   "method": "_RST",
+   "device": "PDRC",
+   "call": "(WFCP, And (Not (PFCP), One))"
+  },
+  {
+   "helper": "SGOV",
+   "line": 41060,
+   "method": "SHRF",
+   "device": "PDRC",
+   "call": "(WFCP, PFCP)"
+  },
+  {
+   "helper": "SGOV",
+   "line": 41062,
+   "method": "SHRF",
+   "device": "PDRC",
+   "call": "(WBRS, And (Not (PBRS), One))"
+  },
+  {
+   "helper": "SGOV",
+   "line": 41064,
+   "method": "SHRF",
+   "device": "PDRC",
+   "call": "(PRST, And (Not (WPRP), One))"
+  },
+  {
+   "helper": "SGOV",
+   "line": 41089,
+   "method": "_RST",
+   "device": "PDRC",
+   "call": "(PRST, WPRP)"
+  },
+  {
+   "helper": "SGOV",
+   "line": 41097,
+   "method": "_RST",
+   "device": "PDRC",
+   "call": "(WBRS, PBRS)"
+  },
+  {
+   "helper": "SGOV",
+   "line": 41107,
+   "method": "_RST",
+   "device": "PDRC",
+   "call": "(WBRS, PBRS)"
+  },
+  {
+   "helper": "SGOV",
+   "line": 41110,
+   "method": "_RST",
+   "device": "PDRC",
+   "call": "(PRST, And (Not (WPRP), One))"
+  },
+  {
+   "helper": "SGOV",
+   "line": 41111,
+   "method": "_RST",
+   "device": "PDRC",
+   "call": "(WBRS, And (Not (PBRS), One))"
+  },
+  {
+   "helper": "SGOV",
+   "line": 41154,
+   "method": "_RST",
+   "device": "PDRC",
+   "call": "(PRST, WPRP)"
+  },
+  {
+   "helper": "SGOV",
+   "line": 41162,
+   "method": "_RST",
+   "device": "PDRC",
+   "call": "(WBRS, PBRS)"
+  },
+  {
+   "helper": "SGOV",
+   "line": 41165,
+   "method": "_RST",
+   "device": "PDRC",
+   "call": "(WFCP, And (Not (PFCP), One))"
+  },
+  {
+   "helper": "SGOV",
+   "line": 41954,
+   "method": "SHRF",
+   "device": "PDRC",
+   "call": "(WFCP, PFCP)"
+  },
+  {
+   "helper": "SGOV",
+   "line": 41956,
+   "method": "SHRF",
+   "device": "PDRC",
+   "call": "(WBRS, And (Not (PBRS), One))"
+  },
+  {
+   "helper": "SGOV",
+   "line": 41958,
+   "method": "SHRF",
+   "device": "PDRC",
+   "call": "(PRST, And (Not (WPRP), One))"
+  },
+  {
+   "helper": "SGOV",
+   "line": 41983,
+   "method": "_RST",
+   "device": "PDRC",
+   "call": "(PRST, WPRP)"
+  },
+  {
+   "helper": "SGOV",
+   "line": 41991,
+   "method": "_RST",
+   "device": "PDRC",
+   "call": "(WBRS, PBRS)"
+  },
+  {
+   "helper": "SGOV",
+   "line": 42001,
+   "method": "_RST",
+   "device": "PDRC",
+   "call": "(WBRS, PBRS)"
+  },
+  {
+   "helper": "SGOV",
+   "line": 42004,
+   "method": "_RST",
+   "device": "PDRC",
+   "call": "(PRST, And (Not (WPRP), One))"
+  },
+  {
+   "helper": "SGOV",
+   "line": 42005,
+   "method": "_RST",
+   "device": "PDRC",
+   "call": "(WBRS, And (Not (PBRS), One))"
+  },
+  {
+   "helper": "SGOV",
+   "line": 42048,
+   "method": "_RST",
+   "device": "PDRC",
+   "call": "(PRST, WPRP)"
+  },
+  {
+   "helper": "SGOV",
+   "line": 42056,
+   "method": "_RST",
+   "device": "PDRC",
+   "call": "(WBRS, PBRS)"
+  },
+  {
+   "helper": "SGOV",
+   "line": 42059,
+   "method": "_RST",
+   "device": "PDRC",
+   "call": "(WFCP, And (Not (PFCP), One))"
+  },
+  {
+   "helper": "SGOV",
+   "line": 42848,
+   "method": "SHRF",
+   "device": "PDRC",
+   "call": "(WFCP, PFCP)"
+  },
+  {
+   "helper": "SGOV",
+   "line": 42850,
+   "method": "SHRF",
+   "device": "PDRC",
+   "call": "(WBRS, And (Not (PBRS), One))"
+  },
+  {
+   "helper": "SGOV",
+   "line": 42852,
+   "method": "SHRF",
+   "device": "PDRC",
+   "call": "(PRST, And (Not (WPRP), One))"
+  },
+  {
+   "helper": "SGOV",
+   "line": 42877,
+   "method": "_RST",
+   "device": "PDRC",
+   "call": "(PRST, WPRP)"
+  },
+  {
+   "helper": "SGOV",
+   "line": 42885,
+   "method": "_RST",
+   "device": "PDRC",
+   "call": "(WBRS, PBRS)"
+  },
+  {
+   "helper": "SGOV",
+   "line": 42895,
+   "method": "_RST",
+   "device": "PDRC",
+   "call": "(WBRS, PBRS)"
+  },
+  {
+   "helper": "SGOV",
+   "line": 42898,
+   "method": "_RST",
+   "device": "PDRC",
+   "call": "(PRST, And (Not (WPRP), One))"
+  },
+  {
+   "helper": "SGOV",
+   "line": 42899,
+   "method": "_RST",
+   "device": "PDRC",
+   "call": "(WBRS, And (Not (PBRS), One))"
+  },
+  {
+   "helper": "SGOV",
+   "line": 42942,
+   "method": "_RST",
+   "device": "PDRC",
+   "call": "(PRST, WPRP)"
+  },
+  {
+   "helper": "SGOV",
+   "line": 42950,
+   "method": "_RST",
+   "device": "PDRC",
+   "call": "(WBRS, PBRS)"
+  },
+  {
+   "helper": "SGOV",
+   "line": 42953,
+   "method": "_RST",
+   "device": "PDRC",
+   "call": "(WFCP, And (Not (PFCP), One))"
+  },
+  {
+   "helper": "SGOV",
+   "line": 43742,
+   "method": "SHRF",
+   "device": "PDRC",
+   "call": "(WFCP, PFCP)"
+  },
+  {
+   "helper": "SGOV",
+   "line": 43744,
+   "method": "SHRF",
+   "device": "PDRC",
+   "call": "(WBRS, And (Not (PBRS), One))"
+  },
+  {
+   "helper": "SGOV",
+   "line": 43746,
+   "method": "SHRF",
+   "device": "PDRC",
+   "call": "(PRST, And (Not (WPRP), One))"
+  },
+  {
+   "helper": "SGOV",
+   "line": 43771,
+   "method": "_RST",
+   "device": "PDRC",
+   "call": "(PRST, WPRP)"
+  },
+  {
+   "helper": "SGOV",
+   "line": 43779,
+   "method": "_RST",
+   "device": "PDRC",
+   "call": "(WBRS, PBRS)"
+  },
+  {
+   "helper": "SGOV",
+   "line": 43789,
+   "method": "_RST",
+   "device": "PDRC",
+   "call": "(WBRS, PBRS)"
+  },
+  {
+   "helper": "SGOV",
+   "line": 43792,
+   "method": "_RST",
+   "device": "PDRC",
+   "call": "(PRST, And (Not (WPRP), One))"
+  },
+  {
+   "helper": "SGOV",
+   "line": 43793,
+   "method": "_RST",
+   "device": "PDRC",
+   "call": "(WBRS, And (Not (PBRS), One))"
+  },
+  {
+   "helper": "SGOV",
+   "line": 43836,
+   "method": "_RST",
+   "device": "PDRC",
+   "call": "(PRST, WPRP)"
+  },
+  {
+   "helper": "SGOV",
+   "line": 43844,
+   "method": "_RST",
+   "device": "PDRC",
+   "call": "(WBRS, PBRS)"
+  },
+  {
+   "helper": "SGOV",
+   "line": 43847,
+   "method": "_RST",
+   "device": "PDRC",
+   "call": "(WFCP, And (Not (PFCP), One))"
+  },
+  {
+   "helper": "SGOV",
+   "line": 44636,
+   "method": "SHRF",
+   "device": "PDRC",
+   "call": "(WFCP, PFCP)"
+  },
+  {
+   "helper": "SGOV",
+   "line": 44638,
+   "method": "SHRF",
+   "device": "PDRC",
+   "call": "(WBRS, And (Not (PBRS), One))"
+  },
+  {
+   "helper": "SGOV",
+   "line": 44640,
+   "method": "SHRF",
+   "device": "PDRC",
+   "call": "(PRST, And (Not (WPRP), One))"
+  },
+  {
+   "helper": "SGOV",
+   "line": 44665,
+   "method": "_RST",
+   "device": "PDRC",
+   "call": "(PRST, WPRP)"
+  },
+  {
+   "helper": "SGOV",
+   "line": 44673,
+   "method": "_RST",
+   "device": "PDRC",
+   "call": "(WBRS, PBRS)"
+  },
+  {
+   "helper": "SGOV",
+   "line": 44683,
+   "method": "_RST",
+   "device": "PDRC",
+   "call": "(WBRS, PBRS)"
+  },
+  {
+   "helper": "SGOV",
+   "line": 44686,
+   "method": "_RST",
+   "device": "PDRC",
+   "call": "(PRST, And (Not (WPRP), One))"
+  },
+  {
+   "helper": "SGOV",
+   "line": 44687,
+   "method": "_RST",
+   "device": "PDRC",
+   "call": "(WBRS, And (Not (PBRS), One))"
+  },
+  {
+   "helper": "SGOV",
+   "line": 44730,
+   "method": "_RST",
+   "device": "PDRC",
+   "call": "(PRST, WPRP)"
+  },
+  {
+   "helper": "SGOV",
+   "line": 44738,
+   "method": "_RST",
+   "device": "PDRC",
+   "call": "(WBRS, PBRS)"
+  },
+  {
+   "helper": "SGOV",
+   "line": 44741,
+   "method": "_RST",
+   "device": "PDRC",
+   "call": "(WFCP, And (Not (PFCP), One))"
+  },
+  {
+   "helper": "SGOV",
+   "line": 45530,
+   "method": "SHRF",
+   "device": "PDRC",
+   "call": "(WFCP, PFCP)"
+  },
+  {
+   "helper": "SGOV",
+   "line": 45532,
+   "method": "SHRF",
+   "device": "PDRC",
+   "call": "(WBRS, And (Not (PBRS), One))"
+  },
+  {
+   "helper": "SGOV",
+   "line": 45534,
+   "method": "SHRF",
+   "device": "PDRC",
+   "call": "(PRST, And (Not (WPRP), One))"
+  },
+  {
+   "helper": "SGOV",
+   "line": 45559,
+   "method": "_RST",
+   "device": "PDRC",
+   "call": "(PRST, WPRP)"
+  },
+  {
+   "helper": "SGOV",
+   "line": 45567,
+   "method": "_RST",
+   "device": "PDRC",
+   "call": "(WBRS, PBRS)"
+  },
+  {
+   "helper": "SGOV",
+   "line": 45577,
+   "method": "_RST",
+   "device": "PDRC",
+   "call": "(WBRS, PBRS)"
+  },
+  {
+   "helper": "SGOV",
+   "line": 45580,
+   "method": "_RST",
+   "device": "PDRC",
+   "call": "(PRST, And (Not (WPRP), One))"
+  },
+  {
+   "helper": "SGOV",
+   "line": 45581,
+   "method": "_RST",
+   "device": "PDRC",
+   "call": "(WBRS, And (Not (PBRS), One))"
+  },
+  {
+   "helper": "SGOV",
+   "line": 45624,
+   "method": "_RST",
+   "device": "PDRC",
+   "call": "(PRST, WPRP)"
+  },
+  {
+   "helper": "SGOV",
+   "line": 45632,
+   "method": "_RST",
+   "device": "PDRC",
+   "call": "(WBRS, PBRS)"
+  },
+  {
+   "helper": "SGOV",
+   "line": 45635,
+   "method": "_RST",
+   "device": "PDRC",
+   "call": "(WFCP, And (Not (PFCP), One))"
+  },
+  {
+   "helper": "SGOV",
+   "line": 46424,
+   "method": "SHRF",
+   "device": "PDRC",
+   "call": "(WFCP, PFCP)"
+  },
+  {
+   "helper": "SGOV",
+   "line": 46426,
+   "method": "SHRF",
+   "device": "PDRC",
+   "call": "(WBRS, And (Not (PBRS), One))"
+  },
+  {
+   "helper": "SGOV",
+   "line": 46428,
+   "method": "SHRF",
+   "device": "PDRC",
+   "call": "(PRST, And (Not (WPRP), One))"
+  },
+  {
+   "helper": "SGOV",
+   "line": 46453,
+   "method": "_RST",
+   "device": "PDRC",
+   "call": "(PRST, WPRP)"
+  },
+  {
+   "helper": "SGOV",
+   "line": 46461,
+   "method": "_RST",
+   "device": "PDRC",
+   "call": "(WBRS, PBRS)"
+  },
+  {
+   "helper": "SGOV",
+   "line": 46471,
+   "method": "_RST",
+   "device": "PDRC",
+   "call": "(WBRS, PBRS)"
+  },
+  {
+   "helper": "SGOV",
+   "line": 46474,
+   "method": "_RST",
+   "device": "PDRC",
+   "call": "(PRST, And (Not (WPRP), One))"
+  },
+  {
+   "helper": "SGOV",
+   "line": 46475,
+   "method": "_RST",
+   "device": "PDRC",
+   "call": "(WBRS, And (Not (PBRS), One))"
+  },
+  {
+   "helper": "SGOV",
+   "line": 46518,
+   "method": "_RST",
+   "device": "PDRC",
+   "call": "(PRST, WPRP)"
+  },
+  {
+   "helper": "SGOV",
+   "line": 46526,
+   "method": "_RST",
+   "device": "PDRC",
+   "call": "(WBRS, PBRS)"
+  },
+  {
+   "helper": "SGOV",
+   "line": 46529,
+   "method": "_RST",
+   "device": "PDRC",
+   "call": "(WFCP, And (Not (PFCP), One))"
+  },
+  {
+   "helper": "SGOV",
+   "line": 47318,
+   "method": "SHRF",
+   "device": "PDRC",
+   "call": "(WFCP, PFCP)"
+  },
+  {
+   "helper": "SGOV",
+   "line": 47320,
+   "method": "SHRF",
+   "device": "PDRC",
+   "call": "(WBRS, And (Not (PBRS), One))"
+  },
+  {
+   "helper": "SGOV",
+   "line": 47322,
+   "method": "SHRF",
+   "device": "PDRC",
+   "call": "(PRST, And (Not (WPRP), One))"
+  },
+  {
+   "helper": "SGOV",
+   "line": 47347,
+   "method": "_RST",
+   "device": "PDRC",
+   "call": "(PRST, WPRP)"
+  },
+  {
+   "helper": "SGOV",
+   "line": 47355,
+   "method": "_RST",
+   "device": "PDRC",
+   "call": "(WBRS, PBRS)"
+  },
+  {
+   "helper": "SGOV",
+   "line": 47365,
+   "method": "_RST",
+   "device": "PDRC",
+   "call": "(WBRS, PBRS)"
+  },
+  {
+   "helper": "SGOV",
+   "line": 47368,
+   "method": "_RST",
+   "device": "PDRC",
+   "call": "(PRST, And (Not (WPRP), One))"
+  },
+  {
+   "helper": "SGOV",
+   "line": 47369,
+   "method": "_RST",
+   "device": "PDRC",
+   "call": "(WBRS, And (Not (PBRS), One))"
+  },
+  {
+   "helper": "SGOV",
+   "line": 47412,
+   "method": "_RST",
+   "device": "PDRC",
+   "call": "(PRST, WPRP)"
+  },
+  {
+   "helper": "SGOV",
+   "line": 47420,
+   "method": "_RST",
+   "device": "PDRC",
+   "call": "(WBRS, PBRS)"
+  },
+  {
+   "helper": "SGOV",
+   "line": 47423,
+   "method": "_RST",
+   "device": "PDRC",
+   "call": "(WFCP, And (Not (PFCP), One))"
+  },
+  {
+   "helper": "SGOV",
+   "line": 48212,
+   "method": "SHRF",
+   "device": "PDRC",
+   "call": "(WFCP, PFCP)"
+  },
+  {
+   "helper": "SGOV",
+   "line": 48214,
+   "method": "SHRF",
+   "device": "PDRC",
+   "call": "(WBRS, And (Not (PBRS), One))"
+  },
+  {
+   "helper": "SGOV",
+   "line": 48216,
+   "method": "SHRF",
+   "device": "PDRC",
+   "call": "(PRST, And (Not (WPRP), One))"
+  },
+  {
+   "helper": "SGOV",
+   "line": 48241,
+   "method": "_RST",
+   "device": "PDRC",
+   "call": "(PRST, WPRP)"
+  },
+  {
+   "helper": "SGOV",
+   "line": 48249,
+   "method": "_RST",
+   "device": "PDRC",
+   "call": "(WBRS, PBRS)"
+  },
+  {
+   "helper": "SGOV",
+   "line": 48259,
+   "method": "_RST",
+   "device": "PDRC",
+   "call": "(WBRS, PBRS)"
+  },
+  {
+   "helper": "SGOV",
+   "line": 48262,
+   "method": "_RST",
+   "device": "PDRC",
+   "call": "(PRST, And (Not (WPRP), One))"
+  },
+  {
+   "helper": "SGOV",
+   "line": 48263,
+   "method": "_RST",
+   "device": "PDRC",
+   "call": "(WBRS, And (Not (PBRS), One))"
+  },
+  {
+   "helper": "SGOV",
+   "line": 48306,
+   "method": "_RST",
+   "device": "PDRC",
+   "call": "(PRST, WPRP)"
+  },
+  {
+   "helper": "SGOV",
+   "line": 48314,
+   "method": "_RST",
+   "device": "PDRC",
+   "call": "(WBRS, PBRS)"
+  },
+  {
+   "helper": "SGOV",
+   "line": 48317,
+   "method": "_RST",
+   "device": "PDRC",
+   "call": "(WFCP, And (Not (PFCP), One))"
+  },
+  {
+   "helper": "SGOV",
+   "line": 49106,
+   "method": "SHRF",
+   "device": "PDRC",
+   "call": "(WFCP, PFCP)"
+  },
+  {
+   "helper": "SGOV",
+   "line": 49108,
+   "method": "SHRF",
+   "device": "PDRC",
+   "call": "(WBRS, And (Not (PBRS), One))"
+  },
+  {
+   "helper": "SGOV",
+   "line": 49110,
+   "method": "SHRF",
+   "device": "PDRC",
+   "call": "(PRST, And (Not (WPRP), One))"
+  },
+  {
+   "helper": "SGOV",
+   "line": 49135,
+   "method": "_RST",
+   "device": "PDRC",
+   "call": "(PRST, WPRP)"
+  },
+  {
+   "helper": "SGOV",
+   "line": 49143,
+   "method": "_RST",
+   "device": "PDRC",
+   "call": "(WBRS, PBRS)"
+  },
+  {
+   "helper": "SGOV",
+   "line": 49153,
+   "method": "_RST",
+   "device": "PDRC",
+   "call": "(WBRS, PBRS)"
+  },
+  {
+   "helper": "SGOV",
+   "line": 49156,
+   "method": "_RST",
+   "device": "PDRC",
+   "call": "(PRST, And (Not (WPRP), One))"
+  },
+  {
+   "helper": "SGOV",
+   "line": 49157,
+   "method": "_RST",
+   "device": "PDRC",
+   "call": "(WBRS, And (Not (PBRS), One))"
+  },
+  {
+   "helper": "SGOV",
+   "line": 49200,
+   "method": "_RST",
+   "device": "PDRC",
+   "call": "(PRST, WPRP)"
+  },
+  {
+   "helper": "SGOV",
+   "line": 49208,
+   "method": "_RST",
+   "device": "PDRC",
+   "call": "(WBRS, PBRS)"
+  },
+  {
+   "helper": "SGOV",
+   "line": 49211,
+   "method": "_RST",
+   "device": "PDRC",
+   "call": "(WFCP, And (Not (PFCP), One))"
+  },
+  {
+   "helper": "SGOV",
+   "line": 50000,
+   "method": "SHRF",
+   "device": "PDRC",
+   "call": "(WFCP, PFCP)"
+  },
+  {
+   "helper": "SGOV",
+   "line": 50002,
+   "method": "SHRF",
+   "device": "PDRC",
+   "call": "(WBRS, And (Not (PBRS), One))"
+  },
+  {
+   "helper": "SGOV",
+   "line": 50004,
+   "method": "SHRF",
+   "device": "PDRC",
+   "call": "(PRST, And (Not (WPRP), One))"
+  },
+  {
+   "helper": "SGOV",
+   "line": 50029,
+   "method": "_RST",
+   "device": "PDRC",
+   "call": "(PRST, WPRP)"
+  },
+  {
+   "helper": "SGOV",
+   "line": 50037,
+   "method": "_RST",
+   "device": "PDRC",
+   "call": "(WBRS, PBRS)"
+  },
+  {
+   "helper": "SGOV",
+   "line": 50047,
+   "method": "_RST",
+   "device": "PDRC",
+   "call": "(WBRS, PBRS)"
+  },
+  {
+   "helper": "SGOV",
+   "line": 50050,
+   "method": "_RST",
+   "device": "PDRC",
+   "call": "(PRST, And (Not (WPRP), One))"
+  },
+  {
+   "helper": "SGOV",
+   "line": 50051,
+   "method": "_RST",
+   "device": "PDRC",
+   "call": "(WBRS, And (Not (PBRS), One))"
+  },
+  {
+   "helper": "SGOV",
+   "line": 50094,
+   "method": "_RST",
+   "device": "PDRC",
+   "call": "(PRST, WPRP)"
+  },
+  {
+   "helper": "SGOV",
+   "line": 50102,
+   "method": "_RST",
+   "device": "PDRC",
+   "call": "(WBRS, PBRS)"
+  },
+  {
+   "helper": "SGOV",
+   "line": 50105,
+   "method": "_RST",
+   "device": "PDRC",
+   "call": "(WFCP, And (Not (PFCP), One))"
+  },
+  {
+   "helper": "SGOV",
+   "line": 55131,
+   "method": "BTRK",
+   "device": "PSM",
+   "call": "(GBTK, Arg0)"
+  },
+  {
+   "helper": "SGOV",
+   "line": 72838,
+   "method": "ON",
+   "device": "HDAC",
+   "call": "(DerefOf (Index (Arg0, Zero)), DerefOf (Index (Arg0, One)))"
+  },
+  {
+   "helper": "SGOV",
+   "line": 72843,
+   "method": "OFF",
+   "device": "HDAC",
+   "call": "(DerefOf (Index (Arg0, Zero)), Not (DerefOf (Index (Arg0, One)) ))"
+  },
+  {
+   "helper": "SGOV",
+   "line": 73152,
+   "method": "TOAK",
+   "device": "VMD0",
+   "call": "(BLST, BLON)"
+  },
+  {
+   "helper": "SGOV",
+   "line": 73170,
+   "method": "TPTS",
+   "device": "VMD0",
+   "call": "(BLST, BLON)"
+  },
+  {
+   "helper": "SGOV",
+   "line": 74168,
+   "method": "PNNT",
+   "device": "LID",
+   "call": "(BLST, BLON)"
+  },
+  {
+   "helper": "SGOV",
+   "line": 74174,
+   "method": "PNNT",
+   "device": "LID",
+   "call": "(BLST, BLOF)"
+  },
+  {
+   "helper": "SGOV",
+   "line": 75376,
+   "method": "CLBL",
+   "device": "VALZ",
+   "call": "(BLST, BLON)"
+  },
+  {
+   "helper": "SGOV",
+   "line": 75381,
+   "method": "CLBL",
+   "device": "VALZ",
+   "call": "(BLST, BLOF)"
+  },
+  {
+   "helper": "SGOV",
+   "line": 76199,
+   "method": "SWLN",
+   "device": "VALZ",
+   "call": "(WLRS, Local3)"
+  },
+  {
+   "helper": "SGOV",
+   "line": 84378,
+   "method": "HCA9",
+   "device": "VALZ",
+   "call": "(WLRS, Local4)"
+  },
+  {
+   "helper": "SGOV",
+   "line": 94340,
+   "method": "EPTS",
+   "device": "EC",
+   "call": "(BTHS, BTOF)"
+  },
+  {
+   "helper": "SGOV",
+   "line": 95185,
+   "method": "_Q3E",
+   "device": "EC",
+   "call": "(WLRS, WLRD)"
+  },
+  {
+   "helper": "SGOV",
+   "line": 95191,
+   "method": "_Q3E",
+   "device": "EC",
+   "call": "(WLRS, WLRE)"
+  },
+  {
+   "helper": "SGOV",
+   "line": 95231,
+   "method": "INPV",
+   "device": "EC",
+   "call": "(0x090B0013, One)"
+  },
+  {
+   "helper": "SGOV",
+   "line": 95249,
+   "method": "_Q44",
+   "device": "EC",
+   "call": "(0x090B0013, One)"
+  },
+  {
+   "helper": "SGOV",
+   "line": 95264,
+   "method": "_Q45",
+   "device": "EC",
+   "call": "(0x090B0013, Zero)"
+  },
+  {
+   "helper": "SGOV",
+   "line": 95628,
+   "method": "_Q98",
+   "device": "EC",
+   "call": "(PVSS, PVSE)"
+  },
+  {
+   "helper": "SGOV",
+   "line": 95633,
+   "method": "_Q98",
+   "device": "EC",
+   "call": "(PVSS, PVSD)"
+  },
+  {
+   "helper": "PINR",
+   "line": 57058,
+   "method": "_CRS",
+   "device": "DSC0",
+   "call": "(C0P0, C0G0)"
+  },
+  {
+   "helper": "PINR",
+   "line": 57065,
+   "method": "_CRS",
+   "device": "DSC0",
+   "call": "(C0P1, C0G1)"
+  },
+  {
+   "helper": "PINR",
+   "line": 57072,
+   "method": "_CRS",
+   "device": "DSC0",
+   "call": "(C0P2, C0G2)"
+  },
+  {
+   "helper": "PINR",
+   "line": 57079,
+   "method": "_CRS",
+   "device": "DSC0",
+   "call": "(C0P3, C0G3)"
+  },
+  {
+   "helper": "PINR",
+   "line": 57219,
+   "method": "_CRS",
+   "device": "DSC1",
+   "call": "(C1P0, C1G0)"
+  },
+  {
+   "helper": "PINR",
+   "line": 57225,
+   "method": "_CRS",
+   "device": "DSC1",
+   "call": "(C1P1, C1G1)"
+  },
+  {
+   "helper": "PINR",
+   "line": 57232,
+   "method": "_CRS",
+   "device": "DSC1",
+   "call": "(C1P2, C1G2)"
+  },
+  {
+   "helper": "PINR",
+   "line": 57239,
+   "method": "_CRS",
+   "device": "DSC1",
+   "call": "(C1P3, C1G3)"
+  },
+  {
+   "helper": "PINR",
+   "line": 57374,
+   "method": "_CRS",
+   "device": "DSC2",
+   "call": "(C2P0, C2G0)"
+  },
+  {
+   "helper": "PINR",
+   "line": 57381,
+   "method": "_CRS",
+   "device": "DSC2",
+   "call": "(C2P1, C2G1)"
+  },
+  {
+   "helper": "PINR",
+   "line": 57388,
+   "method": "_CRS",
+   "device": "DSC2",
+   "call": "(C2P2, C2G2)"
+  },
+  {
+   "helper": "PINR",
+   "line": 57395,
+   "method": "_CRS",
+   "device": "DSC2",
+   "call": "(C2P3, C2G3)"
+  },
+  {
+   "helper": "PINR",
+   "line": 57530,
+   "method": "_CRS",
+   "device": "DSC3",
+   "call": "(C3P0, C3G0)"
+  },
+  {
+   "helper": "PINR",
+   "line": 57537,
+   "method": "_CRS",
+   "device": "DSC3",
+   "call": "(C3P1, C3G1)"
+  },
+  {
+   "helper": "PINR",
+   "line": 57544,
+   "method": "_CRS",
+   "device": "DSC3",
+   "call": "(C3P2, C3G2)"
+  },
+  {
+   "helper": "PINR",
+   "line": 57551,
+   "method": "_CRS",
+   "device": "DSC3",
+   "call": "(C3P3, C3G3)"
+  },
+  {
+   "helper": "PINR",
+   "line": 57686,
+   "method": "_CRS",
+   "device": "DSC4",
+   "call": "(C4P0, C4G0)"
+  },
+  {
+   "helper": "PINR",
+   "line": 57693,
+   "method": "_CRS",
+   "device": "DSC4",
+   "call": "(C4P1, C4G1)"
+  },
+  {
+   "helper": "PINR",
+   "line": 57700,
+   "method": "_CRS",
+   "device": "DSC4",
+   "call": "(C4P2, C4G2)"
+  },
+  {
+   "helper": "PINR",
+   "line": 57707,
+   "method": "_CRS",
+   "device": "DSC4",
+   "call": "(C4P3, C4G3)"
+  },
+  {
+   "helper": "PINR",
+   "line": 57845,
+   "method": "_CRS",
+   "device": "DSC5",
+   "call": "(C5P0, C5G0)"
+  },
+  {
+   "helper": "PINR",
+   "line": 57852,
+   "method": "_CRS",
+   "device": "DSC5",
+   "call": "(C5P1, C5G1)"
+  },
+  {
+   "helper": "PINR",
+   "line": 57859,
+   "method": "_CRS",
+   "device": "DSC5",
+   "call": "(C5P2, C5G2)"
+  },
+  {
+   "helper": "PINR",
+   "line": 57866,
+   "method": "_CRS",
+   "device": "DSC5",
+   "call": "(C5P3, C5G3)"
+  },
+  {
+   "helper": "PINR",
+   "line": 62002,
+   "method": "_CRS",
+   "device": "FLM0",
+   "call": "(F0GP, F0GG)"
+  },
+  {
+   "helper": "PINR",
+   "line": 62166,
+   "method": "_CRS",
+   "device": "FLM1",
+   "call": "(F1GP, F1GG)"
+  },
+  {
+   "helper": "PINR",
+   "line": 62323,
+   "method": "_CRS",
+   "device": "FLM2",
+   "call": "(F2GP, F2GG)"
+  },
+  {
+   "helper": "PINR",
+   "line": 62470,
+   "method": "_CRS",
+   "device": "FLM3",
+   "call": "(F3GP, F3GG)"
+  },
+  {
+   "helper": "PINR",
+   "line": 62617,
+   "method": "_CRS",
+   "device": "FLM4",
+   "call": "(F4GP, F4GG)"
+  },
+  {
+   "helper": "PINR",
+   "line": 62764,
+   "method": "_CRS",
+   "device": "FLM5",
+   "call": "(F5GP, F5GG)"
+  },
+  {
+   "helper": "GPPI",
+   "line": 57143,
+   "method": "_DSM",
+   "device": "DSC0",
+   "call": "(C0F0, Add (Multiply (0x20, C0G0), C0P0), C0I0, C0A0)"
+  },
+  {
+   "helper": "GPPI",
+   "line": 57148,
+   "method": "_DSM",
+   "device": "DSC0",
+   "call": "(C0F1, Add (Multiply (0x20, C0G1), C0P1), C0I1, C0A1)"
+  },
+  {
+   "helper": "GPPI",
+   "line": 57153,
+   "method": "_DSM",
+   "device": "DSC0",
+   "call": "(C0F2, Add (Multiply (0x20, C0G2), C0P2), C0I2, C0A2)"
+  },
+  {
+   "helper": "GPPI",
+   "line": 57158,
+   "method": "_DSM",
+   "device": "DSC0",
+   "call": "(C0F3, Add (Multiply (0x20, C0G3), C0P3), C0I3, C0A3)"
+  },
+  {
+   "helper": "GPPI",
+   "line": 57303,
+   "method": "_DSM",
+   "device": "DSC1",
+   "call": "(C1F0, Add (Multiply (0x20, C1G0), C1P0), C1I0, C1A0)"
+  },
+  {
+   "helper": "GPPI",
+   "line": 57308,
+   "method": "_DSM",
+   "device": "DSC1",
+   "call": "(C1F1, Add (Multiply (0x20, C1G1), C1P1), C1I1, C1A1)"
+  },
+  {
+   "helper": "GPPI",
+   "line": 57313,
+   "method": "_DSM",
+   "device": "DSC1",
+   "call": "(C1F2, Add (Multiply (0x20, C1G2), C1P2), C1I2, C1A2)"
+  },
+  {
+   "helper": "GPPI",
+   "line": 57318,
+   "method": "_DSM",
+   "device": "DSC1",
+   "call": "(C1F3, Add (Multiply (0x20, C1G3), C1P3), C1I3, C1A3)"
+  },
+  {
+   "helper": "GPPI",
+   "line": 57459,
+   "method": "_DSM",
+   "device": "DSC2",
+   "call": "(C2F0, Add (Multiply (0x20, C2G0), C2P0), C2I0, C2A0)"
+  },
+  {
+   "helper": "GPPI",
+   "line": 57464,
+   "method": "_DSM",
+   "device": "DSC2",
+   "call": "(C2F1, Add (Multiply (0x20, C2G1), C2P1), C2I1, C2A1)"
+  },
+  {
+   "helper": "GPPI",
+   "line": 57469,
+   "method": "_DSM",
+   "device": "DSC2",
+   "call": "(C2F2, Add (Multiply (0x20, C2G2), C2P2), C2I2, C2A2)"
+  },
+  {
+   "helper": "GPPI",
+   "line": 57474,
+   "method": "_DSM",
+   "device": "DSC2",
+   "call": "(C2F3, Add (Multiply (0x20, C2G3), C2P3), C2I3, C2A3)"
+  },
+  {
+   "helper": "GPPI",
+   "line": 57615,
+   "method": "_DSM",
+   "device": "DSC3",
+   "call": "(C3F0, Add (Multiply (0x20, C3G0), C3P0), C3I0, C3A0)"
+  },
+  {
+   "helper": "GPPI",
+   "line": 57620,
+   "method": "_DSM",
+   "device": "DSC3",
+   "call": "(C3F1, Add (Multiply (0x20, C3G1), C3P1), C3I1, C3A1)"
+  },
+  {
+   "helper": "GPPI",
+   "line": 57625,
+   "method": "_DSM",
+   "device": "DSC3",
+   "call": "(C3F2, Add (Multiply (0x20, C3G2), C3P2), C3I2, C3A2)"
+  },
+  {
+   "helper": "GPPI",
+   "line": 57630,
+   "method": "_DSM",
+   "device": "DSC3",
+   "call": "(C3F3, Add (Multiply (0x20, C3G3), C3P3), C3I3, C3A3)"
+  },
+  {
+   "helper": "GPPI",
+   "line": 57771,
+   "method": "_DSM",
+   "device": "DSC4",
+   "call": "(C4F0, Add (Multiply (0x20, C4G0), C4P0), C4I0, C4A0)"
+  },
+  {
+   "helper": "GPPI",
+   "line": 57776,
+   "method": "_DSM",
+   "device": "DSC4",
+   "call": "(C4F1, Add (Multiply (0x20, C4G1), C4P1), C4I1, C4A1)"
+  },
+  {
+   "helper": "GPPI",
+   "line": 57781,
+   "method": "_DSM",
+   "device": "DSC4",
+   "call": "(C4F2, Add (Multiply (0x20, C4G2), C4P2), C4I2, C4A2)"
+  },
+  {
+   "helper": "GPPI",
+   "line": 57786,
+   "method": "_DSM",
+   "device": "DSC4",
+   "call": "(C4F3, Add (Multiply (0x20, C4G3), C4P3), C4I3, C4A3)"
+  },
+  {
+   "helper": "GPPI",
+   "line": 57930,
+   "method": "_DSM",
+   "device": "DSC5",
+   "call": "(C5F0, Add (Multiply (0x20, C5G0), C5P0), C5I0, C5A0)"
+  },
+  {
+   "helper": "GPPI",
+   "line": 57935,
+   "method": "_DSM",
+   "device": "DSC5",
+   "call": "(C5F1, Add (Multiply (0x20, C5G1), C5P1), C5I1, C5A1)"
+  },
+  {
+   "helper": "GPPI",
+   "line": 57940,
+   "method": "_DSM",
+   "device": "DSC5",
+   "call": "(C5F2, Add (Multiply (0x20, C5G2), C5P2), C5I2, C5A2)"
+  },
+  {
+   "helper": "GPPI",
+   "line": 57945,
+   "method": "_DSM",
+   "device": "DSC5",
+   "call": "(C5F3, Add (Multiply (0x20, C5G3), C5P3), C5I3, C5A3)"
+  },
+  {
+   "helper": "GPPI",
+   "line": 62055,
+   "method": "_DSM",
+   "device": "FLM0",
+   "call": "(0x04, And (AGPN (F0GP, F0GG), 0xFF), F0IV, F0AV)"
+  },
+  {
+   "helper": "GPPI",
+   "line": 62229,
+   "method": "_DSM",
+   "device": "FLM1",
+   "call": "(0x04, And (AGPN (F1GP, F1GG), 0xFF), F1IV, F1AV)"
+  },
+  {
+   "helper": "GPPI",
+   "line": 62376,
+   "method": "_DSM",
+   "device": "FLM2",
+   "call": "(0x04, And (AGPN (F2GP, F2GG), 0xFF), F2IV, F2AV)"
+  },
+  {
+   "helper": "GPPI",
+   "line": 62523,
+   "method": "_DSM",
+   "device": "FLM3",
+   "call": "(0x04, And (AGPN (F3GP, F3GG), 0xFF), F3IV, F3AV)"
+  },
+  {
+   "helper": "GPPI",
+   "line": 62670,
+   "method": "_DSM",
+   "device": "FLM4",
+   "call": "(0x04, And (AGPN (F4GP, F4GG), 0xFF), F4IV, F4AV)"
+  },
+  {
+   "helper": "GPPI",
+   "line": 62817,
+   "method": "_DSM",
+   "device": "FLM5",
+   "call": "(0x04, And (AGPN (F5GP, F5GG), 0xFF), F5IV, F5AV)"
+  },
+  {
+   "helper": "GPC1",
+   "line": 10417,
+   "method": "INUM",
+   "device": "AWAC",
+   "call": "(Arg0)"
+  },
+  {
+   "helper": "SRXO",
+   "line": 63720,
+   "method": "_INI",
+   "device": "TPL1",
+   "call": "(GPLI, One)"
+  },
+  {
+   "helper": "SRXO",
+   "line": 64059,
+   "method": "_INI",
+   "device": "TPL1",
+   "call": "(GPLI, One)"
+  },
+  {
+   "helper": "SRXO",
+   "line": 64398,
+   "method": "_INI",
+   "device": "TPL1",
+   "call": "(GPLI, One)"
+  },
+  {
+   "helper": "SRXO",
+   "line": 64737,
+   "method": "_INI",
+   "device": "TPL1",
+   "call": "(GPLI, One)"
+  },
+  {
+   "helper": "SGII",
+   "line": 63579,
+   "method": "_INI",
+   "device": "TPD0",
+   "call": "(GPDI, Zero)"
+  },
+  {
+   "helper": "SGII",
+   "line": 63918,
+   "method": "_INI",
+   "device": "TPD0",
+   "call": "(GPDI, Zero)"
+  },
+  {
+   "helper": "SGII",
+   "line": 64257,
+   "method": "_INI",
+   "device": "TPD0",
+   "call": "(GPDI, Zero)"
+  },
+  {
+   "helper": "SGII",
+   "line": 64596,
+   "method": "_INI",
+   "device": "TPD0",
+   "call": "(GPDI, Zero)"
+  }
+ ],
+ "FACP-1.dsl": [],
+ "SSDT-1.dsl": [],
+ "SSDT-10.dsl": [],
+ "SSDT-11.dsl": [],
+ "SSDT-2.dsl": [
+  {
+   "helper": "CAGS",
+   "line": 1523,
+   "method": "P0L6",
+   "device": "PEGD",
+   "call": "(P0WK)"
+  },
+  {
+   "helper": "CAGS",
+   "line": 1533,
+   "method": "P1L6",
+   "device": "PEGD",
+   "call": "(P1WK)"
+  },
+  {
+   "helper": "CAGS",
+   "line": 1543,
+   "method": "P2L6",
+   "device": "PEGD",
+   "call": "(P2WK)"
+  },
+  {
+   "helper": "CAGS",
+   "line": 1555,
+   "method": "P3L6",
+   "device": "PEGD",
+   "call": "(P3WK)"
+  },
+  {
+   "helper": "ISME",
+   "line": 1519,
+   "method": "P0L6",
+   "device": "PEGD",
+   "call": "(P0WK)"
+  },
+  {
+   "helper": "ISME",
+   "line": 1529,
+   "method": "P1L6",
+   "device": "PEGD",
+   "call": "(P1WK)"
+  },
+  {
+   "helper": "ISME",
+   "line": 1539,
+   "method": "P2L6",
+   "device": "PEGD",
+   "call": "(P2WK)"
+  },
+  {
+   "helper": "ISME",
+   "line": 1551,
+   "method": "P3L6",
+   "device": "PEGD",
+   "call": "(P3WK)"
+  },
+  {
+   "helper": "SHPO",
+   "line": 1521,
+   "method": "P0L6",
+   "device": "PEGD",
+   "call": "(P0WK, One)"
+  },
+  {
+   "helper": "SHPO",
+   "line": 1531,
+   "method": "P1L6",
+   "device": "PEGD",
+   "call": "(P1WK, One)"
+  },
+  {
+   "helper": "SHPO",
+   "line": 1541,
+   "method": "P2L6",
+   "device": "PEGD",
+   "call": "(P2WK, One)"
+  },
+  {
+   "helper": "SHPO",
+   "line": 1553,
+   "method": "P3L6",
+   "device": "PEGD",
+   "call": "(P3WK, One)"
+  },
+  {
+   "helper": "SHPO",
+   "line": 1621,
+   "method": "P0EW",
+   "device": "PEGD",
+   "call": "(P0WK, Zero)"
+  },
+  {
+   "helper": "SHPO",
+   "line": 1691,
+   "method": "P1EW",
+   "device": "PEGD",
+   "call": "(P1WK, Zero)"
+  },
+  {
+   "helper": "SHPO",
+   "line": 1761,
+   "method": "P2EW",
+   "device": "PEGD",
+   "call": "(P2WK, Zero)"
+  },
+  {
+   "helper": "SHPO",
+   "line": 1826,
+   "method": "P3EW",
+   "device": "PEGD",
+   "call": "(P3WK, Zero)"
+  },
+  {
+   "helper": "GGOV",
+   "line": 2530,
+   "method": "SGPI",
+   "device": "PEGD",
+   "call": "(Arg2)"
+  },
+  {
+   "helper": "SGOV",
+   "line": 1620,
+   "method": "P0EW",
+   "device": "PEGD",
+   "call": "(P0WK, One)"
+  },
+  {
+   "helper": "SGOV",
+   "line": 1690,
+   "method": "P1EW",
+   "device": "PEGD",
+   "call": "(P1WK, One)"
+  },
+  {
+   "helper": "SGOV",
+   "line": 1760,
+   "method": "P2EW",
+   "device": "PEGD",
+   "call": "(P2WK, One)"
+  },
+  {
+   "helper": "SGOV",
+   "line": 1825,
+   "method": "P3EW",
+   "device": "PEGD",
+   "call": "(P3WK, One)"
+  },
+  {
+   "helper": "SGOV",
+   "line": 2643,
+   "method": "SGPO",
+   "device": "PEGD",
+   "call": "(Arg2, Arg4)"
+  }
+ ],
+ "SSDT-3.dsl": [],
+ "SSDT-4.dsl": [],
+ "SSDT-5.dsl": [
+  {
+   "helper": "CAGS",
+   "line": 2922,
+   "method": "AL6F",
+   "device": "MINI",
+   "call": "(PSWP)"
+  },
+  {
+   "helper": "CAGS",
+   "line": 2930,
+   "method": "AL6F",
+   "device": "MINI",
+   "call": "(WLWK)"
+  },
+  {
+   "helper": "CAGS",
+   "line": 2937,
+   "method": "AL6F",
+   "device": "MINI",
+   "call": "(WWKP)"
+  },
+  {
+   "helper": "CAGS",
+   "line": 2944,
+   "method": "AL6F",
+   "device": "MINI",
+   "call": "(PSW2)"
+  },
+  {
+   "helper": "ISME",
+   "line": 2909,
+   "method": "AL6F",
+   "device": "MINI",
+   "call": "(PSWP)"
+  },
+  {
+   "helper": "ISME",
+   "line": 2926,
+   "method": "AL6F",
+   "device": "MINI",
+   "call": "(WLWK)"
+  },
+  {
+   "helper": "ISME",
+   "line": 2933,
+   "method": "AL6F",
+   "device": "MINI",
+   "call": "(WWKP)"
+  },
+  {
+   "helper": "ISME",
+   "line": 2940,
+   "method": "AL6F",
+   "device": "MINI",
+   "call": "(PSW2)"
+  },
+  {
+   "helper": "SHPO",
+   "line": 415,
+   "method": "_ON",
+   "device": "?",
+   "call": "(WAKG, One)"
+  },
+  {
+   "helper": "SHPO",
+   "line": 527,
+   "method": "POF5",
+   "device": "?",
+   "call": "(WAKG, Zero)"
+  },
+  {
+   "helper": "SHPO",
+   "line": 531,
+   "method": "POF5",
+   "device": "?",
+   "call": "(WAKG, One)"
+  },
+  {
+   "helper": "SHPO",
+   "line": 584,
+   "method": "_ON",
+   "device": "?",
+   "call": "(WAKG, One)"
+  },
+  {
+   "helper": "SHPO",
+   "line": 658,
+   "method": "_OFF",
+   "device": "?",
+   "call": "(WAKG, Zero)"
+  },
+  {
+   "helper": "SHPO",
+   "line": 662,
+   "method": "_OFF",
+   "device": "?",
+   "call": "(WAKG, One)"
+  },
+  {
+   "helper": "SHPO",
+   "line": 812,
+   "method": "_DSW",
+   "device": "?",
+   "call": "(WAKG, Zero)"
+  },
+  {
+   "helper": "SHPO",
+   "line": 829,
+   "method": "_DSW",
+   "device": "?",
+   "call": "(WAKG, One)"
+  },
+  {
+   "helper": "SHPO",
+   "line": 837,
+   "method": "_DSW",
+   "device": "?",
+   "call": "(WAKG, One)"
+  },
+  {
+   "helper": "SHPO",
+   "line": 1005,
+   "method": "POFF",
+   "device": "?",
+   "call": "(WAKG, Zero)"
+  },
+  {
+   "helper": "SHPO",
+   "line": 1061,
+   "method": "_DSW",
+   "device": "?",
+   "call": "(WAKG, Zero)"
+  },
+  {
+   "helper": "SHPO",
+   "line": 1078,
+   "method": "_DSW",
+   "device": "?",
+   "call": "(WAKG, One)"
+  },
+  {
+   "helper": "SHPO",
+   "line": 1086,
+   "method": "_DSW",
+   "device": "?",
+   "call": "(WAKG, One)"
+  },
+  {
+   "helper": "SHPO",
+   "line": 1254,
+   "method": "POFF",
+   "device": "?",
+   "call": "(WAKG, Zero)"
+  },
+  {
+   "helper": "SHPO",
+   "line": 1398,
+   "method": "_DSW",
+   "device": "MINI",
+   "call": "(WAKG, Zero)"
+  },
+  {
+   "helper": "SHPO",
+   "line": 1415,
+   "method": "_DSW",
+   "device": "MINI",
+   "call": "(WAKG, One)"
+  },
+  {
+   "helper": "SHPO",
+   "line": 1423,
+   "method": "_DSW",
+   "device": "MINI",
+   "call": "(WAKG, One)"
+  },
+  {
+   "helper": "SHPO",
+   "line": 1591,
+   "method": "POFF",
+   "device": "MINI",
+   "call": "(WAKG, Zero)"
+  },
+  {
+   "helper": "SHPO",
+   "line": 1918,
+   "method": "PWOF",
+   "device": "MINI",
+   "call": "(WAKG, Zero)"
+  },
+  {
+   "helper": "SHPO",
+   "line": 2128,
+   "method": "POFF",
+   "device": "MINI",
+   "call": "(WAKG, Zero)"
+  },
+  {
+   "helper": "SHPO",
+   "line": 2911,
+   "method": "AL6F",
+   "device": "MINI",
+   "call": "(PSWP, One)"
+  },
+  {
+   "helper": "SHPO",
+   "line": 2928,
+   "method": "AL6F",
+   "device": "MINI",
+   "call": "(WLWK, One)"
+  },
+  {
+   "helper": "SHPO",
+   "line": 2935,
+   "method": "AL6F",
+   "device": "MINI",
+   "call": "(WWKP, One)"
+  },
+  {
+   "helper": "SHPO",
+   "line": 2942,
+   "method": "AL6F",
+   "device": "MINI",
+   "call": "(PSW2, One)"
+  },
+  {
+   "helper": "SGRA",
+   "line": 2446,
+   "method": "PON",
+   "device": "MINI",
+   "call": "(GPDI, One)"
+  },
+  {
+   "helper": "SGRA",
+   "line": 2453,
+   "method": "PON",
+   "device": "MINI",
+   "call": "(GPI1, PPI1)"
+  },
+  {
+   "helper": "SGRA",
+   "line": 2461,
+   "method": "POFF",
+   "device": "MINI",
+   "call": "(GPDI, Zero)"
+  },
+  {
+   "helper": "SGRA",
+   "line": 2466,
+   "method": "POFF",
+   "device": "MINI",
+   "call": "(GPI1, Local0)"
+  },
+  {
+   "helper": "SGRA",
+   "line": 2649,
+   "method": "PON",
+   "device": "MINI",
+   "call": "(GPLI, PPLI)"
+  },
+  {
+   "helper": "SGRA",
+   "line": 2655,
+   "method": "POFF",
+   "device": "MINI",
+   "call": "(GPLI, Local0)"
+  },
+  {
+   "helper": "SGRA",
+   "line": 2772,
+   "method": "PON",
+   "device": "MINI",
+   "call": "(GPI1, One)"
+  },
+  {
+   "helper": "SGRA",
+   "line": 2777,
+   "method": "POFF",
+   "device": "MINI",
+   "call": "(GPI1, Zero)"
+  },
+  {
+   "helper": "GGOV",
+   "line": 2429,
+   "method": "PSTA",
+   "device": "MINI",
+   "call": "(TPP1)"
+  },
+  {
+   "helper": "GGOV",
+   "line": 2634,
+   "method": "PSTA",
+   "device": "MINI",
+   "call": "(GPLP)"
+  },
+  {
+   "helper": "GGOV",
+   "line": 2757,
+   "method": "PSTA",
+   "device": "MINI",
+   "call": "(TPP1)"
+  },
+  {
+   "helper": "SGOV",
+   "line": 2450,
+   "method": "PON",
+   "device": "MINI",
+   "call": "(TPR1, PPR1)"
+  },
+  {
+   "helper": "SGOV",
+   "line": 2451,
+   "method": "PON",
+   "device": "MINI",
+   "call": "(TPP1, PPP1)"
+  },
+  {
+   "helper": "SGOV",
+   "line": 2468,
+   "method": "POFF",
+   "device": "MINI",
+   "call": "(TPP1, Local0)"
+  },
+  {
+   "helper": "SGOV",
+   "line": 2470,
+   "method": "POFF",
+   "device": "MINI",
+   "call": "(TPR1, Local0)"
+  },
+  {
+   "helper": "SGOV",
+   "line": 2646,
+   "method": "PON",
+   "device": "MINI",
+   "call": "(GPLR, PPLR)"
+  },
+  {
+   "helper": "SGOV",
+   "line": 2647,
+   "method": "PON",
+   "device": "MINI",
+   "call": "(GPLP, PPLP)"
+  },
+  {
+   "helper": "SGOV",
+   "line": 2657,
+   "method": "POFF",
+   "device": "MINI",
+   "call": "(GPLP, Local0)"
+  },
+  {
+   "helper": "SGOV",
+   "line": 2659,
+   "method": "POFF",
+   "device": "MINI",
+   "call": "(GPLR, Local0)"
+  },
+  {
+   "helper": "SGOV",
+   "line": 2769,
+   "method": "PON",
+   "device": "MINI",
+   "call": "(TPR1, Zero)"
+  },
+  {
+   "helper": "SGOV",
+   "line": 2770,
+   "method": "PON",
+   "device": "MINI",
+   "call": "(TPP1, One)"
+  },
+  {
+   "helper": "SGOV",
+   "line": 2778,
+   "method": "POFF",
+   "device": "MINI",
+   "call": "(TPP1, Zero)"
+  },
+  {
+   "helper": "SGOV",
+   "line": 2779,
+   "method": "POFF",
+   "device": "MINI",
+   "call": "(TPR1, One)"
+  }
+ ],
+ "SSDT-6.dsl": [],
+ "SSDT-7.dsl": [],
+ "SSDT-8.dsl": [],
+ "SSDT-9.dsl": [
+  {
+   "helper": "GGIV",
+   "line": 69,
+   "method": "UFOR",
+   "device": "?",
+   "call": "(0x0908000F)"
+  },
+  {
+   "helper": "GGIV",
+   "line": 244,
+   "method": "_UPC",
+   "device": "?",
+   "call": "(0x0908000F)"
+  },
+  {
+   "helper": "GGIV",
+   "line": 249,
+   "method": "_UPC",
+   "device": "?",
+   "call": "(0x09020010)"
+  },
+  {
+   "helper": "GGIV",
+   "line": 261,
+   "method": "_PLD",
+   "device": "?",
+   "call": "(0x0908000F)"
+  },
+  {
+   "helper": "GGIV",
+   "line": 266,
+   "method": "_PLD",
+   "device": "?",
+   "call": "(0x09020010)"
+  }
+ ]
+}

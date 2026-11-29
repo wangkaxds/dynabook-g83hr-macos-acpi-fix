@@ -1,0 +1,10 @@
+experiment,date,environment,goal,method,result,confidence,limits,source
+E2,2026-11-28,SystemRescue Linux 6.18.60 G83/HR 8.60,test SD reader hypothesis,SD inserted/removed/returned 120 s each; sysfs gpe6F,steady 352.4/s all three phases; SD is not source,L1,read-only; log written to SD adds RP08 confounder,experiments/e2-e3/
+E3,2026-11-28,same,identify asserting pad,read /dev/mem GNVS/PNVA/SANV and GPI_GPE_STS/EN,E4 group14 pin4 STS=0x14 GEN=0x10010; PCH EN 0x6F=0; _L6F clears nothing,L1,read-only; no PCH direct read of live EN,experiments/e2-e3/
+E3b-2,2026-11-28,same,GNVS/PNVA/pad sweep,read GNVS PNVA SANV PADCFG,CPRT=0; GEI/GED=2/3/5; MISCCFG=0x0E0432FB; E16 STS=0 GEN=1,L1,read-only; model-specific bases,experiments/e3b2/
+E3b-3,2026-11-28,same,one-boot consolidated read-only,30 s/5 s samples; pinctrl; PCH; fingerprint,5.499 s PCH EN 0x6F=0; E16 armed; VOID fingerprint label,L1/L2,pause mechanism M1/M2 unresolved; log on SD confound,experiments/e3b3/
+Stage0 macOS,2026-11-28,macOS 26.x C baseline,observe C,read-only ioreg/pmset,GpeLastDispatched=110; acpi-wake-gpe 0x6F=0; 14:20 S0ix 59 s,L1,no PCH direct read; Last wake source may be old boot,evidence/macos/
+Phase8 probe,2026-11-28 20:15,internal SSD macOS OC 1.0.8,prove SSDT load/_INI/_STA oracle,zero-write SSDT-P8PROBE,P8B0..4=15/11/15/11/15; P8C0/1=9/10,L3,no MMIO; one firmware/OS,evidence/phase8/PROBE-RESULT.md
+Phase8 Layer1,2026-11-28 20:28,internal SSD macOS,E4-only RMW,E4MK._INI calls E4G0,E4RS=0x00; readback matched; 30 s resume; no storm,L3/L4,single unit; oracle cached; C no _L6F,evidence/phase8/LAYER1-RESULT.md
+Phase8 Layer2a,2026-11-28 20:39,internal SSD macOS,restore OEM _L6F with E4 masked,disable only _L6F->XL6F patch,no storm at boot; 67 s resume; 0x6F wake GPE 0; 10 min 386 points all 110,L3/L4,0x6F enable not independently confirmed; E16 uncharacterised; long-term untested,evidence/phase8/LAYER2A-RESULT.md
+C baseline,2026-11-26..28,macOS 26.x OC 1.0.8,_L6F->XL6F no handler; GGPE 0x69; RP03/04/05/08 _PRW->XPRW,observe,0x6F not dispatched; GpeLastDispatched=110,L1/L2,cost not zero; TB4/Wi-Fi/WWAN/sleep untested,docs/installation/C-BASELINE.md

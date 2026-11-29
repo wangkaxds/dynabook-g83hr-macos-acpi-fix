@@ -1,0 +1,35 @@
+# Filtered raw extract — Layer 1, 2026-11-28 20:28 local
+# Source: ioreg -l -p IOACPIPlane -w0; only E4MK/E4R0..4.
+# The counter series in LAYER1-RESULT.md is a terminal observation;
+# a raw counter log was not retained. Full ioreg contains platform identity.
+
+    | +-o E4MK  <class IOACPIPlatformDevice, id 0x10000022f, registered, matched, active, busy 0 (4 ms), retain 7>
+    | |   {
+    | |     "_UID" = "0"
+    | |     "_STA" = 15
+    | |     "name" = <"GABF001">
+    | +-o E4R0  <class IOACPIPlatformDevice, id 0x100000230, registered, matched, active, busy 0 (3 ms), retain 7>
+    | |   {
+    | |     "_UID" = "0"
+    | |     "_STA" = 11
+    | |     "name" = <"GABF010">
+    | +-o E4R1  <class IOACPIPlatformDevice, id 0x100000231, registered, matched, active, busy 0 (1 ms), retain 7>
+    | |   {
+    | |     "_UID" = "0"
+    | |     "_STA" = 11
+    | |     "name" = <"GABF011">
+    | +-o E4R2  <class IOACPIPlatformDevice, id 0x100000232, registered, matched, active, busy 0 (0 ms), retain 7>
+    | |   {
+    | |     "_UID" = "0"
+    | |     "_STA" = 11
+    | |     "name" = <"GABF012">
+    | +-o E4R3  <class IOACPIPlatformDevice, id 0x100000233, registered, matched, active, busy 0 (3 ms), retain 7>
+    | |   {
+    | |     "_UID" = "0"
+    | |     "_STA" = 11
+    | |     "name" = <"GABF013">
+    | +-o E4R4  <class IOACPIPlatformDevice, id 0x100000234, registered, matched, active, busy 0 (2 ms), retain 7>
+    | |   {
+    | |     "_UID" = "0"
+    | |     "_STA" = 11
+    | |     "name" = <"GABF014">

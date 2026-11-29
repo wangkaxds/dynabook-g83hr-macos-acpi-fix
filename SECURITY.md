@@ -7,9 +7,10 @@ It is not a supported installer and does not include a bootable recovery medium.
 
 ## Do not deploy
 
-The candidate `src/acpi/SSDT-G83HR-E4INI.dsl` is **EXPERIMENTAL — NOT DEPLOYED**.
-It has not been executed on hardware. Do not add it to an EFI, load it, or
-distribute it as a fix.
+The candidate `src/acpi/SSDT-G83HR-E4INI.dsl` is **EXPERIMENTAL — single-unit
+hardware-validated (2026-11-28); not for other units.** It was executed once on
+the maintainer's G83/HR. Do not add it to another unit's EFI, load it, or
+distribute it as a general fix.
 
 ## Hardware safety rules
 
@@ -18,8 +19,9 @@ distribute it as a fix.
 - Do not mask E16; preserve `GPI_GPE_EN` bit 16 in any RMW.
 - Do not restore `_L6F` or re-enable the shared GPE 0x6F.
 - Do not create or format boot media in a PR.
-- A bootable, hash-verified C-equivalent recovery medium is a prerequisite for
-  any real test; it does not exist yet.
+- For another unit, a bootable, hash-verified C-equivalent recovery medium is a
+  prerequisite; it is not shipped. The maintainer's phone-C boot was
+  user-confirmed, not machine-verified.
 
 ## Reporting a vulnerability
 

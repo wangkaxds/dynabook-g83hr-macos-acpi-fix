@@ -49,7 +49,7 @@ Wi-Fi/WWAN wake, sleep power are untested).
 
 Under C, Layer 1 cannot prove storm suppression: 0x6F never dispatches. Layer 1
 proves the SSDT loads, the guards pass, and the readback is sane. Layer 2a is
-the first efficacy signal; it is single-unit and short-window. E16 remains
+the first consistency observation (not a causal test); it is single-unit and short-window. E16 remains
 uncharacterised.
 
 ## Diagrams

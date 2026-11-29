@@ -94,10 +94,11 @@ board-level signal of E4 remains unknown (L3).
 
 ## 6. G83/HR vs G83/HS
 
-Same Tiger Lake-LP topology and the same E4/E16 register values; different
-firmware (8.60 vs 8.90), DSDT OEM revision (`0x20230620` vs `0x20240103`), OS
-(macOS vs Linux) and event rate. Similar values are not proof of identical
-behaviour. Full table: [`docs/compatibility/HR-VS-HS.md`](docs/compatibility/HR-VS-HS.md).
+Same Tiger Lake-LP topology and the same **E4 STS/GEN and PADCFG0
+identity-mask** values; different firmware (8.60 vs 8.90), DSDT OEM revision
+(`0x20230620` vs `0x20240103`), OS (macOS vs Linux) and event rate. HS
+`PADCFG1`/`HOSTSW_OWN`/`PAD_OWN`/lock values are not published; E16 is
+uncharacterised. Similar values are not proof of identical behaviour. Full table: [`docs/compatibility/HR-VS-HS.md`](docs/compatibility/HR-VS-HS.md).
 
 ## 7. Upstream and attribution
 
@@ -130,7 +131,7 @@ independent. See [`UPSTREAM.md`](UPSTREAM.md) and [`NOTICE.md`](NOTICE.md).
 - `E4MK._INI` runs only under `_OSI("Darwin")`;
 - `E4G0(0x000E0004)` guards `LPCB`, `PADBAR`, `PADCFG0`, `PADCFGLOCK`, `GEN`;
 - one 32-bit RMW: `GPI_GPE_EN &= ~0x10`, preserving bit 16 (E16);
-- readback verifies the full dword equals `original & 0xFFFFFFEF` (bit4 cleared, bit16 and all other bits unchanged);
+- readback verifies the full dword equals `original & 0xFFFFFFEF` **against the pre-read snapshot** (bit4 cleared; bit16 and other bits unchanged in that snapshot; a concurrent writer can be overwritten and still return `0x00`);
 - `E4RS` returns a result code (`0x00` success, `0x02–0x12` failures);
 - `E4R0..E4R4` publish each `E4RS` bit as `_STA` 0x0F/0x0B (all 0x0B = 0x00);
 - no `_L6F`, no `_PRW`, no `_WAK`, no `_PTS`, no PCH `GPE0_EN` write, no E16 mask;
@@ -209,14 +210,18 @@ EFI/config; see
 
 ## 14. Research navigation
 
-- [`research/`](research/) — Phase 1–8 reports, architecture, compatibility,
-  errata, freeze record (redacted for publication).
+- [`docs/INDEX.md`](docs/INDEX.md) — goal-based navigation map.
+- [`research/`](research/) — Phase 1–9 reports, architecture, compatibility,
+  THUNDER, raw agents, prompts, history, failed ASL, errata, freeze record.
 - [`research/SUMMARY.en.md`](research/SUMMARY.en.md) — English reading guide to
   the Chinese-language research archive.
 - [`experiments/`](experiments/) — E2/E3, E3b, E3b-2, E3b-3 data and plans,
   plus the Phase 8 zero-write probe.
-- [`evidence/`](evidence/) — selected raw CSVs/JSON, timelines, and Phase 8
-  results.
+- [`evidence/`](evidence/) — selected raw CSVs/JSON, macOS/GPIO captures,
+  timelines, and Phase 8 results.
+- [`data/`](data/) — derived Linux GPE snapshot/samples/timelines.
+- [`tools/`](tools/) — research tools with safety classes and audit status.
+- [`exchange/`](exchange/) — Chinese sibling-model exchange pack.
 - [`audits/`](audits/) — independent red-team and publication audits.
 - [`agents/`](agents/) — independent agent reports.
 - [`errata/`](errata/) — VOID / NOT EXECUTED / corrected claims.
@@ -224,7 +229,8 @@ EFI/config; see
   what is not, with reasons.
 
 Start with [`docs/architecture/OVERVIEW.md`](docs/architecture/OVERVIEW.md),
-then [`RESUME-HERE.md`](RESUME-HERE.md).
+then [`RESUME-HERE.md`](RESUME-HERE.md). Phase 9 added raw data/tools and an
+exchange pack; it did **not** add a new hardware validation.
 
 ## 15. Build
 

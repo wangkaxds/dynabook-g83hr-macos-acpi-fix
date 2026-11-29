@@ -15,9 +15,13 @@ Everything else stays: Layer 1 SSDT, `GGPE 0x6F -> 0x69`, RP03/04/05/08
 
 ## Boot
 
+The L2a oracle/counter/histogram below is a terminal observation; the only raw
+continuous log is `layer2a-gpe-sample.csv` (10 minutes). A raw `ioreg` dump for
+this boot was not retained.
+
 | Device | `_STA` | Meaning |
 |---|---:|---|
-| `E4MK` | 15 | `_INI` executed |
+| `E4MK` | 15 | setter present; the all-0x0B readers prove `_INI` ran and `E4RS=0` |
 | `E4R0..E4R4` | 11/11/11/11/11 | **`E4RS = 0x00`** |
 
 | Sample | `GpeLastDispatched` | `GpeCount` |
@@ -52,8 +56,8 @@ Rate ~24.8 GPE/s. `acpi-wake-gpe` = 110. No storm.
 
 ## Interpretation and limits
 
-Restoring OEM `_L6F` did not reproduce the 0x6F storm in this window. This is
-the first efficacy evidence that the E4 mask suppresses the shared path.
+Restoring OEM `_L6F` did not reproduce the 0x6F storm in this window. This is a first **consistency observation**, not a causal test: PCH `GPE0_EN`/
+`GPE0_STS` was not read.
 
 **Explicit limits:**
 

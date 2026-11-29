@@ -5,11 +5,12 @@
  * Purpose: clear GPI_GPE_EN bit4 (GPP_E_4) before ACPICA enables GPE 0x6F,
  *          while preserving bit16 (GPP_E_16) and every other bit.
  *
- * STATUS: EXPERIMENTAL — NOT DEPLOYED. Not hardware-validated.
+ * STATUS: EXPERIMENTAL — single-unit hardware-validated (2026-11-28).
+ *         Not for other units; not long-term validated.
  *
  * Observation: E4MK._INI stores E4G0's return code in \_SB.E4RS.
  * E4R0..E4R4 are present (0x0F) when the matching bit of E4RS is set,
- * absent (0x0B) otherwise.  Code = sum(1<<n) over present readers.
+ * 0x0B (present/enabled/functioning/not shown) otherwise. Code = sum(1<<n) over readers returning 0x0F.
  * All five present (0x1F) means E4RS is still 0xFFFF: E4MK._INI did
  * not run before the readers, so the oracle is invalid.
  *
@@ -37,7 +38,7 @@
  *  0x07 PADCFGLOCK bit4 set (GEN is read-only)
  *  0x08 GEN bit4 already 0
  *  0x09 GEN bit4 readback still 1 (write did not take)
- *  0x0A any bit outside bit4 changed (incl. bit16); bit4 stays 0; no retry, no restore
+ *  0x0A any other dword change (bit4 may be 0 or 1); no retry, no restore
  *  0x0B GEN read invalid (0 or 0xFFFFFFFF)
  *  0x0C HOSTSW_OWN bit4 != 0 (pad no longer ACPI-owned)
  *  0x0D PCHS != PCHL (unexpected PCH table selection)

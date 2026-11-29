@@ -110,7 +110,7 @@
 
 | # | 项 | G83/HR 本机 | G83/HS 兄弟 | 判定 | 理由 | 本机精确检查 | 级别 |
 |---:|---|---|---|---|---|---|---|
-| 12 | PADBAR / GPCL 偏移 | `PADBAR` 运行时未读（预期 `0x700`）；`GPCL[14][2]=0xA70`，`[3]=0xBC`，`[4]=0x40`，`[5]=0x014C`，`[6]=0x0140` | AML 硬编码 `0x6A014C`、`0x6A0AB0`；guard 通过 | △ | 地址算术一致，但 `PADBAR`/`REVID` 本机未运行时确认；`0xA70` 是 `GPCL[14][2]`，不是 PADBAR 本身 | M2（`0xFD6A0000` REVID；`0xFD6A000C` PADBAR & 0xFFFF==0x700） | L1 DSL / L3 运行时 |
+| 12 | PADBAR / GPCL 偏移 | `PADBAR` E3b-3 raw `0xFD6A000C = 0x700`；`GPCL[14][2]=0xA70`，`[3]=0xBC`，`[4]=0x40`，`[5]=0x014C`，`[6]=0x0140` | AML 硬编码 `0x6A014C`、`0x6A0AB0`；guard 通过 | △ | 地址算术一致，但 `REVID` 本机未读；`PADBAR` 已由 E3b-3 raw 确认 `0x700`；`0xA70` 是 `GPCL[14][2]`，不是 PADBAR 本身 | M2（`0xFD6A0000` REVID；`0xFD6A000C` PADBAR & 0xFFFF==0x700） | L1 DSL / L3 运行时 |
 | 13 | `PADCFG0` raw | `0x00080102` | 只公开 `(E4CF & 0x06BE3F00)==0x00080100`；未公开完整 raw | △ | 字段级一致；兄弟 raw 未发布，且本机是单次快照；写入前必须重读 | M3（`0xFD6A0AB0`；掩码 `0x06BE3F00`） | L1 本机 / L2 兄弟 |
 | 14 | `PADCFG0` 解码 | PMODE=0（GPIO）、TXDIS=1、RXDIS=0、RXEVCFG=level、RXINV=0、GPIROUTSCI=1、RXSTATE=1 | “level-high GPIO input routed to SCI” | ✔ | 两端都描述为 GPIO input/level/SCI；本机 raw 可逐位复核 | M3（按 §2.2 位表解码） | L1/L2 |
 | 15 | `PADCFG1` raw / 解码 | `0x00000030`：INTSEL=48、TERM=0（无 pull）、IOSTERM=0 | 仓库未发布 | ✘ | 兄弟没有 `PADCFG1` 数据；不能假设同 pull/INTSEL；本机已有 L1，但端口前仍需重读 | M3（`0xFD6A0AB4`） | L1 |

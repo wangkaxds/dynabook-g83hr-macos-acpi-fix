@@ -1,0 +1,66 @@
+== tools ==
+acpidump=none
+acpixtract=none
+iasl=none
+dmidecode=/usr/bin/dmidecode
+== _L6F/_E6F/_L6E/_E6E in DSDT/SSDT ==
+-- DSDT --
+   _L6F : 1
+   _E6F : 0
+   _L6E : 0
+   _E6E : 0
+-- SSDT1 --
+   _L6F : 0
+   _E6F : 0
+   _L6E : 0
+   _E6E : 0
+-- SSDT10 --
+   _L6F : 0
+   _E6F : 0
+   _L6E : 0
+   _E6E : 0
+-- SSDT11 --
+   _L6F : 0
+   _E6F : 0
+   _L6E : 0
+   _E6E : 0
+-- SSDT2 --
+   _L6F : 0
+   _E6F : 0
+   _L6E : 0
+   _E6E : 0
+-- SSDT3 --
+   _L6F : 0
+   _E6F : 0
+   _L6E : 0
+   _E6E : 0
+-- SSDT4 --
+   _L6F : 0
+   _E6F : 0
+   _L6E : 0
+   _E6E : 0
+-- SSDT5 --
+   _L6F : 0
+   _E6F : 0
+   _L6E : 0
+   _E6E : 0
+-- SSDT6 --
+   _L6F : 0
+   _E6F : 0
+   _L6E : 0
+   _E6E : 0
+-- SSDT7 --
+   _L6F : 0
+   _E6F : 0
+   _L6E : 0
+   _E6E : 0
+-- SSDT8 --
+   _L6F : 0
+   _E6F : 0
+   _L6E : 0
+   _E6E : 0
+-- SSDT9 --
+   _L6F : 0
+   _E6F : 0
+   _L6E : 0
+   _E6E : 0

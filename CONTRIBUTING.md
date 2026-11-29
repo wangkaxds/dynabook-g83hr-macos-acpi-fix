@@ -20,7 +20,7 @@ Thanks for helping. This project is **research-first** and **safety-gated**.
 - Unredacted serials, UUIDs, MLB/ROM/MAC, USB serials, paths, emails, IPs,
   Wi-Fi SSIDs, MSDM/Windows keys, full EFI/config, or BIOS binaries.
 - Claims that the candidate is "stable", "verified", or "safe to install".
-  It is **EXPERIMENTAL — NOT DEPLOYED**.
+  It is **EXPERIMENTAL — single-unit hardware-validated; not for other units**.
 - Copying third-party code without its license and attribution.
 
 ## Hardware report template
