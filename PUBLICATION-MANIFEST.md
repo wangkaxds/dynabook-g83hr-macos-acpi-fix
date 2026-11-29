@@ -9,6 +9,17 @@
 > Companion audits: `agents/G-PUBLICATION-AUDIT.md` (snapshot; defects fixed
 > here) and `agents/H-INDEPENDENT-REDTEAM.md` (H1/H2 fixed here).
 
+
+## 0. Publication record
+
+- **URL:** https://github.com/wangkaxds/dynabook-g83hr-macos-acpi-fix
+- **Visibility:** **PUBLIC** (verified with `gh api`: `isPrivate=false`, `visibility=PUBLIC`)
+- **Default branch:** `main`
+- **Release tag:** `v0.1.0-alpha.1` (annotated; points to the commit containing this manifest)
+- **Published:** 2026-11-29
+- **Warning:** the candidate is **EXPERIMENTAL — NOT DEPLOYED**. No installer, no
+  binary release asset, no bootable recovery medium. Do not deploy the SSDT.
+
 ## 1. Published inventory
 
 Counts exclude `.git/`, `.upstream/` and `_internal/`. Total: **234 files,
@@ -117,8 +128,8 @@ public_path <TAB> source_path <TAB> action <TAB> sha256
 | No serials/UUIDs/USB serials/home paths/tokens | PASS (8-hex prefix only) |
 | No full EFI/config/BIOS/ACPI binaries | PASS |
 | Candidate marked EXPERIMENTAL — NOT DEPLOYED | PASS |
-| Initial commit + `v0.1.0-alpha.1` tag | PENDING until push |
-| GitHub repo created/public | PENDING (auth) |
+| Initial commit + `v0.1.0-alpha.1` tag | PASS |
+| GitHub repo created/public | **PASS** — https://github.com/wangkaxds/dynabook-g83hr-macos-acpi-fix |
 
 ## 7. Verification commands
 
