@@ -8,8 +8,15 @@
 >   `E4RS=0x00`（bit4 清零、整 dword 读回匹配）、无 storm、30 秒合盖唤醒通过。
 > - 最小 Layer 2a（恢复 OEM `_L6F`，E4 仍被 mask）也已运行：
 >   启动和 67 秒唤醒后均无 0x6F storm。
-> - 这是**单台机器、短窗口**证据。E16 仍未定性；长期稳定性和 `GPI_GPE_EN`
->   的实时持久性未证明。
+> - 这是**单台机器、短窗口**证据。
+> - **GPE 0x6F 的实际使能状态尚未独立确认**：没有读取 PCH
+>   `GPE0_EN`/`GPE0_STS`；“无 storm”是由 `GpeLastDispatched`、
+>   `acpi-wake-gpe` 与计数速率推断的。
+> - **E16 未定性**（`GEN16=1`、`STS16=0` 是早期 Linux 数据）；不要 mask 它。
+> - **长期睡眠稳定性尚未验证**：只有 Layer 1 的 30 秒和 Layer 2a 的 67 秒
+>   合盖唤醒，加一次 10 分钟采样。
+> - `_STA` oracle 是枚举时缓存；`GPI_GPE_EN` 的实时持久性未证明。
+> - 测试机已冻结在 Layer 2a；只做日常观察，不再修改配置。
 > - **不要在另一台机器上安装。** 保守基线仍是 **方案 C**，见
 >   [`docs/installation/C-BASELINE.md`](docs/installation/C-BASELINE.md)。
 > - 这是研究仓库，不是安装器，也不是受支持的修复。
@@ -169,8 +176,8 @@ OpenCore 补丁：RP03/04/05/08 `_PRW→XPRW`、`GGPE 0x6F→0x69`、`_L6F→XL6
 C 移除了 0x6F 派发，不是修好 pad；其代价未证明为零
 （RP03/04/05/08 唤醒、TB4 热插拔、Wi-Fi/WWAN 唤醒、睡眠功耗未测）。
 
-维护者的测试机目前运行 **Layer 2a**（Layer 1 + 恢复 OEM `_L6F`）。
-仓库不提供该 EFI/config；见
+维护者的测试机目前运行 **Layer 2a**（Layer 1 + 恢复 OEM `_L6F`），并已
+**冻结**用于日常观察。仓库不提供该 EFI/config；见
 [`docs/architecture/LAYER2-LAYER3.md`](docs/architecture/LAYER2-LAYER3.md) 与
 [`docs/recovery/ROLLBACK.md`](docs/recovery/ROLLBACK.md)。
 

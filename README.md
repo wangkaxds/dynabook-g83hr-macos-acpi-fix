@@ -10,8 +10,17 @@ interrupt storm on Dynabook G83/HR.**
 >   30 s clamshell resume passed.
 > - A minimal Layer 2a test (OEM `_L6F` restored, E4 still masked) also ran:
 >   no 0x6F storm at boot or after a 67 s resume.
-> - This is **one unit, short-window** evidence. E16 is still uncharacterised;
->   long-term stability and live `GPI_GPE_EN` persistence are not proven.
+> - This is **one unit, short-window** evidence.
+> - **GPE 0x6F enable state is not independently confirmed**: no PCH
+>   `GPE0_EN`/`GPE0_STS` read was performed; "no storm" is inferred from
+>   `GpeLastDispatched`, `acpi-wake-gpe`, and counter rates.
+> - **E16 is uncharacterised** (`GEN16=1`, `STS16=0` is prior Linux data);
+>   do not mask it.
+> - **Long-term sleep stability is not verified**: one 30 s (Layer 1) and one
+>   67 s (Layer 2a) clamshell resume, plus a 10-minute sample.
+> - The `_STA` oracle is cached; live `GPI_GPE_EN` persistence is not proven.
+> - The test unit is frozen on Layer 2a; daily observation only, no further
+>   configuration changes.
 > - **Do not install this on another unit.** The conservative baseline remains
 >   **C**, documented in
 >   [`docs/installation/C-BASELINE.md`](docs/installation/C-BASELINE.md).
@@ -179,7 +188,8 @@ C removes 0x6F dispatch; it does not fix the pad. Its cost is not proven zero
 (RP03/04/05/08 wake, TB4 hotplug, Wi-Fi/WWAN wake, sleep power untested).
 
 The maintainer's test unit currently runs **Layer 2a** (Layer 1 + OEM `_L6F`
-restored). The repo does not ship that EFI/config; see
+restored) and is **frozen** for daily observation. The repo does not ship that
+EFI/config; see
 [`docs/architecture/LAYER2-LAYER3.md`](docs/architecture/LAYER2-LAYER3.md) and
 [`docs/recovery/ROLLBACK.md`](docs/recovery/ROLLBACK.md).
 

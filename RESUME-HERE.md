@@ -75,18 +75,27 @@ apply to any contributor **without a new, explicit hardware authorization**:
 | GEN persistence | no live read after `_INI`/resume; oracle is cached |
 | Recovery | phone C verified on the unit; internal ESP backup; no general USB |
 | Test-unit config | Layer 2a `78ed7bda…`; Layer 1 rollback `00edee32…` |
+| GPE 0x6F enable | **not independently read**; "no storm" is inferred |
+| E16 | uncharacterised; do not mask |
+| Long-term sleep | **not verified** (one 30 s + one 67 s resume + 10 min sample) |
 
-## 5. Next five tasks (in order)
+## 5. Current mode: frozen, daily observation
 
-1. **Long-term L2a observation** (the 10-minute 1 Hz sample plus normal use),
-   then decide keep vs revert. Do not call it a general fix.
-2. **E16 characterisation or a permanent written acceptance.** Do not mask it.
-3. **Layer 2b decision** (`GGPE 0x69 → true 0x6F`) only after an E16/#20/`PPRW`
-   runtime trace; it is not part of the minimal Layer 2.
-4. **Rollback drill**: phone C + internal ESP backup, exact commands in
-   `docs/recovery/ROLLBACK.md`.
-5. **Publication maintenance**: keep `PUBLICATION-MANIFEST.md`, `errata/`, and
-   research hashes current; do not publish raw ioreg/EFI.
+The test unit is **frozen on Layer 2a**. Do not change the EFI/config, do not
+re-run the hardware test, and do not start Layer 2b unless the user explicitly
+reopens the work.
+
+1. Observe daily use for long-term stability (storm, panic, sleep/wake,
+   Wi-Fi/BT/SD/USB). Record anomalies with time and `GpeLastDispatched`.
+2. If a storm or unbootable state appears, use `docs/recovery/ROLLBACK.md`
+   (Layer 2a → Layer 1, or Layer 2a → C) and the phone-C boot.
+3. The sibling-model maintainer (soimy) confirmed highly consistent register
+   data and offered an exchange; cross-model/cross-OS work is **deferred**
+   until that communication happens.
+4. Keep the local Phase 8 backup, `PUBLICATION-MANIFEST.md`, and `evidence/`
+   current; do not publish raw ioreg/EFI.
+5. Do not call the result a general fix. E16 and live GEN persistence remain
+   open; GPE 0x6F enable was not independently confirmed.
 
 ## 6. Do not repeat
 

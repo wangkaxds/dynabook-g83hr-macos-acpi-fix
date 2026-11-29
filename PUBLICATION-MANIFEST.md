@@ -15,8 +15,8 @@
 - **URL:** https://github.com/wangkaxds/dynabook-g83hr-macos-acpi-fix
 - **Visibility:** **PUBLIC** (verified with `gh api`: `isPrivate=false`, `visibility=PUBLIC`)
 - **Default branch:** `main`
-- **Release tag:** `v0.1.0-alpha.1` (Phase 7); Phase 8 is on `main` (no new tag yet)
-- **Published:** 2026-11-29 (Phase 7); Phase 8 update 2026-11-28
+- **Release tag:** `v0.1.0-alpha.2` (annotated; Phase 8)
+- **Published:** 2026-11-29 (Phase 7); Phase 8 pre-release 2026-11-28
 - **Warning:** the candidate is **EXPERIMENTAL — single-unit hardware-validated**.
   No installer, no binary release asset, no general recovery medium. Do not
   deploy the SSDT on another unit.
@@ -117,6 +117,11 @@ public_path <TAB> source_path <TAB> action <TAB> sha256
    rejected; the H report carries a post-audit banner.
 9. **Single unit, short window**: Layer 1 and Layer 2a results are not a
    general fix; see `evidence/phase8/`.
+10. **GPE 0x6F enable state is not independently confirmed**: no PCH
+    `GPE0_EN`/`GPE0_STS` read; "no storm" is inferred from
+    `GpeLastDispatched`, `acpi-wake-gpe`, and counter rates.
+11. **Long-term sleep stability is not verified**: one 30 s (Layer 1) and one
+    67 s (Layer 2a) resume, plus a 10-minute sample.
 
 ## 6. Pre-push checklist
 
@@ -137,7 +142,8 @@ public_path <TAB> source_path <TAB> action <TAB> sha256
 | Candidate marked EXPERIMENTAL — single-unit hardware-validated | PASS |
 | Phase 8 evidence published (`evidence/phase8/`, probe) | PASS |
 | Initial commit + `v0.1.0-alpha.1` tag (Phase 7) | PASS |
-| Phase 8 on `main` (tag/release pending) | PASS |
+| Phase 8 tag `v0.1.0-alpha.2` + pre-release | PASS |
+| Test unit frozen on Layer 2a (no further config changes) | PASS |
 | GitHub repo created/public | **PASS** — https://github.com/wangkaxds/dynabook-g83hr-macos-acpi-fix |
 
 ## 7. Verification commands

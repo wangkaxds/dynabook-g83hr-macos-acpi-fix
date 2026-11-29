@@ -53,6 +53,17 @@ Rate ~24.8 GPE/s. `acpi-wake-gpe` = 110. No storm.
 ## Interpretation and limits
 
 Restoring OEM `_L6F` did not reproduce the 0x6F storm in this window. This is
-the first efficacy evidence that the E4 mask suppresses the shared path. It is
-single-unit and short-window; E16 was not characterised (written risk
-acceptance); live `GPI_GPE_EN.bit4` persistence after resume is not proven.
+the first efficacy evidence that the E4 mask suppresses the shared path.
+
+**Explicit limits:**
+
+- **GPE 0x6F enable state is not independently confirmed.** No PCH `GPE0_EN`
+  bit 7 or `GPE0_STS` bit 7 read was performed; "no storm" is inferred from
+  `GpeLastDispatched=110`, `acpi-wake-gpe` (0×0x6F), and the counter rate.
+- **E16 is uncharacterised.** `GEN16=1`, `STS16=0` is prior Linux data; no E16
+  read or edge test was made here. Do not mask E16.
+- **Long-term sleep stability is not verified.** One 67 s clamshell resume
+  (plus one 30 s Layer 1 resume) and a 10-minute sample only.
+- **The `_STA` oracle is cached.** Live `GPI_GPE_EN.bit4` persistence after
+  `_INI` or resume is not proven.
+- **Single unit, short window.** Not a general fix.

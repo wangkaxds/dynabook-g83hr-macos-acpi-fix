@@ -1,6 +1,7 @@
 # Phase 8 — single-unit hardware validation (2026-11-28)
 
-**Status: completed on the maintainer's unit. Experimental; not a general fix.**
+**Status: completed on the maintainer's unit; the unit is frozen on Layer 2a
+for daily observation. Experimental; not a general fix.**
 
 ## 1. Objective
 
@@ -72,17 +73,30 @@ delta 26–45 (median 37), no burst.
 
 ## 6. Limits and open items
 
-- E16 (`GEN16=1`, `STS16=0`, edge, sticky) was not characterised; the risk was
-  accepted in writing for this test. Do not mask it.
+- **GPE 0x6F enable state is not independently confirmed.** No PCH `GPE0_EN`
+  bit 7 or `GPE0_STS` bit 7 read was performed; "no storm" is inferred from
+  `GpeLastDispatched=110`, `acpi-wake-gpe` (0×0x6F), and the counter rate.
+- **E16 is uncharacterised.** `GEN16=1`, `STS16=0` is prior Linux data; no E16
+  GEN/STS read or edge test was made here. Do not mask E16.
+- **Long-term sleep stability is not verified.** Only one 30 s (Layer 1) and
+  one 67 s (Layer 2a) clamshell resume, plus a 10-minute sample.
 - The `_STA` oracle is cached at enumeration; it cannot prove live
   `GPI_GPE_EN.bit4` persistence after `_INI` or resume.
 - Long-term stability and every possible 0x6F source are not proven.
 - No result transfers to another G83/HR without a new authorization and a
   recovery drill.
-- The test unit currently runs Layer 2a; see `docs/recovery/ROLLBACK.md` for
-  the Layer 1 and C rollback paths.
+- The test unit is **frozen on Layer 2a**; daily observation only, no further
+  configuration changes. See `docs/recovery/ROLLBACK.md` for the Layer 1 and C
+  rollback paths.
 
-## 7. Evidence
+## 7. Deferred work
+
+- The sibling-model maintainer (soimy) confirmed that the two models' register
+  data are highly consistent and offered to exchange research materials and
+  discuss a cross-model/cross-OS general fix. That exchange is deferred; no
+  further research or configuration changes are planned in this phase.
+
+## 8. Evidence
 
 - `evidence/phase8/PROBE-RESULT.md`
 - `evidence/phase8/LAYER1-RESULT.md`

@@ -1,8 +1,9 @@
 # Rollback — current test unit and future tests
 
-**The maintainer's test unit currently runs Layer 2a.** This document records
-the exact rollback paths used for that state, and the rules for any future
-test. It is not an instruction to deploy anything on another unit.
+**The maintainer's test unit currently runs Layer 2a and is frozen.** This
+document records the exact rollback paths used for that state, and the rules
+for any future test. It is not an instruction to deploy anything on another
+unit. Do not change the config unless a rollback is needed.
 
 ## Current deployed state (2026-11-28)
 

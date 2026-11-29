@@ -40,9 +40,16 @@ and not long-term validated.**
 
 ### Limits
 
-- One unit, short window. E16 remains uncharacterised; live `GPI_GPE_EN`
-  persistence after `_INI`/resume is not proven. Do not install on another
-  unit without a new authorization and recovery drill.
+- **GPE 0x6F enable state is not independently confirmed.** No PCH
+  `GPE0_EN`/`GPE0_STS` read; "no storm" is inferred from
+  `GpeLastDispatched`, `acpi-wake-gpe`, and counter rates.
+- **E16 is uncharacterised**; do not mask it.
+- **Long-term sleep stability is not verified.** One 30 s (Layer 1) and one
+  67 s (Layer 2a) resume, plus a 10-minute sample.
+- The `_STA` oracle is cached; live `GPI_GPE_EN` persistence after
+  `_INI`/resume is not proven.
+- One unit, short window. Do not install on another unit without a new
+  authorization and recovery drill.
 
 ## [0.1.0-alpha.1] — 2026-11-29
 

@@ -27,9 +27,23 @@ Config hash: `78ed7bda…` (Layer 1 was `00edee32…`).
 
 Interpretation: restoring OEM `_L6F` did **not** reproduce the 0x6F storm in
 this window. The E4 mask is the likely reason; this is the first efficacy
-evidence. It is single-unit and short-window. E16 was not characterised; the
-risk was accepted in writing for this test. A 10-minute 1 Hz sample is kept in
-`evidence/phase8/`.
+evidence. It is single-unit and short-window. A 10-minute 1 Hz sample is kept
+in `evidence/phase8/`.
+
+### Limits (explicit)
+
+- **GPE 0x6F enable state is not independently confirmed.** No PCH `GPE0_EN`
+  bit 7 or `GPE0_STS` bit 7 read was performed. The "no storm" result is
+  inferred from `GpeLastDispatched=110`, `acpi-wake-gpe` (0×0x6F), and the
+  counter rate. It does not prove that 0x6F was enabled and silent.
+- **E16 is uncharacterised.** `GEN16=1`, `STS16=0` is prior Linux data; no E16
+  GEN/STS read or edge test was made in this session. Do not mask E16.
+- **Long-term sleep stability is not verified.** Layer 2a has one 67 s
+  clamshell resume (Layer 1: one 30 s resume) and a 10-minute sample. There is
+  no multi-day or repeated sleep/wake data.
+- **The `_STA` oracle is cached.** It proves the `_INI` result, not live
+  `GPI_GPE_EN` persistence after `_INI` or resume.
+- **Single unit, short window.** Not a general fix; do not transfer the result.
 
 ## Layer 2 — precise mask with normal shared-GPE processing
 
