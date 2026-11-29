@@ -21,7 +21,6 @@ ALLOWED_EMAILS = {"devel@edk2.groups.io", "tech@openbsd.org"}
 ALLOWED_UUIDS = {
     "4D1FDA02-38C7-4A6A-9CC6-4BCCA8B30102",  # OpenCore NVRAM protocol GUID
     "6eca187c-8fb2-4eae-9c80-fd9ef9d8c91e",  # LOLDrivers URL
-    "600969b7-86e7-40ba-93e7-2f1022989111",  # ephemeral Linux boot id (source paths)
 }
 
 def sha(p):

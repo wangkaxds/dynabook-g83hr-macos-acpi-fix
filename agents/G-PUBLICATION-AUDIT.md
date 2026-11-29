@@ -1,7 +1,7 @@
 # G — 发布审计（隐私 / 版权 / 可发布性）
 
 > **Snapshot note (post-audit):** this audit was taken at 18:30 while the tree
-> was still changing. The M/L defects below were fixed (692 B, 39/39, 20/20,
+> was still changing. The M/L defects below were fixed (768 B, 41/41, 23/23,
 > 183-row manifest, t3 log unignored, license scope clarified). See
 > `PUBLICATION-MANIFEST.md` for the final state.
 
@@ -79,7 +79,7 @@
 - **Archive-as-recovery：** `docs/recovery/RECOVERY-MEDIA-GAP.md:3`、
   `research/phase6/ARCHIVE-INFO.md:62` 明确否定；无 bootable C medium。
 - **离线结果可复现：** `iasl` 20260930 → 681 bytes、0 errors、0 warnings、6 remarks；
-  `check_candidate.py` 39/39；`simulate_guard.py` 16/16；`build/SHA256SUMS` 全部 OK。
+  `check_candidate.py` 41/41；`simulate_guard.py` 16/16；`build/SHA256SUMS` 全部 OK。
 - 未发现 “stable/verified/safe to install” 用于候选；旧 514/36/13 计数已从
   `RESUME-HERE.md`、`README.zh-CN.md`、`CHANGELOG.md`、`tests/README.md` 清除。
 

@@ -13,11 +13,11 @@ The format is based on Keep a Changelog; this project uses pre-release versions.
   Darwin-only `E4MK._INI` + self-contained `E4G0`; clears `GPI_GPE_EN` bit 4
   (GPP_E_4) with a 32-bit RMW, preserves bit 16 (E16), readback verification,
   fail-closed guards, and `E4RS` result codes.
-- Compiled candidate `build/SSDT-G83HR-E4INI.aml` (692 bytes) and disassembly
+- Compiled candidate `build/SSDT-G83HR-E4INI.aml` (768 bytes) and disassembly
   `build/disasm.dsl`.
 - Offline build script `scripts/build.sh` (iasl 20260930).
 - Static safety checker `scripts/check_candidate.py` (39 checks).
-- Logic model `tests/simulate_guard.py` (20 cases, including E16 preservation).
+- Logic model `tests/simulate_guard.py` (23 cases, including E16 preservation).
 - Documentation: README (EN/zh-CN), architecture, compatibility, installation
   gate, recovery gap, Layer 2/3 design notes.
 - Public research archive extracted from the frozen Phase 1–6 project:

@@ -90,7 +90,7 @@
     {
       "check": "MISCCFG direct guard",
       "ok": true,
-      "detail": "GPP_E not direct-routed"
+      "detail": "GPP_E not direct-routed; 0/all-ones rejected"
     },
     {
       "check": "PADBAR guard",
@@ -110,7 +110,12 @@
     {
       "check": "no restore-to-1 path",
       "ok": true,
-      "detail": "no unconditional re-enable"
+      "detail": "no re-enable / no restore write"
+    },
+    {
+      "check": "single E4ER write",
+      "ok": true,
+      "detail": "only the masked value is written"
     },
     {
       "check": "serialized",
@@ -125,7 +130,7 @@
     {
       "check": "aml length",
       "ok": true,
-      "detail": "692/692"
+      "detail": "768/768"
     },
     {
       "check": "aml checksum",
@@ -188,9 +193,14 @@
       "detail": "symbol scan"
     },
     {
-      "check": "two E4ER writes (mask + restore)",
+      "check": "exactly one E4ER write",
       "ok": true,
-      "detail": "2"
+      "detail": "1"
+    },
+    {
+      "check": "write target is Local1",
+      "ok": true,
+      "detail": "masked value only; no restore/re-enable"
     },
     {
       "check": "E4RS present",

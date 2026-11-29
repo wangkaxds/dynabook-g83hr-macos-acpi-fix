@@ -14,7 +14,7 @@ Outputs in `build/`:
 
 | File | What |
 |---|---|
-| `SSDT-G83HR-E4INI.aml` | compiled candidate (692 bytes) |
+| `SSDT-G83HR-E4INI.aml` | compiled candidate (768 bytes) |
 | `disasm.dsl` | iasl disassembly for review |
 | `static-check.json` | static safety checks |
 | `logic-sim.json` | guard/RMW model results |

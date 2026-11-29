@@ -51,16 +51,18 @@ def check_dsl() -> list[dict]:
     add("bit4 mask", "0xFFFFFFEF" in text, "clear bit4 only")
     add("full-dword readback", "LNotEqual (Local2, And (Local0, 0xFFFFFFEF))" in text,
         "readback compares the whole dword, not just bit16")
-    add("PADCFGLOCK guard", "0x006A0098" in text and "0x10" in text, "GEN lock checked")
-    add("HOSTSW guard", "0x006A00BC" in text and "0x0C" in text, "ACPI ownership checked")
+    add("PADCFGLOCK guard", "0x006A0098" in text and "Return (0x11)" in text, "GEN lock checked")
+    add("HOSTSW guard", "0x006A00BC" in text and "Return (0x12)" in text, "ACPI ownership checked")
     add("PCH table guard", "PCHS" in text and "PCHL" in text and "0x0D" in text, "LP table selection")
-    add("MISCCFG direct guard", "And (MCC, 0x00000F00)" in text and "Return (0x0E)" in text,
-        "GPP_E not direct-routed")
+    add("MISCCFG direct guard", "And (MCC, 0x00000F00)" in text and "Return (0x0E)" in text
+        and "Return (0x10)" in text, "GPP_E not direct-routed; 0/all-ones rejected")
     add("PADBAR guard", "0x006A000C" in text and "0x0700" in text, "community window checked")
     add("PADCFG0 guard", "0x06BE3F00" in text and "0x00080100" in text, "E4 identity mask checked")
     add("LPCB guard", "0xFD000000" in text, "PM base checked")
-    add("no restore-to-1 path", "Store (One, E4ER)" not in text and "0xFFFFFFEF" in text,
-        "no unconditional re-enable")
+    add("no restore-to-1 path", "Store (One, E4ER)" not in text
+        and "Store (Local0, E4ER)" not in text, "no re-enable / no restore write")
+    add("single E4ER write", text.count("Store (Local1, E4ER)") == 1
+        and text.count("E4ER)") == 1, "only the masked value is written")
     add("serialized", "Method (E4G0, 1, Serialized)" in text, "AML serialization")
     return results
 
@@ -90,7 +92,10 @@ def check_disasm() -> list[dict]:
     for name in FORBIDDEN_NAMES:
         results.append({"check": f"disasm no {name}", "ok": name not in text, "detail": "symbol scan"})
     writes = len(re.findall(r"^\s*E4ER = ", text, re.M))
-    results.append({"check": "two E4ER writes (mask + restore)", "ok": writes == 2, "detail": f"{writes}"})
+    results.append({"check": "exactly one E4ER write", "ok": writes == 1, "detail": f"{writes}"})
+    results.append({"check": "write target is Local1", "ok": "E4ER = Local1" in text
+        and "E4ER = Local0" not in text and "E4ER = One" not in text,
+        "detail": "masked value only; no restore/re-enable"})
     results.append({"check": "E4RS present", "ok": "Name (E4RS" in text, "detail": "readback name"})
     return results
 

@@ -1,5 +1,10 @@
 # D — macOS 精确屏蔽 GPP_E_4（共享 GPE 0x6F）设计比较
 
+> **ERRATA (2026-11-29):** statements below that call patch #20 "dead code" are
+> **superseded**. #20 is dead only for the four `_PRW` renamed by #16–#19; other
+> `PPRW` consumers still call `GGPE`, so #20 still affects them. See
+> `errata/ERRATA-20261129.md` E-4.
+
 > **Phase 4 / Agent D — design only.** 未部署、未改 EFI/config.plist/SSDT/ACPI/BIOS/EC，未写寄存器，
 > 未装 kext，未重启/进入 Linux。本文只读本地 ACPI 转储与公开资料。
 >

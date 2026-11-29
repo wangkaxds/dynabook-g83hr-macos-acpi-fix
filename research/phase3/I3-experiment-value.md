@@ -1,5 +1,10 @@
 # I3 — E3b-2 实验价值/成本评审与更优路线
 
+> **ERRATA (2026-11-29):** statements below that call patch #20 "dead code" are
+> **superseded**. #20 is dead only for the four `_PRW` renamed by #16–#19; other
+> `PPRW` consumers still call `GGPE`, so #20 still affects them. See
+> `errata/ERRATA-20261129.md` E-4.
+
 > **只读评审**。本报告没有打开 `/dev/mem`、`/dev/port`，没有读写任何硬件寄存器，没有执行
 > `e3b2_readonly_probe.py` 或任何写/挂起操作，没有修改 EFI/config/SSDT/BIOS/EC，没有重启。
 > 只做了本地文件阅读、公开源码/资料核对、以及对脚本与计划文档的逐项对照。

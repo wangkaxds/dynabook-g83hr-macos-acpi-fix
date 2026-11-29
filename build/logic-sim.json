@@ -126,6 +126,39 @@
       "ok": true
     },
     {
+      "case": "misccfg_zero",
+      "arg": "0xe0004",
+      "code": "0x10",
+      "expected_code": "0x10",
+      "gen_before": "0x10010",
+      "gen_after": "0x10010",
+      "expected_gen": "0x10010",
+      "writes": [],
+      "ok": true
+    },
+    {
+      "case": "padlock_zero",
+      "arg": "0xe0004",
+      "code": "0x11",
+      "expected_code": "0x11",
+      "gen_before": "0x10010",
+      "gen_after": "0x10010",
+      "expected_gen": "0x10010",
+      "writes": [],
+      "ok": true
+    },
+    {
+      "case": "hostsw_zero",
+      "arg": "0xe0004",
+      "code": "0x12",
+      "expected_code": "0x12",
+      "gen_before": "0x10010",
+      "gen_after": "0x10010",
+      "expected_gen": "0x10010",
+      "writes": [],
+      "ok": true
+    },
+    {
       "case": "already_masked",
       "arg": "0xe0004",
       "code": "0x8",
@@ -148,52 +181,49 @@
       "ok": true
     },
     {
-      "case": "bit16_glitch_restore",
+      "case": "bit16_glitch_stop",
       "arg": "0xe0004",
       "code": "0xa",
       "expected_code": "0xa",
-      "gen_before": "0x10010",
-      "gen_after": "0x10010",
-      "expected_gen": "0x10010",
+      "gen_before": "0x10011",
+      "gen_after": "0x1",
+      "expected_gen": "0x1",
       "writes": [
-        "0x10000",
-        "0x10010"
+        "0x10001"
       ],
       "ok": true
     },
     {
-      "case": "other_bit_glitch_restore",
+      "case": "other_bit_glitch_stop",
       "arg": "0xe0004",
       "code": "0xa",
       "expected_code": "0xa",
       "gen_before": "0x10010",
-      "gen_after": "0x10010",
-      "expected_gen": "0x10010",
+      "gen_after": "0x10004",
+      "expected_gen": "0x10004",
       "writes": [
-        "0x10000",
-        "0x10010"
+        "0x10000"
       ],
       "ok": true
     },
     {
-      "case": "readback_zero_restore",
+      "case": "readback_zero_invalid",
       "arg": "0xe0004",
-      "code": "0xa",
-      "expected_code": "0xa",
+      "code": "0xb",
+      "expected_code": "0xb",
       "gen_before": "0x10010",
-      "gen_after": "0x10010",
-      "expected_gen": "0x10010",
+      "gen_after": "0x0",
+      "expected_gen": "0x0",
       "writes": [
-        "0x10000",
-        "0x10010"
+        "0x10000"
       ],
       "ok": true
     },
     {
-      "case": "readback_ones_no_take",
+      "case": "readback_ones_invalid",
       "arg": "0xe0004",
-      "code": "0x9",
-      "expected_code": "0x9",
+      "code": "0xb",
+      "expected_code": "0xb",
       "gen_before": "0x10010",
       "gen_after": "0xffffffff",
       "expected_gen": "0xffffffff",
@@ -238,7 +268,7 @@
       "ok": true
     }
   ],
-  "passed": 20,
+  "passed": 23,
   "failed": 0,
   "status": "PASS"
 }

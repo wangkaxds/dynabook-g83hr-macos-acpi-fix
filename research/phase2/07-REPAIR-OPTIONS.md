@@ -1,5 +1,10 @@
 # 07 — Repair Options (final; E + F audit)
 
+> **ERRATA (2026-11-29):** statements below that call patch #20 "dead code" are
+> **superseded**. #20 is dead only for the four `_PRW` renamed by #16–#19; other
+> `PPRW` consumers still call `GGPE`, so #20 still affects them. See
+> `errata/ERRATA-20261129.md` E-4.
+
 > **Round-2 update (2026-11-28):** E3b and G2 changed the B1 verdict. The mechanism is valid,
 > but B1 is **NO-GO** until GPP_E_16 is characterized, E4 level-vs-latch is resolved, GEN
 > write/lock and S3 persistence are tested, and the #20 confounder is controlled. Current C

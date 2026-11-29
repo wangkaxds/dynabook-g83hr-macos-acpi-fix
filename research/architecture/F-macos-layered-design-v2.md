@@ -1,5 +1,9 @@
 # F — macOS Layer 1/2/3 design v2 (Phase 5)
 
+> **ERRATA (Phase 7):** the `E4RS=0x40` success oracle below is from the Phase-5
+> design. The Phase-7 candidate uses `0x00` for success and `0x02–0x12` for
+> failures. See `docs/architecture/LAYER1.md`.
+
 > **只读设计，不部署。** 本文没有编译/加载 AML，没有安装 SSDT/kext，没有修改 EFI/config.plist/
 > ACPI/BIOS/EC/NVRAM，没有写任何寄存器，没有重启/进入 Linux，没有执行候选代码。只做了本地文件
 > 读取、公开源码阅读、`ioreg`/`kmutil`/`strings`/`log show` 的只读检查和算术复核。唯一写入是本文件。

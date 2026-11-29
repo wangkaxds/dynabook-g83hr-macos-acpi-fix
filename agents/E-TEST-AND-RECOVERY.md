@@ -1,7 +1,7 @@
 # E — 验证、部署与恢复计划（Phase 7）
 
 > **Snapshot note (post-audit):** the candidate was extended after this review
-> (full-dword readback; 692 B; 39/39 static; 20/20 logic). The defects listed
+> (full-dword readback; 768 B; 41/41 static; 23/23 logic). The defects listed
 > below were triaged; see `PUBLICATION-MANIFEST.md` for the final state.
 
 **结论：离线可编译、模型可通过，但离线性证据仍不足以支持真机部署；恢复介质、可观测性、授权、E16 与 resume 五项均未闭合。当前判定 NO-GO。**
@@ -17,7 +17,7 @@
 | `src/acpi/SSDT-G83HR-E4INI.dsl` | `dfcee159605817b6a90384fba0bc571dbbbcefe7823676d3d55d8eea9ae9d4be` |
 | `build/SSDT-G83HR-E4INI.aml` | `bd92f1d0cf9865de7c4463e66c87286fcb049133d340fb476f390e2bbdf4a23e`（681 B） |
 | 独立重编译 | iasl 20260930，`0 Errors / 0 Warnings / 6 Remarks`；AML 与上表**逐字节一致** |
-| `check_candidate.py` | 39/39 PASS（文本级检查，见 §1.3） |
+| `check_candidate.py` | 41/41 PASS（文本级检查，见 §1.3） |
 | `simulate_guard.py` | 16/16 PASS（手写模型，非 AML 执行） |
 | 命名空间预检 | 0451 `.dsl` 集 PASS；当前 0513 集未做 AML 级检查 |
 
@@ -271,7 +271,7 @@ EFI/OC/Resources/   （如使用）
 | Gate | 状态 | 依据 |
 |---|---|---|
 | 离线编译 / 可复现 hash | **PASS** | iasl 20260930，0/0/6；AML `bd92f1d0…` 681 B；独立重编译逐字节一致 |
-| 静态检查（按当前实现） | **PASS** | 39/39；但为文本级，见下 |
+| 静态检查（按当前实现） | **PASS** | 41/41；但为文本级，见下 |
 | 逻辑模型（按当前实现） | **PASS** | 16/16；手写镜像，非 AML 执行 |
 | 命名空间预检（0451 `.dsl`） | **PASS** | 无 `E4RS/E4G0/E4MK` 定义冲突 |
 | 命名空间预检（当前 0513 全集 / AML 级） | **NOT TESTED** | 只扫了 0451 `.dsl`；未含纯 AML 表、`Scope/Alias` 等形式 |

@@ -9,9 +9,9 @@
  *
  * Original Table Header:
  *     Signature        "SSDT"
- *     Length           0x000002B4 (692)
+ *     Length           0x00000300 (768)
  *     Revision         0x02
- *     Checksum         0x51
+ *     Checksum         0xD4
  *     OEM ID           "G83HR"
  *     OEM Table ID     "E4INI"
  *     OEM Revision     0x00000001 (1)
@@ -97,6 +97,11 @@ DefinitionBlock ("", "SSDT", 2, "G83HR", "E4INI", 0x00000001)
                 Return (0x05)
             }
 
+            If (((MCC == Zero) || (MCC == 0xFFFFFFFF)))
+            {
+                Return (0x10)
+            }
+
             If ((((MCC & 0x0F00) == 0x0C00) || (((MCC & 
                 0xF000) == 0xC000) || ((MCC & 0x000F0000) == 0x000C0000))))
             {
@@ -108,9 +113,19 @@ DefinitionBlock ("", "SSDT", 2, "G83HR", "E4INI", 0x00000001)
                 Return (0x06)
             }
 
+            If (((LOK == Zero) || (LOK == 0xFFFFFFFF)))
+            {
+                Return (0x11)
+            }
+
             If (((LOK & 0x10) != Zero))
             {
                 Return (0x07)
+            }
+
+            If (((HSW == Zero) || (HSW == 0xFFFFFFFF)))
+            {
+                Return (0x12)
             }
 
             If (((HSW & 0x10) != Zero))
@@ -132,6 +147,11 @@ DefinitionBlock ("", "SSDT", 2, "G83HR", "E4INI", 0x00000001)
             Local1 = (Local0 & 0xFFFFFFEF)
             E4ER = Local1
             Local2 = E4ER /* \_SB_.E4G0.E4ER */
+            If (((Local2 == Zero) || (Local2 == 0xFFFFFFFF)))
+            {
+                Return (0x0B)
+            }
+
             If (((Local2 & 0x10) != Zero))
             {
                 Return (0x09)
@@ -139,7 +159,6 @@ DefinitionBlock ("", "SSDT", 2, "G83HR", "E4INI", 0x00000001)
 
             If ((Local2 != (Local0 & 0xFFFFFFEF)))
             {
-                E4ER = Local0
                 Return (0x0A)
             }
 

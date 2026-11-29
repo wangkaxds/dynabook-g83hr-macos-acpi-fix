@@ -31,12 +31,15 @@
  *  0x07 PADCFGLOCK bit4 set (GEN is read-only)
  *  0x08 GEN bit4 already 0
  *  0x09 GEN bit4 readback still 1 (write did not take)
- *  0x0A any bit outside bit4 changed (incl. bit16); original dword restored; do not retry
+ *  0x0A any bit outside bit4 changed (incl. bit16); bit4 stays 0; no retry, no restore
  *  0x0B GEN read invalid (0 or 0xFFFFFFFF)
  *  0x0C HOSTSW_OWN bit4 != 0 (pad no longer ACPI-owned)
  *  0x0D PCHS != PCHL (unexpected PCH table selection)
  *  0x0E MISCCFG routes GPP_E direct (0xC in DW0/1/2); GEN.bit4 is not the 0x6F gate
  *  0x0F _OSI("Darwin") false (refuse to touch hardware on another OS)
+ *  0x10 MISCCFG read is 0/0xFFFFFFFF (cannot prove the pad is not direct)
+ *  0x11 PADCFGLOCK read is 0/0xFFFFFFFF (cannot prove GEN is unlocked)
+ *  0x12 HOSTSW_OWN read is 0/0xFFFFFFFF (cannot prove ACPI ownership)
  */
 DefinitionBlock ("", "SSDT", 2, "G83HR", "E4INI", 0x00000001)
 {
@@ -126,6 +129,12 @@ DefinitionBlock ("", "SSDT", 2, "G83HR", "E4INI", 0x00000001)
                 Return (0x05)
             }
 
+            /* An unreadable MISCCFG cannot prove the pad is not direct-routed. */
+            If (LOr (LEqual (MCC, Zero), LEqual (MCC, 0xFFFFFFFF)))
+            {
+                Return (0x10)
+            }
+
             /*
              * If MISCCFG routes GPP_E as a direct GPE0_DW group (0xC), the
              * 2-tier 0x6F premise is gone; GEN.bit4 no longer means "0x6F gate".
@@ -147,10 +156,22 @@ DefinitionBlock ("", "SSDT", 2, "G83HR", "E4INI", 0x00000001)
                 Return (0x06)
             }
 
+            /* An unreadable PADCFGLOCK cannot prove GEN is unlocked. */
+            If (LOr (LEqual (LOK, Zero), LEqual (LOK, 0xFFFFFFFF)))
+            {
+                Return (0x11)
+            }
+
             /* Intel Vol2: PADCFGLOCK=1 would make GPI_GPE_EN read-only. */
             If (LNotEqual (And (LOK, 0x10), Zero))
             {
                 Return (0x07)
+            }
+
+            /* An unreadable HOSTSW_OWN cannot prove ACPI ownership. */
+            If (LOr (LEqual (HSW, Zero), LEqual (HSW, 0xFFFFFFFF)))
+            {
+                Return (0x12)
             }
 
             /* HOSTSW_OWN bit4=0 means ACPI/firmware owns the pad. */
@@ -177,14 +198,17 @@ DefinitionBlock ("", "SSDT", 2, "G83HR", "E4INI", 0x00000001)
             Store (Local1, E4ER)
             Store (E4ER, Local2)
 
+            If (LOr (LEqual (Local2, Zero), LEqual (Local2, 0xFFFFFFFF)))
+            {
+                Return (0x0B)
+            }
             If (LNotEqual (And (Local2, 0x10), Zero))
             {
                 Return (0x09)
             }
             If (LNotEqual (Local2, And (Local0, 0xFFFFFFEF)))
             {
-                /* Any change outside bit4 (including bit16): restore. */
-                Store (Local0, E4ER)
+                /* Never write bit4=1. Leave the mask applied and stop. */
                 Return (0x0A)
             }
 

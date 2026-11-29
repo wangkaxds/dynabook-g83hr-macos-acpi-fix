@@ -1,5 +1,10 @@
 # 03 — ACPI / AML Call Chain (final synthesis; B/A cross-checked)
 
+> **ERRATA (2026-11-29):** statements below that call patch #20 "dead code" are
+> **superseded**. #20 is dead only for the four `_PRW` renamed by #16–#19; other
+> `PPRW` consumers still call `GGPE`, so #20 still affects them. See
+> `errata/ERRATA-20261129.md` E-4.
+
 > Sources: Agent B (`agents/B-acpi-call-chain.md`, SHA256 `047f5449…`), Agent A (`agents/A-gpio-mapping.md`), local DSDT `Captures/SysReport-20261127-0451/ACPI/DSDT.dsl`, SSDT-2/SSDT-5, phone-side copies.
 > Status: call chain is fully traced; source pad identity remains L3.
 

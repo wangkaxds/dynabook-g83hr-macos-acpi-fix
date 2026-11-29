@@ -1,5 +1,10 @@
 # 09 — Validation Plan (final; E/F design)
 
+> **ERRATA (2026-11-29):** statements below that call patch #20 "dead code" are
+> **superseded**. #20 is dead only for the four `_PRW` renamed by #16–#19; other
+> `PPRW` consumers still call `GGPE`, so #20 still affects them. See
+> `errata/ERRATA-20261129.md` E-4.
+
 > **Round-2 update (2026-11-28):** B1 validation must include GPP_E_16, level-vs-latch,
 > GEN write/lock, S3 persistence, and the #20 confounder. Full plan: `13-E3B-COMPREHENSIVE-AUDIT.md`
 > §11; design details: `agents/G2-repair-design.md`.

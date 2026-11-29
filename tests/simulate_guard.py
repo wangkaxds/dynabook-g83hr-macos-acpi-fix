@@ -26,7 +26,7 @@ class Hw:
     lpcb: int = 0xFD000000
     padbar: int = 0x700
     padcfg0: int = 0x00080102
-    padlock: int = 0
+    padlock: int = 0x00C2FF6F
     hostsw: int = 0x2080
     pchs: int = 2
     pchl: int = 2
@@ -54,14 +54,20 @@ def e4g0(hw: Hw, arg: int) -> int:
         return 0x04
     if hw.pchs != hw.pchl:
         return 0x0D
-    if any(((hw.misccfg >> s) & 0xF) == 0xC for s in (8, 12, 16)):
-        return 0x0E
     if (hw.padbar & 0xFFFF) != 0x0700:
         return 0x05
+    if hw.misccfg in (0, 0xFFFFFFFF):
+        return 0x10
+    if any(((hw.misccfg >> s) & 0xF) == 0xC for s in (8, 12, 16)):
+        return 0x0E
     if (hw.padcfg0 & 0x06BE3F00) != 0x00080100:
         return 0x06
+    if hw.padlock in (0, 0xFFFFFFFF):
+        return 0x11
     if (hw.padlock & BIT4) != 0:
         return 0x07
+    if hw.hostsw in (0, 0xFFFFFFFF):
+        return 0x12
     if (hw.hostsw & BIT4) != 0:
         return 0x0C
     if hw.all_ones_read:
@@ -87,11 +93,11 @@ def e4g0(hw: Hw, arg: int) -> int:
         new = 0xFFFFFFFF
     hw.gen = new
 
+    if hw.gen in (0, 0xFFFFFFFF):
+        return 0x0B
     if (hw.gen & BIT4) != 0:
         return 0x09
     if hw.gen != (original & CLEAR_BIT4):
-        hw.gen = original
-        hw.writes.append(original)
         return 0x0A
     return 0x00
 
@@ -108,19 +114,22 @@ CASES = [
     ("host_owned", Hw(hostsw=0x2090), 0x000E0004, 0x0C, 0x10010),
     ("pch_mismatch", Hw(pchs=2, pchl=1), 0x000E0004, 0x0D, 0x10010),
     ("misccfg_direct", Hw(misccfg=0x000C32FB), 0x000E0004, 0x0E, 0x10010),
+    ("misccfg_zero", Hw(misccfg=0), 0x000E0004, 0x10, 0x10010),
+    ("padlock_zero", Hw(padlock=0), 0x000E0004, 0x11, 0x10010),
+    ("hostsw_zero", Hw(hostsw=0), 0x000E0004, 0x12, 0x10010),
     ("already_masked", Hw(gen=0x10000), 0x000E0004, 0x08, 0x10000),
     ("write_no_take", Hw(write_takes=False), 0x000E0004, 0x09, 0x10010),
-    ("bit16_glitch_restore", Hw(bit16_glitch=True), 0x000E0004, 0x0A, 0x10010),
-    ("other_bit_glitch_restore", Hw(other_bit_glitch=True), 0x000E0004, 0x0A, 0x10010),
-    ("readback_zero_restore", Hw(readback_zero=True), 0x000E0004, 0x0A, 0x10010),
-    ("readback_ones_no_take", Hw(readback_ones=True), 0x000E0004, 0x09, 0xFFFFFFFF),
+    ("bit16_glitch_stop", Hw(gen=0x10011, bit16_glitch=True), 0x000E0004, 0x0A, 0x0001),
+    ("other_bit_glitch_stop", Hw(other_bit_glitch=True), 0x000E0004, 0x0A, 0x10004),
+    ("readback_zero_invalid", Hw(readback_zero=True), 0x000E0004, 0x0B, 0x0),
+    ("readback_ones_invalid", Hw(readback_ones=True), 0x000E0004, 0x0B, 0xFFFFFFFF),
     ("all_ones", Hw(all_ones_read=True), 0x000E0004, 0x0B, 0x10010),
     ("gen_zero", Hw(gen=0), 0x000E0004, 0x0B, 0),
     ("preserve_others", Hw(gen=0xFFFF0010), 0x000E0004, 0x00, 0xFFFF0000),
 ]
 
 # Cases where a failure must not touch the register.
-NO_WRITE_CODES = {0x02, 0x03, 0x04, 0x05, 0x06, 0x07, 0x08, 0x0B, 0x0C, 0x0D, 0x0E, 0x0F}
+NO_WRITE_CODES = {0x02, 0x03, 0x04, 0x05, 0x06, 0x07, 0x08, 0x0C, 0x0D, 0x0E, 0x0F, 0x10, 0x11, 0x12}
 
 
 def main() -> int:

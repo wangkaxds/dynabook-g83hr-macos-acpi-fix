@@ -35,11 +35,14 @@ GPI_GPE_EN @ LPCB + 0x006A016C
 | `0x0B` | `GEN` read is `0`/`0xFFFFFFFF` |
 | `0x08` | `GEN.bit4` already 0 |
 | `0x09` | write did not take (readback bit4 still 1) |
-| `0x0A` | any bit outside bit4 changed (incl. bit16); original dword restored; do not retry |
+| `0x0A` | any bit outside bit4 changed (incl. bit16); **no restore**, bit4 stays 0 |
 | `0x0C` | `HOSTSW_OWN.bit4 != 0` (pad not ACPI-owned) |
 | `0x0D` | `PCHS != PCHL` (unexpected PCH table selection) |
 | `0x0E` | `MISCCFG` routes GPP_E direct (`0xC` in DW0/1/2); do not mask |
 | `0x0F` | `_OSI("Darwin")` false; refuse to touch hardware on another OS |
+| `0x10` | `MISCCFG` read is `0`/`0xFFFFFFFF` |
+| `0x11` | `PADCFGLOCK` read is `0`/`0xFFFFFFFF` |
+| `0x12` | `HOSTSW_OWN` read is `0`/`0xFFFFFFFF` |
 
 Why not the upstream `GGPE(...) == 0x6F` guard: on this machine the deployable C
 baseline includes patch `#20`, which changes the `GGPE` fallback to **0x69**.
@@ -50,7 +53,7 @@ instead, which are independent of the AML route.
 
 - **No write on any guard failure.**
 - `0x09` (write did not take) leaves the register as found; no retry, no enable.
-- `0x0A` (any bit outside bit4 changed, including bit16) writes the original dword back and returns; no retry.
+- `0x0A` (any bit outside bit4 changed, including bit16) does **not** write again; bit4 stays 0; no retry.
 - There is **no path that writes bit4=1**. Rollback is "remove the SSDT and
   reboot" (see `docs/recovery/ROLLBACK.md`).
 
@@ -80,9 +83,9 @@ instead, which are independent of the AML route.
 ```
 
 - iasl 20260930, 0 errors / 0 warnings / 6 remarks;
-- `build/SSDT-G83HR-E4INI.aml` (692 bytes);
-- `scripts/check_candidate.py`: 39/39 static checks;
-- `tests/simulate_guard.py`: 20/20 logic cases (including E16 preservation).
+- `build/SSDT-G83HR-E4INI.aml` (768 bytes);
+- `scripts/check_candidate.py`: 41/41 static checks;
+- `tests/simulate_guard.py`: 23/23 logic cases (including E16 preservation).
 
 The AML is **not executed** by the build or tests. No hardware is accessed.
 

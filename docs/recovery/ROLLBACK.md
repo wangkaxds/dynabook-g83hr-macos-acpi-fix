@@ -34,11 +34,12 @@
 
 | Result | Meaning |
 |---|---|
-| `E4RS=0x00`, `GEN.bit4=0`, `GEN.bit16=1`, storm absent, PCH `EN7=1` | candidate executed as designed (efficacy still needs Layer 2) |
+| `E4RS=0x00`, `GEN.bit4=0`, `GEN.bit16=1`, no regression, PCH `EN7=0` | Layer 1 executed under C; efficacy **not** proven (C gates 0x6F) |
+| `E4RS=0x00`, `GEN.bit4=0`, `GEN.bit16=1`, storm absent, PCH `EN7=1` | Layer 2 efficacy signal (requires Layer 2) |
 | `E4RS=0x09` | write did not take; no change; stop |
 | `E4RS=0x0A` | bit16 changed and was restored; stop, do not retry |
 | `E4RS=0x07` | locked; no write; stop |
-| storm absent but PCH `EN7=0` | **false positive** (channel gated); discard the window |
+| storm absent but PCH `EN7=0` in a **Layer 2** test | **false positive** (channel gated); discard the window |
 | panic / no boot | boot the C USB; do not retry the candidate |
 
 ## Never
